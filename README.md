@@ -1,44 +1,33 @@
-# Portfolio Miguel Angel Tejada
+# Miguel Ángel Tejada — `migueltejada.dev`
 
-Portafolio profesional estático de Miguel Angel Tejada — Python Developer | AI Agents | Cybersecurity.
+Sitio web y portfolio unificado de **Miguel Ángel Tejada** (Alta Gracia, Córdoba, Argentina) — *Visuals, Beats & Systems*.
 
-## Stack
+> **"Hago que las ideas se vean bien y funcionen mejor."**
 
-- HTML + Tailwind CSS (CDN, sin build step)
-- JavaScript vanilla mínimo
-- Deploy: GitHub Pages, Netlify o Vercel
+## 4 Pilares en Equilibrio
+
+1. **Software, Backend Python/Django & IA Aplicada** (`#00E5FF`) — Python, Django, PostgreSQL, VPS Linux, Mercado Pago, RAG, n8n y orquestación multi-agente (`warning.com.ar`, `ULTRON`).
+2. **Ciberseguridad & AppSec** (`#00FF9D`) — AppSec en producción, SAST multi-agente (`Vulpy`), auditorías web (`El Gringo 3.0`) y laboratorios defensivos/ofensivos (`HTB`).
+3. **Creativo, Visual, Fotografía, Audio & Redes (CM)** (`#FF2BD6`) — Diseño UI, video/motion, GenAI + post-producción, fotografía, Community Management, visuales live y música.
+4. **Emergencias, Seguridad Contra Incendios, Rescate & HyS** (`#FFE600`) — +15 años de trayectoria operativa (+500 intervenciones, +200 capacitados, auditorías IRAM/NFPA y capacitaciones prácticas).
 
 ## Estructura
 
-```
+```text
 portfolio/
-├── index.html          # Página principal
-├── js/
-│   └── main.js         # Filtros de proyectos
-├── casos/
-│   ├── vulpy.html
-│   ├── gendo.html
-│   └── ultron.html
-├── assets/             # Imágenes (opcional)
+├── index.html          # Sitio estático autocontenido (HTML + CSS + JS + favicon SVG inline)
+├── favicon.svg         # Ícono SVG de respaldo
+├── casos/              # Casos de estudio detallados (vulpy.html, gendo.html, ultron.html)
 └── README.md
 ```
 
-## Cómo actualizar
+## Despliegue
 
-1. Editar textos directamente en los HTML.
-2. Agregar nuevos proyectos: copiar una card en `index.html` y crear un caso en `casos/` si es necesario.
-3. Subir a GitHub y activar Pages (o conectar a Netlify/Vercel).
-
-## Deploy rápido (GitHub Pages)
-
-1. Crear repo `portfolio` (o el nombre que quieras).
-2. Subir estos archivos a la rama `main`.
-3. Settings → Pages → Source: Deploy from branch → main / root.
-4. Listo: `https://Migueltejada86.github.io/portfolio/`
+Archivo único sin build step ni dependencias externas de runtime. Listo para publicar directo en **Nginx (VPS)**, **GitHub Pages**, **Cloudflare Pages** o **Vercel**.
 
 ## Contacto
 
+- Web: https://migueltejada.dev
 - Email: migueltejada.86.arg@gmail.com
 - GitHub: https://github.com/Migueltejada86
 - LinkedIn: https://linkedin.com/in/migueltejada86
-- WhatsApp: +54 9 3547 604733

@@ -1,279 +1,2347 @@
 <!DOCTYPE html>
-<html lang="es" class="scroll-smooth">
+<html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Miguel Angel Tejada | Python · AI Agents · Cybersecurity</title>
-    <meta name="description" content="Portafolio profesional de Miguel Angel Tejada. Desarrollador Python especializado en agentes de IA, AppSec, RAG y automatización. Objetivo: CISO.">
-    <meta name="keywords" content="Miguel Tejada, Python, IA, Agentes, Ciberseguridad, AppSec, RAG, Freelance, CISO">
-    <meta property="og:title" content="Miguel Angel Tejada | AI & Cybersecurity">
-    <meta property="og:description" content="Desarrollador Python | Agentes IA · AppSec · Automatización">
-    <meta property="og:type" content="website">
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐍</text></svg>">
-    
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        primary: '#0ea5e9',
-                        dark: '#0f172a',
-                        accent: '#22c55e'
-                    }
-                }
-            }
-        }
-    </script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <style>
-        body { font-family: 'Inter', system_ui, sans-serif; }
-        .card-hover { transition: all 0.3s ease; }
-        .card-hover:hover { transform: translateY(-6px); box-shadow: 0 20px 40px -12px rgba(14, 165, 233, 0.3); }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Miguel Ángel Tejada — Visuals, Beats &amp; Systems</title>
+  <meta name="description" content="Miguel Ángel Tejada — Software e IA aplicada, ciberseguridad/AppSec, diseño, video, fotografía, redes (CM), música y emergencias/bomberos/HyS. Hago que las ideas se vean bien y funcionen mejor.">
+  <meta name="keywords" content="Miguel Tejada, Python, IA, RAG, n8n, Ciberseguridad, AppSec, Diseño UI, Video, Fotografía, Community Manager, ComfyUI, Resolume, Paramédico, Bombero, Capacitación Matafuegos, Rescate Vehicular, HyS, Córdoba, Argentina">
+  <meta name="theme-color" content="#020306">
+  <meta property="og:title" content="Miguel Ángel Tejada — Visuals, Beats &amp; Systems">
+  <meta property="og:description" content="4 pilares en equilibrio: Software &amp; IA · Ciberseguridad · Creativo, Foto, Audio &amp; Redes · Emergencias, Bomberos &amp; HyS.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://migueltejada.dev">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' fill='none'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='8' y1='32' x2='56' y2='32' gradientUnits='userSpaceOnUse'%3E%3Cstop stop-color='%2300FF9D'/%3E%3Cstop offset='0.4' stop-color='%2300E5FF'/%3E%3Cstop offset='1' stop-color='%23FF2BD6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='%23020306'/%3E%3Crect x='2' y='2' width='60' height='60' rx='12' stroke='%2300E5FF' stroke-opacity='0.28' stroke-width='2'/%3E%3Cpath d='M10 34H21L26 20L32 45L38 25L43 34H54' stroke='url(%23g)' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='51' cy='15' r='3' fill='%23FFE600'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+:root {
+  --bg: #020306;
+  --bg-alt: #060810;
+  --surface: #0b0e18;
+  --surface-hover: #121728;
+  --ink: #f5f7fc;
+  --ink-muted: #a6b2c7;
+  --ink-dim: #738099;
+  --line: rgba(245, 247, 252, 0.1);
+  --line-strong: rgba(0, 229, 255, 0.28);
+
+  --accent-software: #00e5ff;
+  --accent-cyber: #00ff9d;
+  --accent-creative: #ff2bd6;
+  --accent-emergencies: #ffe600;
+  --brand-gradient: linear-gradient(90deg, #00ff9d 0%, #00e5ff 35%, #6688ff 68%, #ff2bd6 100%);
+
+  --font-display: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --max-width: 1180px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg);
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--ink);
+  background-color: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* Subtle analog texture overlay for surface depth */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 100;
+  opacity: 0.028;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--ink);
+  color: var(--bg);
+  padding: 0.6rem 1rem;
+  font-weight: 600;
+  z-index: 200;
+}
+
+.skip-link:focus {
+  left: 1rem;
+  top: 1rem;
+}
+
+.container {
+  width: min(100% - 2.5rem, var(--max-width));
+  margin-inline: auto;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+  margin: 0;
+  color: var(--ink);
+}
+
+p {
+  margin: 0;
+}
+
+/* Header */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(2, 3, 6, 0.84);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--line);
+}
+
+.header-inner {
+  height: 70px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  font-size: 0.98rem;
+}
+
+.brand-mark {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  background: var(--brand-gradient);
+  box-shadow: 0 0 12px rgba(0, 229, 255, 0.55);
+  display: inline-block;
+}
+
+.brand-text {
+  background: var(--brand-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.brand-tld {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: 0.85rem;
+  color: var(--accent-software);
+  margin-left: -0.35rem;
+}
+
+.nav-desktop {
+  display: flex;
+  align-items: center;
+  gap: 1.75rem;
+  font-size: 0.9rem;
+  color: var(--ink-muted);
+}
+
+.nav-desktop a {
+  transition: color 0.18s ease;
+}
+
+.nav-desktop a:hover,
+.nav-desktop a:focus-visible {
+  color: var(--ink);
+}
+
+.nav-desktop .nav-cta {
+  color: var(--bg);
+  background: var(--ink);
+  padding: 0.48rem 1rem;
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  font-size: 0.85rem;
+  transition: transform 0.18s ease, background-color 0.18s ease;
+}
+
+.nav-desktop .nav-cta:hover {
+  background: #ffffff;
+  color: var(--bg);
+  transform: translateY(-1px);
+}
+
+.menu-toggle {
+  display: none;
+  background: transparent;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  width: 40px;
+  height: 40px;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 6px;
+  cursor: pointer;
+}
+
+.menu-toggle span {
+  width: 18px;
+  height: 1.5px;
+  background: var(--ink);
+  display: block;
+  transition: transform 0.2s ease;
+}
+
+.nav-mobile {
+  border-top: 1px solid var(--line);
+  padding: 1rem 1.25rem 1.4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  background: var(--bg);
+}
+
+.nav-mobile[hidden] {
+  display: none;
+}
+
+.nav-mobile a {
+  font-size: 1rem;
+  color: var(--ink-muted);
+  padding: 0.25rem 0;
+}
+
+/* Hero */
+.hero {
+  position: relative;
+  padding: 4.8rem 0 4.6rem;
+  border-bottom: 1px solid var(--line);
+  overflow: hidden;
+  background:
+    radial-gradient(700px 420px at 32% 18%, rgba(0, 229, 255, 0.11), transparent 68%),
+    radial-gradient(560px 380px at 84% 78%, rgba(255, 43, 214, 0.095), transparent 70%),
+    radial-gradient(420px 320px at 10% 72%, rgba(0, 255, 157, 0.065), transparent 72%),
+    var(--bg);
+}
+
+.signal-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0.6;
+}
+
+.hero-grid {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(300px, 0.88fr);
+  gap: 3.25rem;
+  align-items: start;
+}
+
+.eyebrow,
+.section-index,
+.mono-label,
+.mono-muted {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.eyebrow {
+  color: var(--accent-software);
+  margin-bottom: 0.85rem;
+}
+
+.hero-signature {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-size: clamp(2.15rem, 4.4vw, 3.55rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+  background: var(--brand-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 22px rgba(0, 229, 255, 0.28));
+  margin-bottom: 0.75rem;
+}
+
+.hero-spectrum {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.5rem;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(0.95rem, 1.45vw, 1.12rem);
+  letter-spacing: -0.01em;
+  margin-bottom: 1.25rem;
+}
+
+.spec-sep {
+  color: rgba(245, 247, 252, 0.55);
+  font-weight: 500;
+}
+
+.spec-cyan {
+  color: var(--accent-software);
+  text-shadow: 0 0 14px rgba(0, 229, 255, 0.45);
+}
+
+.spec-yellow {
+  color: var(--accent-emergencies);
+  text-shadow: 0 0 14px rgba(255, 230, 0, 0.42);
+}
+
+.spec-magenta {
+  color: var(--accent-creative);
+  text-shadow: 0 0 14px rgba(255, 43, 214, 0.48);
+}
+
+.spec-mint {
+  color: var(--accent-cyber);
+  text-shadow: 0 0 14px rgba(0, 255, 157, 0.42);
+}
+
+.hero h1 {
+  font-size: clamp(1.85rem, 3.4vw, 2.75rem);
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+  font-weight: 700;
+  max-width: 22ch;
+  margin-bottom: 1.25rem;
+  color: var(--ink);
+}
+
+.hero-lead {
+  font-size: 1.04rem;
+  color: var(--ink-muted);
+  max-width: 56ch;
+  margin-bottom: 1.9rem;
+}
+
+.hero-lead strong {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  margin-bottom: 2.5rem;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.82rem 1.35rem;
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  font-size: 0.92rem;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: transform 0.18s ease, background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+}
+
+.btn-primary {
+  background: var(--accent-software);
+  color: #020306;
+  box-shadow: 0 0 22px rgba(0, 229, 255, 0.25);
+}
+
+.btn-primary:hover {
+  background: #4ef0ff;
+  box-shadow: 0 0 28px rgba(0, 229, 255, 0.42);
+}
+
+.btn-secondary {
+  background: var(--surface);
+  color: var(--ink);
+  border-color: var(--line-strong);
+}
+
+.btn-secondary:hover {
+  background: var(--surface-hover);
+  border-color: rgba(255, 43, 214, 0.55);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--ink-muted);
+  border-color: var(--line);
+}
+
+.btn-ghost:hover {
+  color: var(--ink);
+  border-color: var(--line-strong);
+}
+
+.hero-meta {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.15rem 1.4rem;
+  padding-top: 1.65rem;
+  border-top: 1px solid var(--line);
+  margin: 0;
+}
+
+.hero-meta dt {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-dim);
+  margin-bottom: 0.35rem;
+}
+
+.hero-meta dd {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--ink-muted);
+  line-height: 1.45;
+}
+
+/* Interactive Pillar Spotlight Panel */
+.hero-panel {
+  background: linear-gradient(180deg, rgba(11, 14, 24, 0.96), rgba(6, 8, 16, 0.96));
+  border: 1px solid rgba(0, 229, 255, 0.16);
+  border-radius: var(--radius-lg);
+  padding: 1.35rem;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65), 0 0 36px rgba(0, 229, 255, 0.06);
+}
+
+.panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-bottom: 1rem;
+  margin-bottom: 1rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.mono-label {
+  color: var(--ink-muted);
+}
+
+.mono-muted {
+  color: var(--ink-dim);
+}
+
+.status-text {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--accent-cyber);
+}
+
+.pillar-rail {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.rail-item {
+  width: 100%;
+  text-align: left;
+  background: rgba(255, 255, 255, 0.015);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  padding: 0.82rem 0.95rem;
+  display: grid;
+  grid-template-columns: 4px minmax(0, 1fr) auto;
+  gap: 0.85rem;
+  align-items: center;
+  cursor: pointer;
+  transition: background-color 0.18s ease, border-color 0.18s ease;
+}
+
+.rail-item:hover {
+  background: var(--surface-hover);
+  border-color: var(--line-strong);
+}
+
+.rail-item.is-active {
+  background: var(--surface-hover);
+  border-color: rgba(243, 243, 238, 0.24);
+}
+
+.rail-accent {
+  width: 4px;
+  height: 100%;
+  min-height: 34px;
+  border-radius: 99px;
+  opacity: 0.45;
+  transition: opacity 0.18s ease;
+}
+
+.rail-item.is-active .rail-accent {
+  opacity: 1;
+}
+
+.accent-software { background: var(--accent-software); }
+.accent-cyber { background: var(--accent-cyber); }
+.accent-creative { background: var(--accent-creative); }
+.accent-emergencies { background: var(--accent-emergencies); }
+
+.rail-content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.18rem;
+}
+
+.rail-title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.98rem;
+  color: var(--ink);
+}
+
+.rail-desc {
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+  line-height: 1.4;
+}
+
+.rail-arrow {
+  color: var(--ink-dim);
+  font-family: var(--font-mono);
+  transition: transform 0.18s ease, color 0.18s ease;
+}
+
+.rail-item.is-active .rail-arrow,
+.rail-item:hover .rail-arrow {
+  color: var(--ink);
+  transform: translateX(3px);
+}
+
+.panel-readout {
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+}
+
+.readout-tag {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  color: var(--accent-software);
+  margin-bottom: 0.45rem;
+}
+
+.readout-text {
+  font-size: 0.88rem;
+  color: var(--ink-muted);
+  line-height: 1.55;
+  margin-bottom: 0.85rem;
+}
+
+.readout-link {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--ink);
+  border-bottom: 1px solid var(--line-strong);
+  padding-bottom: 2px;
+  transition: border-color 0.18s ease;
+}
+
+.readout-link:hover {
+  border-color: var(--ink);
+}
+
+/* Sections */
+.section {
+  padding: 5.5rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.section-alt {
+  background: var(--bg-alt);
+}
+
+.section-head {
+  max-width: 68ch;
+  margin-bottom: 3rem;
+}
+
+.section-head-row {
+  max-width: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 2rem;
+}
+
+.section-head-row > div:first-child {
+  max-width: 58ch;
+}
+
+.section-index {
+  color: var(--ink-dim);
+  margin-bottom: 0.75rem;
+}
+
+.section h2 {
+  font-size: clamp(1.8rem, 3.2vw, 2.65rem);
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+  margin-bottom: 0.9rem;
+}
+
+.section-sub {
+  color: var(--ink-muted);
+  font-size: 1rem;
+}
+
+/* Pillars Section */
+.pillars-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin-bottom: 1.5rem;
+}
+
+.pillars-grid-4 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.pillar-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-top-width: 2px;
+  border-radius: var(--radius-md);
+  padding: 1.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.pillar-software { border-top-color: var(--accent-software); }
+.pillar-cyber { border-top-color: var(--accent-cyber); }
+.pillar-creative { border-top-color: var(--accent-creative); }
+.pillar-emergencies { border-top-color: var(--accent-emergencies); }
+
+.pillar-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.pillar-card h3 {
+  font-size: 1.28rem;
+  letter-spacing: -0.02em;
+}
+
+.pillar-card > p {
+  font-size: 0.94rem;
+  color: var(--ink-muted);
+}
+
+.pillar-list {
+  list-style: none;
+  margin: auto 0 0;
+  padding: 1rem 0 0;
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  color: var(--ink-muted);
+}
+
+.pillar-list li {
+  position: relative;
+  padding-left: 0.95rem;
+}
+
+.pillar-list li::before {
+  content: '—';
+  position: absolute;
+  left: 0;
+  color: var(--ink-dim);
+}
+
+.backbone-strip {
+  background: linear-gradient(90deg, rgba(16, 19, 27, 0.95), rgba(11, 13, 19, 0.7));
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  padding: 1.85rem;
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.3fr);
+  gap: 2rem;
+  align-items: start;
+}
+
+.backbone-strip h3 {
+  font-size: 1.35rem;
+  letter-spacing: -0.02em;
+  margin-top: 0.5rem;
+  line-height: 1.25;
+}
+
+.backbone-strip p {
+  font-size: 0.95rem;
+  color: var(--ink-muted);
+}
+
+.backbone-note {
+  margin-top: 0.85rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--line);
+  font-size: 0.9rem;
+}
+
+.backbone-note strong {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+/* Filter Bar & Projects */
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.filter-btn {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: 0.52rem 0.85rem;
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: var(--ink-muted);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+}
+
+.filter-btn:hover {
+  color: var(--ink);
+  border-color: var(--line-strong);
+}
+
+.filter-btn.is-active {
+  background: var(--ink);
+  color: var(--bg);
+  border-color: var(--ink);
+}
+
+.filter-count {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  opacity: 0.72;
+}
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.project-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  padding: 1.65rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.95rem;
+  transition: border-color 0.18s ease, transform 0.18s ease, background-color 0.18s ease;
+}
+
+.project-card:hover {
+  border-color: var(--line-strong);
+  background: var(--surface-hover);
+  transform: translateY(-2px);
+}
+
+.project-card.is-hidden {
+  display: none;
+}
+
+.project-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  color: var(--ink-dim);
+}
+
+.cat-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.dot-software { background: var(--accent-software); }
+.dot-cyber { background: var(--accent-cyber); }
+.dot-creative { background: var(--accent-creative); }
+.dot-emergencies { background: var(--accent-emergencies); }
+
+.project-card-upcoming {
+  border-style: dashed;
+  background: rgba(16, 19, 27, 0.72);
+}
+
+.status-upcoming {
+  color: var(--accent-creative);
+}
+
+.project-card h3 {
+  font-size: 1.25rem;
+  letter-spacing: -0.02em;
+}
+
+.project-card p {
+  font-size: 0.93rem;
+  color: var(--ink-muted);
+}
+
+.tag-row {
+  list-style: none;
+  margin: auto 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.tag-row li {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--ink-muted);
+  background: rgba(243, 243, 238, 0.045);
+  border: 1px solid var(--line);
+  padding: 0.22rem 0.55rem;
+  border-radius: 4px;
+}
+
+.project-links {
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.15rem;
+  font-size: 0.86rem;
+  font-weight: 500;
+}
+
+.project-links a {
+  color: var(--ink-muted);
+  transition: color 0.16s ease;
+}
+
+.project-links a:hover {
+  color: var(--ink);
+}
+
+.project-links .link-primary {
+  color: var(--ink);
+}
+
+/* Services */
+.services-list {
+  border-top: 1px solid var(--line);
+}
+
+.service-row {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr) auto;
+  gap: 1.5rem;
+  align-items: start;
+  padding: 1.6rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.service-num {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--ink-dim);
+  padding-top: 0.25rem;
+}
+
+.service-body h3 {
+  font-size: 1.2rem;
+  letter-spacing: -0.02em;
+  margin-bottom: 0.45rem;
+}
+
+.service-body p {
+  font-size: 0.94rem;
+  color: var(--ink-muted);
+  max-width: 66ch;
+}
+
+.service-pillar {
+  font-family: var(--font-mono);
+  font-size: 0.73rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 0.3rem 0.65rem;
+  border-radius: 4px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  white-space: nowrap;
+}
+
+.tag-software { color: var(--accent-software); }
+.tag-cyber { color: var(--accent-cyber); }
+.tag-creative { color: var(--accent-creative); }
+.tag-emergencies { color: var(--accent-emergencies); }
+
+/* Stack */
+.stack-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin-bottom: 1.5rem;
+}
+
+.stack-group {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  padding: 1.45rem 1.55rem;
+}
+
+.stack-heading {
+  font-size: 1rem;
+  letter-spacing: -0.01em;
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin-bottom: 0.75rem;
+}
+
+.stack-items {
+  font-size: 0.92rem;
+  color: var(--ink-muted);
+  line-height: 1.75;
+}
+
+.waves-grid {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  padding: 1.5rem 1.65rem;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem 2rem;
+}
+
+.wave-item p {
+  margin-top: 0.45rem;
+  font-size: 0.9rem;
+  color: var(--ink-muted);
+  line-height: 1.55;
+}
+
+/* Trajectory */
+.trajectory-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.85fr);
+  gap: 2.5rem;
+  align-items: start;
+}
+
+.timeline {
+  border-top: 1px solid var(--line);
+}
+
+.timeline-item {
+  display: grid;
+  grid-template-columns: 120px minmax(0, 1fr);
+  gap: 1.25rem;
+  padding: 1.35rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.timeline-date {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--ink-dim);
+  padding-top: 0.2rem;
+}
+
+.timeline-item h3 {
+  font-size: 1.05rem;
+  letter-spacing: -0.015em;
+  margin-bottom: 0.35rem;
+}
+
+.timeline-item p {
+  font-size: 0.91rem;
+  color: var(--ink-muted);
+}
+
+.edu-box {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  padding: 1.65rem;
+}
+
+.edu-list {
+  list-style: none;
+  margin: 1rem 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.95rem;
+}
+
+.edu-list li {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  padding-bottom: 0.9rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.edu-list li:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.edu-list strong {
+  font-size: 0.93rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.edu-list span {
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+}
+
+.channels-block {
+  margin-top: 1.5rem;
+  padding-top: 1.35rem;
+  border-top: 1px solid var(--line);
+}
+
+.channels-note {
+  margin-top: 0.55rem;
+  font-size: 0.85rem;
+  color: var(--ink-muted);
+  line-height: 1.5;
+}
+
+.channels-links {
+  margin-top: 0.85rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.channels-links a {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 0.35rem 0.65rem;
+  transition: color 0.16s ease, border-color 0.16s ease;
+}
+
+.channels-links a:hover {
+  color: var(--ink);
+  border-color: var(--line-strong);
+}
+
+/* Contact & Footer */
+.section-contact {
+  background:
+    radial-gradient(520px 260px at 80% 50%, rgba(0, 229, 255, 0.08), transparent 70%),
+    radial-gradient(420px 240px at 18% 75%, rgba(255, 43, 214, 0.06), transparent 72%),
+    var(--bg-alt);
+}
+
+.contact-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.contact-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+}
+
+.copy-feedback {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--accent-cyber);
+  min-height: 1.2rem;
+}
+
+.site-footer {
+  padding: 2rem 0;
+  background: var(--bg);
+}
+
+.footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  font-size: 0.85rem;
+  color: var(--ink-dim);
+}
+
+/* Responsive */
+@media (max-width: 980px) {
+  .hero-grid,
+  .pillars-grid,
+  .pillars-grid-4,
+  .backbone-strip,
+  .trajectory-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero {
+    padding: 4rem 0 3.75rem;
+  }
+
+  .hero h1 {
+    max-width: 18ch;
+  }
+}
+
+@media (max-width: 760px) {
+  .nav-desktop {
+    display: none;
+  }
+
+  .menu-toggle {
+    display: inline-flex;
+  }
+
+  .hero-meta,
+  .projects-grid,
+  .stack-grid,
+  .waves-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .service-row {
+    grid-template-columns: 1fr;
+    gap: 0.65rem;
+  }
+
+  .service-pillar {
+    justify-self: start;
+  }
+
+  .timeline-item {
+    grid-template-columns: 1fr;
+    gap: 0.35rem;
+  }
+
+  .section {
+    padding: 4rem 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .btn,
+  .project-card,
+  .rail-arrow {
+    transition: none;
+  }
+}
+  </style>
 </head>
-<body class="bg-slate-950 text-slate-100 antialiased">
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
 
-    <!-- Navbar -->
-    <nav class="fixed w-full bg-slate-950/80 backdrop-blur-md border-b border-slate-800 z-50">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex justify-between h-16 items-center">
-                <a href="#" class="text-xl font-bold tracking-tight">Miguel<span class="text-primary">.dev</span></a>
-                <div class="hidden md:flex space-x-8 text-sm font-medium">
-                    <a href="#sobre-mi" class="hover:text-primary transition">Sobre mí</a>
-                    <a href="#proyectos" class="hover:text-primary transition">Proyectos</a>
-                    <a href="#casos" class="hover:text-primary transition">Casos</a>
-                    <a href="#stack" class="hover:text-primary transition">Stack</a>
-                    <a href="#contacto" class="hover:text-primary transition">Contacto</a>
-                </div>
-                <a href="https://github.com/Migueltejada86" target="_blank" class="text-sm bg-primary hover:bg-sky-600 px-4 py-2 rounded-lg font-medium transition">GitHub</a>
-            </div>
-        </div>
+  <!-- Header -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="#inicio" class="brand" aria-label="Miguel Tejada — Inicio">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-text">MIGUEL TEJADA</span>
+        <span class="brand-tld">.dev</span>
+      </a>
+
+      <nav class="nav-desktop" aria-label="Navegación principal">
+        <a href="#pilares">4 Pilares</a>
+        <a href="#proyectos">Proyectos</a>
+        <a href="#servicios">Servicios</a>
+        <a href="#stack">Stack &amp; Olas</a>
+        <a href="#trayectoria">Trayectoria</a>
+        <a href="#contacto" class="nav-cta">Contacto</a>
+      </nav>
+
+      <button
+        type="button"
+        class="menu-toggle"
+        id="menu-toggle"
+        aria-expanded="false"
+        aria-controls="nav-mobile"
+        aria-label="Abrir menú de navegación"
+      >
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+
+    <nav class="nav-mobile" id="nav-mobile" aria-label="Navegación móvil" hidden>
+      <a href="#pilares">4 Pilares</a>
+      <a href="#proyectos">Proyectos</a>
+      <a href="#servicios">Servicios</a>
+      <a href="#stack">Stack &amp; Olas</a>
+      <a href="#trayectoria">Trayectoria</a>
+      <a href="#contacto">Contacto</a>
     </nav>
+  </header>
 
+  <main id="contenido">
     <!-- Hero -->
-    <section class="pt-32 pb-20 px-4">
-        <div class="max-w-6xl mx-auto text-center">
-            <p class="text-primary font-medium mb-4 tracking-widest uppercase text-sm">Python · AI Agents · Cybersecurity</p>
-            <h1 class="text-5xl md:text-7xl font-bold tracking-tight mb-6">
-                Miguel Angel<br><span class="text-primary">Tejada</span>
-            </h1>
-            <p class="text-xl md:text-2xl text-slate-400 max-w-3xl mx-auto mb-10 leading-relaxed">
-                Desarrollador Python enfocado en agentes de IA, pipelines de AppSec y automatización. 
-                Construyo sistemas que detectan, explican y corrigen vulnerabilidades de forma autónoma.
-            </p>
-            <div class="flex flex-col sm:flex-row gap-4 justify-center">
-                <a href="#proyectos" class="bg-primary hover:bg-sky-600 px-8 py-4 rounded-xl font-semibold transition">Ver proyectos</a>
-                <a href="#contacto" class="border border-slate-700 hover:border-primary px-8 py-4 rounded-xl font-semibold transition">Contactar</a>
+    <section class="hero" id="inicio">
+      <canvas id="signal-canvas" class="signal-canvas" aria-hidden="true"></canvas>
+
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">ALTA GRACIA, CÓRDOBA · VISUALS, BEATS &amp; SYSTEMS</p>
+          <p class="hero-signature" aria-hidden="true">MIGUEL TEJADA</p>
+          <p class="hero-spectrum" aria-label="Código, Diseño, IA, Video, Música, Imagen y Emergencias">
+            <span class="spec-cyan">Código</span><span class="spec-sep">+</span>
+            <span class="spec-yellow">Diseño</span><span class="spec-sep">+</span>
+            <span class="spec-magenta">IA</span><span class="spec-sep">+</span>
+            <span class="spec-mint">Video</span><span class="spec-sep">/</span>
+            <span class="spec-yellow">Música</span><span class="spec-sep">/</span>
+            <span class="spec-cyan">Imagen</span>
+          </p>
+          <h1>Hago que las ideas se vean bien y funcionen mejor.</h1>
+          <p class="hero-lead">
+            Soy <strong>Miguel Ángel Tejada</strong>. Trabajo con cuatro pilares en equilibrio y crecimiento progresivo:
+            <strong>software e IA aplicada</strong>, <strong>ciberseguridad / AppSec</strong>,
+            <strong>creatividad visual, foto, audio y redes</strong>, y <strong>emergencias, bomberos e higiene y seguridad</strong>.
+            Me importa tanto la pieza final como el sistema y el criterio que la sostienen.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#proyectos" class="btn btn-primary" id="cta-proyectos">Explorar proyectos</a>
+            <a href="#contacto" class="btn btn-secondary" id="cta-contacto">Iniciar una conversación</a>
+          </div>
+
+          <dl class="hero-meta" aria-label="Resumen de los 4 pilares">
+            <div>
+              <dt>01 · Software &amp; IA</dt>
+              <dd>Python, Django, Postgres, VPS, RAG &amp; n8n</dd>
             </div>
-            <div class="mt-12 flex justify-center gap-6 text-sm text-slate-500">
-                <span>📍 Alta Gracia, Córdoba, Argentina</span>
-                <span>•</span>
-                <span>Disponible para freelance</span>
+            <div>
+              <dt>02 · Seguridad</dt>
+              <dd>AppSec en prod, SAST Multi-Agente &amp; OWASP</dd>
             </div>
+            <div>
+              <dt>03 · Creativo &amp; CM</dt>
+              <dd>Diseño, GenAI, Video, Foto, Audio &amp; Redes</dd>
+            </div>
+            <div>
+              <dt>04 · Emergencias</dt>
+              <dd>+15 años · +500 intervenciones · IRAM/NFPA</dd>
+            </div>
+          </dl>
         </div>
+
+        <aside class="hero-panel" aria-label="Selector rápido de enfoque">
+          <div class="panel-header">
+            <span class="mono-label">4 PILARES EN EQUILIBRIO</span>
+            <span class="status-text">Disponible · AR / Remoto</span>
+          </div>
+
+          <div class="pillar-rail">
+            <button type="button" class="rail-item is-active" data-spotlight="software" id="spotlight-software">
+              <span class="rail-accent accent-software" aria-hidden="true"></span>
+              <span class="rail-content">
+                <span class="rail-title">Software, Django &amp; IA</span>
+                <span class="rail-desc">Python, Django, Postgres, VPS, Mercado Pago, RAG y n8n.</span>
+              </span>
+              <span class="rail-arrow" aria-hidden="true">→</span>
+            </button>
+
+            <button type="button" class="rail-item" data-spotlight="cyber" id="spotlight-cyber">
+              <span class="rail-accent accent-cyber" aria-hidden="true"></span>
+              <span class="rail-content">
+                <span class="rail-title">Ciberseguridad &amp; AppSec</span>
+                <span class="rail-desc">AppSec en producción, SAST con IA, auditorías web y HTB.</span>
+              </span>
+              <span class="rail-arrow" aria-hidden="true">→</span>
+            </button>
+
+            <button type="button" class="rail-item" data-spotlight="creative" id="spotlight-creative">
+              <span class="rail-accent accent-creative" aria-hidden="true"></span>
+              <span class="rail-content">
+                <span class="rail-title">Creativo, Foto, Audio &amp; Redes</span>
+                <span class="rail-desc">Diseño, video, GenAI + post, fotografía, CM, Resolume y beats.</span>
+              </span>
+              <span class="rail-arrow" aria-hidden="true">→</span>
+            </button>
+
+            <button type="button" class="rail-item" data-spotlight="emergencies" id="spotlight-emergencies">
+              <span class="rail-accent accent-emergencies" aria-hidden="true"></span>
+              <span class="rail-content">
+                <span class="rail-title">Emergencias, Incendios &amp; HyS</span>
+                <span class="rail-desc">Paramédico UTIM, auditorías IRAM/NFPA y clases prácticas.</span>
+              </span>
+              <span class="rail-arrow" aria-hidden="true">→</span>
+            </button>
+          </div>
+
+          <div class="panel-readout" id="spotlight-readout" aria-live="polite">
+            <p class="readout-tag" id="readout-tag">PILAR 01 · SOFTWARE, DJANGO &amp; IA</p>
+            <p class="readout-text" id="readout-text">
+              Base sólida en Python, Django, PostgreSQL, Linux VPS (Gunicorn + Nginx), Mercado Pago (warning.com.ar en producción), RAG y n8n — consolidando en paralelo frontend JS/TS/React.
+            </p>
+            <a href="#proyectos" class="readout-link" id="readout-link" data-jump-filter="software">
+              Ver proyectos de Software &amp; IA →
+            </a>
+          </div>
+        </aside>
+      </div>
     </section>
 
-    <!-- Sobre mí -->
-    <section id="sobre-mi" class="py-20 px-4 bg-slate-900/50">
-        <div class="max-w-6xl mx-auto">
-            <h2 class="text-3xl md:text-4xl font-bold mb-12 text-center">Sobre mí</h2>
-            <div class="grid md:grid-cols-2 gap-12 items-center">
-                <div>
-                    <p class="text-lg text-slate-300 leading-relaxed mb-6">
-                        Soy desarrollador Python autodidacta con foco en Inteligencia Artificial aplicada, agentes multi-agente y ciberseguridad. 
-                        Me especializo en construir pipelines que combinan SAST, LLMs y automatización para resolver problemas reales de seguridad y productividad.
-                    </p>
-                    <p class="text-lg text-slate-300 leading-relaxed mb-6">
-                        Trabajo tanto en productos para comercios locales (landing + auth + Postgres) como en herramientas de AppSec y orquestadores de agentes. 
-                        Mi objetivo a mediano/largo plazo es evolucionar hacia roles de CISO, combinando visión técnica profunda con criterio de riesgo y producto.
-                    </p>
-                    <div class="flex flex-wrap gap-3 mt-8">
-                        <span class="bg-slate-800 px-4 py-2 rounded-full text-sm">Python</span>
-                        <span class="bg-slate-800 px-4 py-2 rounded-full text-sm">LangChain / CrewAI</span>
-                        <span class="bg-slate-800 px-4 py-2 rounded-full text-sm">Semgrep + OWASP</span>
-                        <span class="bg-slate-800 px-4 py-2 rounded-full text-sm">RAG</span>
-                        <span class="bg-slate-800 px-4 py-2 rounded-full text-sm">AppSec</span>
-                    </div>
-                </div>
-                <div class="bg-slate-800/50 border border-slate-700 rounded-2xl p-8">
-                    <h3 class="text-xl font-semibold mb-4">Enfoque actual</h3>
-                    <ul class="space-y-3 text-slate-300">
-                        <li class="flex items-start"><span class="text-primary mr-3">▸</span> Pipelines multi-agente de AppSec (detección → explicación → parche)</li>
-                        <li class="flex items-start"><span class="text-primary mr-3">▸</span> Orquestadores de agentes para labs de ciberseguridad</li>
-                        <li class="flex items-start"><span class="text-primary mr-3">▸</span> Productos reales: landing + fidelización + auth</li>
-                        <li class="flex items-start"><span class="text-primary mr-3">▸</span> Documentación pensada para portafolio y reclutadores</li>
-                    </ul>
-                </div>
-            </div>
+    <!-- Pilares -->
+    <section class="section" id="pilares">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-index">01 / LOS 4 PILARES</p>
+          <h2>Pesos repartidos, avance progresivo y transparencia real.</h2>
+          <p class="section-sub">
+            Cada frente tiene peso propio y crece por olas, sin inflar lo que está en consolidación
+            ni esconder las raíces prácticas que sostienen cómo pienso y resuelvo problemas.
+          </p>
         </div>
+
+        <div class="pillars-grid pillars-grid-4">
+          <article class="pillar-card pillar-software">
+            <div class="pillar-top">
+              <span class="mono-label">PILAR 01</span>
+              <span class="mono-muted">~25%</span>
+            </div>
+            <h3>Software, Django &amp; IA</h3>
+            <p>
+              Núcleo real en Python, Django, PostgreSQL, Linux VPS (Gunicorn + Nginx), integración de Mercado Pago,
+              agentes IA, RAG y n8n — consolidando en paralelo los fundamentos de frontend JS/TS/React.
+            </p>
+            <ul class="pillar-list">
+              <li>Base activa: Python, Django, FastAPI, Postgres/MySQL, Linux VPS, RAG, n8n</li>
+              <li>En consolidación: HTML5/CSS3, JS, TS, React, TanStack, Better Auth</li>
+              <li>Producción real: warning.com.ar, ASGARD, Movie RAG, Sazón POS, bots</li>
+            </ul>
+          </article>
+
+          <article class="pillar-card pillar-cyber">
+            <div class="pillar-top">
+              <span class="mono-label">PILAR 02</span>
+              <span class="mono-muted">~25%</span>
+            </div>
+            <h3>Ciberseguridad &amp; AppSec</h3>
+            <p>
+              Controles AppSec en producción (CSRF, XSS, SQLi, sesiones/roles, logs de pago), pipelines SAST
+              multi-agente, auditorías prácticas de webapps y entrenamiento defensivo continuo.
+            </p>
+            <ul class="pillar-list">
+              <li>AppSec en producción (warning.com.ar) · OWASP Top 10, ASVS &amp; LLM Top 10</li>
+              <li>Semgrep + GPT-4 (Vulpy) · Auditoría práctica en El Gringo 3.0</li>
+              <li>Hack The Box (máquinas y Sherlocks), Kali, Nmap, Burp, logs .evtx</li>
+            </ul>
+          </article>
+
+          <article class="pillar-card pillar-creative">
+            <div class="pillar-top">
+              <span class="mono-label">PILAR 03</span>
+              <span class="mono-muted">~25%</span>
+            </div>
+            <h3>Creativo, Foto, Audio &amp; Redes</h3>
+            <p>
+              Diseño UI/branding, edición y motion, GenAI + post-producción, fotografía, gestión de redes (CM),
+              live visuals, dibujo/tattoo y música. Portfolio creativo en construcción progresiva desde cero.
+            </p>
+            <ul class="pillar-list">
+              <li>Adobe (PS, AE, Pr), DaVinci, CapCut, Figma, Webflow, Fotografía &amp; CM</li>
+              <li>ComfyUI, Higgsfield, Runway, Kling, Luma · Resolume &amp; TouchDesigner</li>
+              <li>FL Studio, Rekordbox · Three.js &amp; GSAP en expansión progresiva</li>
+            </ul>
+          </article>
+
+          <article class="pillar-card pillar-emergencies">
+            <div class="pillar-top">
+              <span class="mono-label">PILAR 04</span>
+              <span class="mono-muted">~25%</span>
+            </div>
+            <h3>Emergencias, Incendios &amp; HyS</h3>
+            <p>
+              +15 años en terreno: Paramédico UTIM, ex Jefe de Turno de Bomberos Industriales (VW CIC) y Cabo 1°
+              (+500 intervenciones reales, +200 operarios capacitados). Base de crisis, auditorías IRAM/NFPA y clases.
+            </p>
+            <ul class="pillar-list">
+              <li>Instructor 1° Nivel BVAG · Ayudante Instructor Rescate Vehicular Pesado</li>
+              <li>Clases: matafuegos, lucha contra incendio, rescate vehicular y primeros auxilios</li>
+              <li>Auditorías IRAM/NFPA (rociadores, hidrantes, detección), CFBT, MATPEL &amp; D3</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="backbone-strip">
+          <div class="backbone-col">
+            <span class="mono-label">ECOSISTEMA DE MEDIOS · EN PREPARACIÓN</span>
+            <h3>Streaming, YouTube y redes para mostrar el proceso real.</h3>
+          </div>
+          <div class="backbone-col">
+            <p>
+              Estoy preparando el salto a <strong>streaming en producción</strong> (<strong>Kick, Twitch, TikTok y YouTube</strong>:
+              reacciones a la actualidad con crítica personal, incluyendo <strong>Anti Buena Onda</strong> con mirada local y provincial
+              de tinte social y político), junto con redes (<strong>@malvado_migue</strong>).
+            </p>
+            <p class="backbone-note">
+              Todavía está en etapa de pre-producción y ajuste — igual que <strong>Eficiencia Política</strong>
+              (en armado inicial). Cuando salga al aire va a mostrar el proceso real para conectar audiencia, clientes y colaboradores.
+            </p>
+          </div>
+        </div>
+      </div>
     </section>
 
     <!-- Proyectos -->
-    <section id="proyectos" class="py-20 px-4">
-        <div class="max-w-6xl mx-auto">
-            <h2 class="text-3xl md:text-4xl font-bold mb-4 text-center">Proyectos</h2>
-            <p class="text-center text-slate-400 mb-12">Selección de trabajos con enfoque en IA, seguridad y productos reales.</p>
-            
-            <div class="flex justify-center gap-3 mb-10 flex-wrap">
-                <button onclick="filterProjects('all')" class="filter-btn px-5 py-2 rounded-full bg-primary text-white text-sm font-medium">Todos</button>
-                <button onclick="filterProjects('cyber')" class="filter-btn px-5 py-2 rounded-full bg-slate-800 text-slate-300 text-sm font-medium hover:bg-slate-700">Cybersecurity</button>
-                <button onclick="filterProjects('ai')" class="filter-btn px-5 py-2 rounded-full bg-slate-800 text-slate-300 text-sm font-medium hover:bg-slate-700">IA / Agentes</button>
-                <button onclick="filterProjects('web')" class="filter-btn px-5 py-2 rounded-full bg-slate-800 text-slate-300 text-sm font-medium hover:bg-slate-700">Web / Producto</button>
-            </div>
+    <section class="section section-alt" id="proyectos">
+      <div class="container">
+        <div class="section-head section-head-row">
+          <div>
+            <p class="section-index">02 / PROYECTOS &amp; LÍNEAS REALES</p>
+            <h2>Trabajos en producción, prototipos y proyectos en armado.</h2>
+            <p class="section-sub">
+              Cada tarjeta indica su estado real (en producción, live, prototipo o en pre-producción). Filtrá por pilar
+              o explorá los proyectos puente.
+            </p>
+          </div>
 
-            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6" id="projects-grid">
-                <!-- Vulpy -->
-                <article class="project-card cyber card-hover bg-slate-900 border border-slate-800 rounded-2xl p-6" data-category="cyber">
-                    <div class="text-xs font-semibold text-primary mb-3">APPSEC · MULTI-AGENTE</div>
-                    <h3 class="text-xl font-bold mb-3">Vulpy</h3>
-                    <p class="text-slate-400 text-sm mb-6 leading-relaxed">De alertas de Semgrep a parches y tests en segundos. Pipeline multi-agente que explica, corrige y valida vulnerabilidades automáticamente.</p>
-                    <div class="flex gap-3">
-                        <a href="casos/vulpy.html" class="text-primary text-sm font-medium hover:underline">Caso de estudio →</a>
-                        <a href="https://github.com/Migueltejada86/vulpy-ai-sec" target="_blank" class="text-slate-500 text-sm hover:text-white">GitHub</a>
-                    </div>
-                </article>
-
-                <!-- Gendo / Lab Crew -->
-                <article class="project-card cyber card-hover bg-slate-900 border border-slate-800 rounded-2xl p-6" data-category="cyber">
-                    <div class="text-xs font-semibold text-primary mb-3">ORQUESTADOR · LABS</div>
-                    <h3 class="text-xl font-bold mb-3">Gendo / Lab Crew</h3>
-                    <p class="text-slate-400 text-sm mb-6 leading-relaxed">Equipo de agentes que acelera labs de ciberseguridad: recon, análisis y documentación en paralelo bajo un orquestador central.</p>
-                    <div class="flex gap-3">
-                        <a href="casos/gendo.html" class="text-primary text-sm font-medium hover:underline">Caso de estudio →</a>
-                        <a href="https://github.com/Migueltejada86" target="_blank" class="text-slate-500 text-sm hover:text-white">GitHub</a>
-                    </div>
-                </article>
-
-                <!-- ULTRON -->
-                <article class="project-card ai card-hover bg-slate-900 border border-slate-800 rounded-2xl p-6" data-category="ai">
-                    <div class="text-xs font-semibold text-primary mb-3">ORQUESTADOR IA</div>
-                    <h3 class="text-xl font-bold mb-3">ULTRON</h3>
-                    <p class="text-slate-400 text-sm mb-6 leading-relaxed">Orquestador que coordina agentes especializados para tareas complejas. Más robusto y escalable que un solo LLM.</p>
-                    <div class="flex gap-3">
-                        <a href="casos/ultron.html" class="text-primary text-sm font-medium hover:underline">Caso de estudio →</a>
-                        <a href="https://github.com/Migueltejada86" target="_blank" class="text-slate-500 text-sm hover:text-white">GitHub</a>
-                    </div>
-                </article>
-
-                <!-- ASGARD -->
-                <article class="project-card web card-hover bg-slate-900 border border-slate-800 rounded-2xl p-6" data-category="web">
-                    <div class="text-xs font-semibold text-primary mb-3">PRODUCTO · FULL STACK</div>
-                    <h3 class="text-xl font-bold mb-3">ASGARD ESTUDIO</h3>
-                    <p class="text-slate-400 text-sm mb-6 leading-relaxed">De papel y capturas a sistema real: landing + puntos por DNI + canje con código. Auth, Postgres y deploy pensado para un local que no paga hosting.</p>
-                    <div class="flex gap-3">
-                        <a href="https://migueltejada86.github.io/asgard-estudio/" target="_blank" class="text-primary text-sm font-medium hover:underline">Live</a>
-                        <a href="https://github.com/Migueltejada86/asgard-estudio" target="_blank" class="text-slate-500 text-sm hover:text-white">GitHub</a>
-                    </div>
-                </article>
-
-                <!-- Movie RAG -->
-                <article class="project-card ai card-hover bg-slate-900 border border-slate-800 rounded-2xl p-6" data-category="ai">
-                    <div class="text-xs font-semibold text-primary mb-3">RAG · AGENTE</div>
-                    <h3 class="text-xl font-bold mb-3">AI Movie Recommender</h3>
-                    <p class="text-slate-400 text-sm mb-6 leading-relaxed">Recomendaciones por significado, no por keywords. RAG + agente que entiende “algo filosófico y oscuro” y trae películas relevantes.</p>
-                    <div class="flex gap-3">
-                        <a href="https://ai-movie-recommender-rag-migue.streamlit.app" target="_blank" class="text-primary text-sm font-medium hover:underline">Demo</a>
-                        <a href="https://github.com/Migueltejada86/ai-movie-recommender-rag" target="_blank" class="text-slate-500 text-sm hover:text-white">GitHub</a>
-                    </div>
-                </article>
-
-                <!-- HTB -->
-                <article class="project-card cyber card-hover bg-slate-900 border border-slate-800 rounded-2xl p-6" data-category="cyber">
-                    <div class="text-xs font-semibold text-primary mb-3">PRACTICE · PENTEST</div>
-                    <h3 class="text-xl font-bold mb-3">HTB Labs</h3>
-                    <p class="text-slate-400 text-sm mb-6 leading-relaxed">Práctica estructurada de pentesting. Writeups claros que documentan el proceso real: recon → exploit → privilegios.</p>
-                    <div class="flex gap-3">
-                        <a href="https://github.com/Migueltejada86/HTB-Labs" target="_blank" class="text-slate-500 text-sm hover:text-white">GitHub</a>
-                    </div>
-                </article>
-            </div>
+          <div class="filter-bar" role="tablist" aria-label="Filtrar proyectos por pilar">
+            <button type="button" class="filter-btn is-active" role="tab" aria-selected="true" data-filter="all" id="filter-all">
+              Todos <span class="filter-count" data-count="all">12</span>
+            </button>
+            <button type="button" class="filter-btn" role="tab" aria-selected="false" data-filter="bridge" id="filter-bridge">
+              Puente <span class="filter-count" data-count="bridge">8</span>
+            </button>
+            <button type="button" class="filter-btn" role="tab" aria-selected="false" data-filter="software" id="filter-software">
+              Software &amp; IA <span class="filter-count" data-count="software">10</span>
+            </button>
+            <button type="button" class="filter-btn" role="tab" aria-selected="false" data-filter="cyber" id="filter-cyber">
+              Ciberseguridad <span class="filter-count" data-count="cyber">5</span>
+            </button>
+            <button type="button" class="filter-btn" role="tab" aria-selected="false" data-filter="creative" id="filter-creative">
+              Creativo <span class="filter-count" data-count="creative">7</span>
+            </button>
+            <button type="button" class="filter-btn" role="tab" aria-selected="false" data-filter="emergencies" id="filter-emergencies">
+              Emergencias &amp; HyS <span class="filter-count" data-count="emergencies">2</span>
+            </button>
+          </div>
         </div>
+
+        <div class="projects-grid" id="projects-grid">
+          <!-- 1. WARNING Indumentaria -->
+          <article class="project-card" data-pillars="software cyber creative" data-bridge="true">
+            <div class="project-meta">
+              <span class="cat-group">
+                <span class="dot dot-software"></span>
+                <span class="dot dot-cyber"></span>
+                <span class="dot dot-creative"></span>
+                DJANGO · APPSEC · E-COMMERCE
+              </span>
+              <span class="project-year">EN PRODUCCIÓN · 2025–2026</span>
+            </div>
+            <h3>WARNING Indumentaria (warning.com.ar)</h3>
+            <p>
+              E-commerce completo en producción con Django + PostgreSQL en VPS Linux (Gunicorn + Nginx):
+              checkout Mercado Pago con webhooks, envíos (retiro, cadete por zonas, Correo Argentino), roles normal/VIP,
+              ventas en local con escáner de código de barras y controles AppSec (CSRF, XSS, SQLi). Incluye demo streetwear en GitHub Pages.
+            </p>
+            <ul class="tag-row">
+              <li>Django + Postgres</li>
+              <li>Linux VPS / Nginx</li>
+              <li>Mercado Pago</li>
+              <li>AppSec OWASP</li>
+              <li>UI Streetwear</li>
+            </ul>
+            <div class="project-links">
+              <a href="https://warning.com.ar" target="_blank" rel="noopener noreferrer" class="link-primary">Sitio en producción ↗</a>
+              <a href="https://migueltejada86.github.io/warning-ecommerce/" target="_blank" rel="noopener noreferrer">Demo streetwear ↗</a>
+              <a href="https://github.com/Migueltejada86/warning-ecommerce" target="_blank" rel="noopener noreferrer">GitHub</a>
+            </div>
+          </article>
+
+          <!-- 2. ULTRON -->
+          <article class="project-card" data-pillars="software cyber" data-bridge="true">
+            <div class="project-meta">
+              <span class="cat-group">
+                <span class="dot dot-software"></span>
+                <span class="dot dot-cyber"></span>
+                CREWAI · DOCKER · ORQUESTADOR 24/7
+              </span>
+              <span class="project-year">EN PRODUCCIÓN · 2026</span>
+            </div>
+            <h3>ULTRON — COO Multi-Agente 24/7</h3>
+            <p>
+              Orquestador operativo en producción detrás de Nginx con SSL: chat COO con 13 tools sobre Google Sheets,
+              webhook de Telegram, CrewAI jerárquico (FILO ventas, AEGIS auditoría OWASP, LEXUS legal),
+              pulso autónomo diario persistido en volumen Docker y fallback automático Groq / Gemini.
+            </p>
+            <ul class="tag-row">
+              <li>Python / FastAPI</li>
+              <li>CrewAI</li>
+              <li>Docker + Nginx SSL</li>
+              <li>Telegram Webhook</li>
+              <li>Groq / Gemini</li>
+            </ul>
+            <div class="project-links">
+              <a href="#contacto" class="link-primary">Arquitectura privada · Consultar →</a>
+            </div>
+          </article>
+
+          <!-- 2. El Gringo 3.0 -->
+          <article class="project-card" data-pillars="cyber creative software" data-bridge="true">
+            <div class="project-meta">
+              <span class="cat-group">
+                <span class="dot dot-cyber"></span>
+                <span class="dot dot-creative"></span>
+                <span class="dot dot-software"></span>
+                APPSEC · UX/UI · WEB
+              </span>
+              <span class="project-year">LIVE · 2026</span>
+            </div>
+            <h3>Ferretería El Gringo 3.0</h3>
+            <p>
+              Auditoría práctica de seguridad del sistema original (CSP débil, cookies sin HttpOnly/SameSite,
+              riesgo IDOR/XSS y lógica en cliente) acompañada de una demo funcional rediseñada con búsqueda predictiva,
+              stock, club de socios y checkout.
+            </p>
+            <ul class="tag-row">
+              <li>AppSec Audit</li>
+              <li>OWASP</li>
+              <li>UX/UI</li>
+              <li>HTML/CSS/JS</li>
+            </ul>
+            <div class="project-links">
+              <a href="https://migueltejada86.github.io/el-gringo-3-demo/" target="_blank" rel="noopener noreferrer" class="link-primary">Ver demo live ↗</a>
+              <a href="https://github.com/Migueltejada86/el-gringo-3-demo" target="_blank" rel="noopener noreferrer">Código y análisis</a>
+            </div>
+          </article>
+
+          <!-- 3. ASGARD ESTUDIO + Puntos -->
+          <article class="project-card" data-pillars="software creative" data-bridge="true">
+            <div class="project-meta">
+              <span class="cat-group">
+                <span class="dot dot-software"></span>
+                <span class="dot dot-creative"></span>
+                MARCA · WEB &amp; FIDELIZACIÓN
+              </span>
+              <span class="project-year">LIVE · 2026</span>
+            </div>
+            <h3>ASGARD ESTUDIO + App de Puntos</h3>
+            <p>
+              Solución para barbería en Alta Gracia sin costo fijo de hosting: identidad web dark/oro,
+              turnos con 3 barberos sin pisar horarios por WhatsApp y webapp de fidelización por DNI y código de canje.
+            </p>
+            <ul class="tag-row">
+              <li>UI Branding</li>
+              <li>TanStack Start</li>
+              <li>Better Auth</li>
+              <li>Neon Postgres</li>
+              <li>Vercel</li>
+            </ul>
+            <div class="project-links">
+              <a href="https://migueltejada86.github.io/asgard-estudio/" target="_blank" rel="noopener noreferrer" class="link-primary">Landing ↗</a>
+              <a href="https://asgard-puntos-d2ru.vercel.app" target="_blank" rel="noopener noreferrer" class="link-primary">App ↗</a>
+              <a href="https://github.com/Migueltejada86/asgard-puntos" target="_blank" rel="noopener noreferrer">Repo</a>
+            </div>
+          </article>
+
+          <!-- 4. Vulpy -->
+          <article class="project-card" data-pillars="cyber software" data-bridge="true">
+            <div class="project-meta">
+              <span class="cat-group">
+                <span class="dot dot-cyber"></span>
+                <span class="dot dot-software"></span>
+                APPSEC · MULTI-AGENTE
+              </span>
+              <span class="project-year">OPEN SOURCE · 2026</span>
+            </div>
+            <h3>Vulpy — Pipeline SAST Multi-Agente</h3>
+            <p>
+              Sistema de 4 agentes que escanea código con Semgrep, explica cada vulnerabilidad en español con contexto
+              OWASP Top 10 / CWE, genera parches diff automáticos y propone tests pytest de validación.
+            </p>
+            <ul class="tag-row">
+              <li>Python</li>
+              <li>Semgrep</li>
+              <li>GPT-4</li>
+              <li>OWASP / CWE</li>
+              <li>pytest</li>
+            </ul>
+            <div class="project-links">
+              <a href="https://github.com/Migueltejada86/vulpy-ai-sec" target="_blank" rel="noopener noreferrer" class="link-primary">Ver en GitHub ↗</a>
+            </div>
+          </article>
+
+          <!-- 5. Proyecto Serpiente -->
+          <article class="project-card" data-pillars="emergencies software creative" data-bridge="true">
+            <div class="project-meta">
+              <span class="cat-group">
+                <span class="dot dot-emergencies"></span>
+                <span class="dot dot-software"></span>
+                <span class="dot dot-creative"></span>
+                RESCATE · ROBÓTICA · HARDWARE
+              </span>
+              <span class="project-year">PROTOTIPO v0.1</span>
+            </div>
+            <h3>Proyecto Serpiente (ESP32)</h3>
+            <p>
+              Prototipo modular de robot serpiente impreso en 3D (~30 cm) con ESP32, servos MG90S, cámara frontal y control
+              Bluetooth. Une experiencia real en búsqueda y rescate con diseño modular, electrónica y código.
+            </p>
+            <ul class="tag-row">
+              <li>Búsqueda y Rescate</li>
+              <li>ESP32</li>
+              <li>Impresión 3D</li>
+              <li>ESP32-CAM</li>
+            </ul>
+            <div class="project-links">
+              <a href="https://github.com/Migueltejada86/Proyecto-Serpiente" target="_blank" rel="noopener noreferrer" class="link-primary">Ver proyecto ↗</a>
+            </div>
+          </article>
+
+          <!-- 6. Capacitaciones Emergencias & HyS -->
+          <article class="project-card" data-pillars="emergencies" data-bridge="false">
+            <div class="project-meta">
+              <span class="cat-group">
+                <span class="dot dot-emergencies"></span>
+                IRAM / NFPA · CAPACITACIONES &amp; AUDITORÍA
+              </span>
+              <span class="project-year">+500 INTERVENCIONES · +200 CAPACITADOS</span>
+            </div>
+            <h3>Capacitaciones &amp; Auditorías en Incendios, Rescate &amp; HyS</h3>
+            <p>
+              Respaldado por +15 años (VW CIC, Vittal, Bomberos Voluntarios Cabo 1°, Instructor 1° Nivel BVAG y Ayudante Instructor
+              en Rescate Vehicular Pesado): clases prácticas de matafuegos, lucha contra incendio, rescate vehicular, primeros auxilios
+              y auditorías de sistemas contraincendio (IRAM / NFPA).
+            </p>
+            <ul class="tag-row">
+              <li>IRAM / NFPA</li>
+              <li>Matafuegos &amp; CFBT</li>
+              <li>Rescate Vehicular</li>
+              <li>MATPEL &amp; BLS</li>
+            </ul>
+            <div class="project-links">
+              <a href="#contacto" class="link-primary">Consultar capacitación / auditoría →</a>
+            </div>
+          </article>
+
+          <!-- 7. AI Background Remover PRO -->
+          <article class="project-card" data-pillars="creative software" data-bridge="true">
+            <div class="project-meta">
+              <span class="cat-group">
+                <span class="dot dot-creative"></span>
+                <span class="dot dot-software"></span>
+                TOOL CREATIVA · IA
+              </span>
+              <span class="project-year">LIVE · 2025–2026</span>
+            </div>
+            <h3>AI Background Remover PRO</h3>
+            <p>
+              Herramienta web propia para acelerar flujos visuales: eliminación automatizada de fondos con IA en lote,
+              comparador interactivo antes/después y descarga directa en PNG transparente.
+            </p>
+            <ul class="tag-row">
+              <li>Python</li>
+              <li>Streamlit</li>
+              <li>rembg</li>
+              <li>Visual Workflow</li>
+            </ul>
+            <div class="project-links">
+              <a href="https://removedor-de-fondo-app.streamlit.app/" target="_blank" rel="noopener noreferrer" class="link-primary">Abrir app ↗</a>
+              <a href="https://github.com/Migueltejada86/removedor_defondo_Streamlit" target="_blank" rel="noopener noreferrer">GitHub</a>
+            </div>
+          </article>
+
+          <!-- 8. AI Movie Recommender RAG -->
+          <article class="project-card" data-pillars="software" data-bridge="false">
+            <div class="project-meta">
+              <span class="cat-group">
+                <span class="dot dot-software"></span>
+                IA · RAG · BÚSQUEDA SEMÁNTICA
+              </span>
+              <span class="project-year">LIVE · 2026</span>
+            </div>
+            <h3>AI Movie Recommender RAG</h3>
+            <p>
+              Recomendador de películas por intención y significado —no por palabras clave— usando embeddings,
+              ChromaDB, LangChain, agente IA y API de TMDB en una interfaz interactiva desplegada.
+            </p>
+            <ul class="tag-row">
+              <li>Python</li>
+              <li>LangChain</li>
+              <li>ChromaDB</li>
+              <li>RAG</li>
+              <li>Streamlit</li>
+            </ul>
+            <div class="project-links">
+              <a href="https://ai-movie-recommender-rag-migue.streamlit.app" target="_blank" rel="noopener noreferrer" class="link-primary">Probar demo ↗</a>
+              <a href="https://github.com/Migueltejada86/ai-movie-recommender-rag" target="_blank" rel="noopener noreferrer">GitHub</a>
+            </div>
+          </article>
+
+          <!-- 9. HTB Threat Hunting & Med-RAG -->
+          <article class="project-card" data-pillars="cyber" data-bridge="false">
+            <div class="project-meta">
+              <span class="cat-group">
+                <span class="dot dot-cyber"></span>
+                DEFENSE · HARDENING · LABS
+              </span>
+              <span class="project-year">PRÁCTICA CONTINUA</span>
+            </div>
+            <h3>HTB Threat Hunting &amp; Med-RAG Hardening</h3>
+            <p>
+              Práctica documentada de pentesting y análisis defensivo (Sherlocks HTB, eventos Windows .evtx, phishing)
+              junto a investigación en hardening de agentes RAG frente a OWASP LLM Top 10.
+            </p>
+            <ul class="tag-row">
+              <li>Hack The Box</li>
+              <li>Logs .evtx</li>
+              <li>OWASP LLM Top 10</li>
+              <li>MITRE ATT&amp;CK</li>
+              <li>Kali / Nmap</li>
+            </ul>
+            <div class="project-links">
+              <a href="https://github.com/Migueltejada86/HTB-Labs" target="_blank" rel="noopener noreferrer" class="link-primary">HTB Labs ↗</a>
+              <a href="https://github.com/Migueltejada86/firewall-windows-config" target="_blank" rel="noopener noreferrer">Firewall Hardening</a>
+            </div>
+          </article>
+
+          <!-- 10. Sazón POS, Bots & Vitrina -->
+          <article class="project-card" data-pillars="software creative" data-bridge="false">
+            <div class="project-meta">
+              <span class="cat-group">
+                <span class="dot dot-software"></span>
+                <span class="dot dot-creative"></span>
+                AUTOMATIZACIÓN · POS · NFC
+              </span>
+              <span class="project-year">PROTOTIPOS · 2026</span>
+            </div>
+            <h3>Sazón POS, Bots IA, CH Muebles &amp; Tarjeta NFC</h3>
+            <p>
+              Prototipo de punto de venta multi-local (ticket 80mm), bot de Telegram (n8n + GPT-4 + MySQL),
+              bot WhatsApp de turnos, galería visual CH Muebles y tarjeta NFC interactiva con pulso ECG.
+            </p>
+            <ul class="tag-row">
+              <li>n8n</li>
+              <li>WhatsApp / Telegram</li>
+              <li>POS 80mm</li>
+              <li>NFC / vCard</li>
+            </ul>
+            <div class="project-links">
+              <a href="https://migueltejada86.github.io/tarjeta-nfc/" target="_blank" rel="noopener noreferrer" class="link-primary">Tarjeta NFC ↗</a>
+              <a href="https://github.com/Migueltejada86/sazon-pos" target="_blank" rel="noopener noreferrer">Sazón POS</a>
+              <a href="https://github.com/Migueltejada86/ch-muebles-demo" target="_blank" rel="noopener noreferrer">CH Muebles</a>
+            </div>
+          </article>
+
+          <!-- 11. Eficiencia Política + Streaming (En armado) -->
+          <article class="project-card project-card-upcoming" data-pillars="software creative" data-bridge="true">
+            <div class="project-meta">
+              <span class="cat-group">
+                <span class="dot dot-software"></span>
+                <span class="dot dot-creative"></span>
+                MEDIA · CIVIC TECH · STREAMING
+              </span>
+              <span class="project-year status-upcoming">EN ARMADO / PRE-PRODUCCIÓN</span>
+            </div>
+            <h3>Eficiencia Política + Streaming (Anti Buena Onda)</h3>
+            <p>
+              Proyecto en preparación: plataforma cívica de Córdoba (en etapa inicial, dominio a registrar)
+              articulada con un formato de streaming en pre-producción para <strong>Kick, Twitch, TikTok y YouTube</strong>
+              con reacciones a la actualidad y crítica personal, incluyendo <em>Anti Buena Onda</em> (mirada local y provincial con tinte social y político).
+            </p>
+            <ul class="tag-row">
+              <li>Pre-producción</li>
+              <li>Kick · Twitch · TikTok · YT</li>
+              <li>Datos Cívicos</li>
+              <li>Proceso Real</li>
+            </ul>
+            <div class="project-links">
+              <a href="https://github.com/Migueltejada86/eficiencia-politica" target="_blank" rel="noopener noreferrer" class="link-primary">Ver avance en GitHub ↗</a>
+            </div>
+          </article>
+        </div>
+      </div>
     </section>
 
-    <!-- Casos de estudio preview -->
-    <section id="casos" class="py-20 px-4 bg-slate-900/50">
-        <div class="max-w-6xl mx-auto">
-            <h2 class="text-3xl md:text-4xl font-bold mb-4 text-center">Casos de estudio</h2>
-            <p class="text-center text-slate-400 mb-12 max-w-2xl mx-auto">Estructura problema → solución → impacto. Ideal para reclutadores y clientes.</p>
-            <div class="grid md:grid-cols-3 gap-6">
-                <a href="casos/vulpy.html" class="block bg-slate-900 border border-slate-800 rounded-2xl p-6 hover:border-primary transition">
-                    <h3 class="font-bold text-lg mb-2">Vulpy — Pipeline AppSec</h3>
-                    <p class="text-slate-400 text-sm">De hallazgos de Semgrep a parches y tests generados automáticamente.</p>
-                </a>
-                <a href="casos/gendo.html" class="block bg-slate-900 border border-slate-800 rounded-2xl p-6 hover:border-primary transition">
-                    <h3 class="font-bold text-lg mb-2">Gendo / Lab Crew</h3>
-                    <p class="text-slate-400 text-sm">Orquestación multi-agente para entornos de laboratorio de ciberseguridad.</p>
-                </a>
-                <a href="casos/ultron.html" class="block bg-slate-900 border border-slate-800 rounded-2xl p-6 hover:border-primary transition">
-                    <h3 class="font-bold text-lg mb-2">ULTRON</h3>
-                    <p class="text-slate-400 text-sm">Orquestador de agentes IA para tareas complejas y automatización.</p>
-                </a>
-            </div>
+    <!-- Servicios -->
+    <section class="section" id="servicios">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-index">03 / SERVICIOS</p>
+          <h2>Lo que puedo construir, producir o capacitar con vos.</h2>
+          <p class="section-sub">
+            Soluciones de backend/e-commerce, IA, seguridad, producción creativa y capacitaciones/auditorías en incendios y emergencias.
+          </p>
         </div>
+
+        <div class="services-list">
+          <article class="service-row">
+            <span class="service-num">01</span>
+            <div class="service-body">
+              <h3>E-commerce en Producción, Backend Python &amp; Sistemas Web</h3>
+              <p>Tiendas y sistemas completos con Django + PostgreSQL + Linux VPS + Mercado Pago (como warning.com.ar), catálogos con WhatsApp, sistemas de reservas/fidelización y webs en Webflow o código a medida.</p>
+            </div>
+            <span class="service-pillar tag-software">Django + Web</span>
+          </article>
+
+          <article class="service-row">
+            <span class="service-num">02</span>
+            <div class="service-body">
+              <h3>Automatización, Agentes IA &amp; Flujos a Medida</h3>
+              <p>Workflows en n8n, bots de WhatsApp y Telegram con memoria, sistemas RAG y herramientas en Python que ahorran horas a negocios y creativos.</p>
+            </div>
+            <span class="service-pillar tag-software">IA &amp; Systems</span>
+          </article>
+
+          <article class="service-row">
+            <span class="service-num">03</span>
+            <div class="service-body">
+              <h3>Auditoría AppSec, Hardening &amp; Mejora UX</h3>
+              <p>Controles OWASP/ASVS en producción (CSRF, XSS, SQLi, sesiones/roles), auditoría práctica de webapps y flujos IA (OWASP LLM Top 10) con diagnóstico claro y demo mejorada.</p>
+            </div>
+            <span class="service-pillar tag-cyber">Ciberseguridad</span>
+          </article>
+
+          <article class="service-row">
+            <span class="service-num">04</span>
+            <div class="service-body">
+              <h3>Generación IA + Post-producción, Video &amp; Diseño</h3>
+              <p>Imágenes y videos generados con prompts (ComfyUI, Higgsfield, Runway, Kling, Luma) elevados con edición, motion, color, UI en Figma, branding, dibujo y diseño de tattoo.</p>
+            </div>
+            <span class="service-pillar tag-creative">Visual &amp; GenAI</span>
+          </article>
+
+          <article class="service-row">
+            <span class="service-num">05</span>
+            <div class="service-body">
+              <h3>Fotografía, Gestión de Redes (CM), Live Visuals &amp; Audio</h3>
+              <p>Fotografía y gestión progresiva de redes sociales (CM), visuales live para streaming y DJ/VJ (Resolume, TouchDesigner), beats en FL Studio y productos digitales.</p>
+            </div>
+            <span class="service-pillar tag-creative">Foto · CM · Audio</span>
+          </article>
+
+          <article class="service-row">
+            <span class="service-num">06</span>
+            <div class="service-body">
+              <h3>Capacitaciones &amp; Auditorías en Incendios, Rescate &amp; HyS</h3>
+              <p>Clases y talleres presenciales de uso de matafuegos, lucha contra incendio, rescate vehicular, primeros auxilios/RCP y formación de brigadas; auditorías de sistemas contraincendio (IRAM / NFPA) e informes técnicos.</p>
+            </div>
+            <span class="service-pillar tag-emergencies">Emergencias &amp; HyS</span>
+          </article>
+        </div>
+      </div>
     </section>
 
-    <!-- Stack -->
-    <section id="stack" class="py-20 px-4">
-        <div class="max-w-6xl mx-auto">
-            <h2 class="text-3xl md:text-4xl font-bold mb-12 text-center">Stack & Habilidades</h2>
-            <div class="grid md:grid-cols-3 gap-8">
-                <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6">
-                    <h3 class="font-semibold text-lg mb-4 text-primary">IA & Agentes</h3>
-                    <ul class="space-y-2 text-slate-300 text-sm">
-                        <li>LangChain / LangGraph</li>
-                        <li>CrewAI / Multi-agent</li>
-                        <li>RAG (Chroma, embeddings)</li>
-                        <li>OpenAI / GPT-4</li>
-                        <li>n8n</li>
-                    </ul>
-                </div>
-                <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6">
-                    <h3 class="font-semibold text-lg mb-4 text-primary">Cybersecurity</h3>
-                    <ul class="space-y-2 text-slate-300 text-sm">
-                        <li>Semgrep / SAST</li>
-                        <li>OWASP Top 10 / ASVS</li>
-                        <li>MITRE ATT&CK</li>
-                        <li>HTB / Kali / Burp</li>
-                        <li>Threat Hunting</li>
-                    </ul>
-                </div>
-                <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6">
-                    <h3 class="font-semibold text-lg mb-4 text-primary">Desarrollo</h3>
-                    <ul class="space-y-2 text-slate-300 text-sm">
-                        <li>Python (principal)</li>
-                        <li>HTML/CSS/JS + Tailwind</li>
-                        <li>Postgres / Neon</li>
-                        <li>Better Auth / TanStack</li>
-                        <li>Vercel / GitHub Pages</li>
-                    </ul>
-                </div>
-            </div>
+    <!-- Stack Completo & Olas Progresivas -->
+    <section class="section section-alt" id="stack">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-index">04 / STACK &amp; CRECIMIENTO POR OLAS</p>
+          <h2>Herramientas actuales y evolución progresiva, sin apuro.</h2>
+          <p class="section-sub">
+            Separación transparente entre lo que ya trabajo en producción/base y lo que estoy consolidando paso a paso
+            en los cuatro frentes.
+          </p>
         </div>
+
+        <div class="stack-grid">
+          <div class="stack-group">
+            <h3 class="stack-heading"><span class="dot dot-software"></span> Backend Python, IA &amp; Infraestructura (Base activa)</h3>
+            <p class="stack-items">Python · Django · Django REST · FastAPI · PostgreSQL · MySQL · SQLite · Linux VPS · Gunicorn · Nginx · Docker · Mercado Pago &amp; Webhooks · Streamlit · LangChain · LangGraph · RAG · ChromaDB · FAISS · OpenAI API · n8n · Pandas · NumPy · Git / GitHub</p>
+          </div>
+
+          <div class="stack-group">
+            <h3 class="stack-heading"><span class="dot dot-software"></span> Web Frontend / JS Moderno (En consolidación activa)</h3>
+            <p class="stack-items">HTML5 · CSS3 · JavaScript · TypeScript · React · TanStack Start · Better Auth · Tailwind — aplicados en proyectos reales y en estudio progresivo para dominar sus fundamentos al mismo nivel que el backend Python.</p>
+          </div>
+
+          <div class="stack-group">
+            <h3 class="stack-heading"><span class="dot dot-cyber"></span> Ciberseguridad, AppSec &amp; Redes</h3>
+            <p class="stack-items">AppSec en Producción (CSRF, XSS, SQLi, sesiones/roles) · Semgrep (SAST) · OWASP Top 10 / ASVS / LLM Top 10 · MITRE ATT&amp;CK · ISO 27001 · Kali Linux · Nmap · Burp Suite · Hack The Box · Logs .evtx · OSINT · PowerShell Firewall · Electricidad &amp; Cableado Cat5e/6</p>
+          </div>
+
+          <div class="stack-group">
+            <h3 class="stack-heading"><span class="dot dot-creative"></span> Video, Diseño, Fotografía &amp; Redes (CM)</h3>
+            <p class="stack-items">Photoshop · After Effects · Premiere Pro · DaVinci Resolve · CapCut · Canva · Figma · Webflow · Fotografía (en desarrollo) · Gestión de Redes / CM (en desarrollo) · Dibujo digital y a mano · Diseño de tattoo</p>
+          </div>
+
+          <div class="stack-group">
+            <h3 class="stack-heading"><span class="dot dot-creative"></span> GenAI Visual, Live Visuals, Web Motion &amp; Audio</h3>
+            <p class="stack-items">ComfyUI · Higgsfield · Runway · Kling · Luma · Resolume Arena / Avenue · TouchDesigner · Three.js · GSAP · FL Studio · Rekordbox</p>
+          </div>
+
+          <div class="stack-group">
+            <h3 class="stack-heading"><span class="dot dot-emergencies"></span> Emergencias, Incendios, Rescate &amp; HyS</h3>
+            <p class="stack-items">Paramédico UTIM (BLS, Intubación, RCP, Trauma, ECG/DEA) · Normativas IRAM / NFPA · Auditorías de rociadores, hidrantes y detección · CFBT · MATPEL / Hidrocarburos / GLP · Rescate Vehicular Pesado (Ayudante Instructor) · Cuerdas Nivel I · Instructor 1° Nivel BVAG · Carnet D3</p>
+          </div>
+        </div>
+
+        <div class="waves-grid">
+          <div class="wave-item">
+            <span class="mono-label">OLA CREATIVA</span>
+            <p>Armado del portfolio creativo desde cero + Fotografía y CM + pre-producción de Streaming/YouTube → Resolume → TouchDesigner → Three.js / GSAP → comparativa Runway / Luma.</p>
+          </div>
+          <div class="wave-item">
+            <span class="mono-label">OLA SOFTWARE &amp; IA</span>
+            <p>Consolidar bases de HTML/CSS/JS → TypeScript y React → dominar TanStack + Better Auth al nivel de Django + Postgres → escalar RAG/n8n y construir Eficiencia Política.</p>
+          </div>
+          <div class="wave-item">
+            <span class="mono-label">OLA CIBERSEGURIDAD</span>
+            <p>AppSec práctico en cada despliegue → evolucionar Vulpy → Med-RAG con OWASP LLM Top 10 → práctica defensiva continua en Hack The Box y logs .evtx.</p>
+          </div>
+          <div class="wave-item">
+            <span class="mono-label">OLA EMERGENCIAS &amp; HyS</span>
+            <p>Paquetizar oferta de clases (matafuegos, incendio, rescate vehicular, primeros auxilios) y auditorías IRAM/NFPA + finalizar HyS + material visual didáctico + Proyecto Serpiente.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Trayectoria y Ecosistema -->
+    <section class="section" id="trayectoria">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-index">05 / TRAYECTORIA &amp; ECOSISTEMA</p>
+          <h2>Experiencia real en terreno, formación continua y proceso abierto.</h2>
+        </div>
+
+        <div class="trajectory-grid">
+          <div class="timeline">
+            <div class="timeline-item">
+              <span class="timeline-date">2025 — Hoy</span>
+              <div>
+                <h3>Python / Django Developer, AI Automation &amp; AppSec — Freelance</h3>
+                <p>E-commerce en producción (warning.com.ar con Django + Postgres + VPS + Mercado Pago + AppSec), sistemas para comercios locales (ASGARD, El Gringo 3.0, Sazón POS), agentes IA y n8n.</p>
+              </div>
+            </div>
+
+            <div class="timeline-item">
+              <span class="timeline-date">10 años (UTIM / RAC)</span>
+              <div>
+                <h3>Paramédico UTIM &amp; Rescate Vehicular RAC · Córdoba</h3>
+                <p>4 años de UTIM en Córdoba Capital + 4 años de Rescate Vehicular en la RAC de Córdoba + 2 años en otras empresas de emergencias médicas (Vittal, Márquez Salud y servicios prehospitalarios).</p>
+              </div>
+            </div>
+
+            <div class="timeline-item">
+              <span class="timeline-date">3 años (2013 — 2016)</span>
+              <div>
+                <h3>Jefe de Turno — Bombero Industrial · Volkswagen CIC (Watchman)</h3>
+                <p>Liderazgo de brigadas en planta automotriz, reducción de tiempos en simulacros, auditorías IRAM/NFPA (rociadores, hidrantes, detección), informes/negociación con gerencia y +200 operarios capacitados.</p>
+              </div>
+            </div>
+
+            <div class="timeline-item">
+              <span class="timeline-date">2008 — 2013</span>
+              <div>
+                <h3>Instalador de Redes de Telecomunicación y Electricidad</h3>
+                <p>PENTACOM / ICNet / Grupo Galmés / DIGTEC: instalaciones eléctricas, cableado estructurado Cat5e/6, patch panels y redes LAN de seguridad y monitoreo.</p>
+              </div>
+            </div>
+
+            <div class="timeline-item">
+              <span class="timeline-date">2001 — 2015/16</span>
+              <div>
+                <h3>Bombero Voluntario Cabo 1° &amp; Brigadista Forestal · Alta Gracia</h3>
+                <p>+500 intervenciones reales (incendios, rescates, MATPEL), Segundo Nivel Suboficial, Instructor 1° Nivel BVAG y Plan Provincial Manejo del Fuego (2005–2009).</p>
+              </div>
+            </div>
+          </div>
+
+          <aside class="edu-box">
+            <span class="mono-label">FORMACIÓN, LIDERAZGO &amp; CERTIFICACIONES</span>
+            <ul class="edu-list">
+              <li>
+                <strong>Norte Técnico y de Gestión</strong>
+                <span>Team Leader / CISO · Liderazgo, negociación, gerencia y autoliderazgo sobre mis proyectos</span>
+              </li>
+              <li>
+                <strong>Tecnicatura Superior en Higiene y Seguridad Industrial</strong>
+                <span>Instituto Superior Villa del Rosario · 2° año cursado (en curso)</span>
+              </li>
+              <li>
+                <strong>Hacking Ético &amp; Presupuesto para Proyectos Web</strong>
+                <span>EducacionIT · 2024 – 2025</span>
+              </li>
+              <li>
+                <strong>Ciencia de Datos con Python</strong>
+                <span>SoyHenry · 2023</span>
+              </li>
+              <li>
+                <strong>Tecnicatura en Desarrollo de Software</strong>
+                <span>Instituto Técnico Córdoba · 2° año cursado (2021 – 2023)</span>
+              </li>
+              <li>
+                <strong>Diplomatura en Emergencias Prehospitalarias (Paramédico)</strong>
+                <span>Universidad Empresarial Siglo XXI · Finalizado (2009)</span>
+              </li>
+              <li>
+                <strong>Certificaciones Operativas &amp; Instrucción</strong>
+                <span>Instructor 1° Nivel BVAG · Ayudante Instructor Rescate Vehicular Pesado · CFBT · MATPEL / GLP · NFPA · BLS / Intubación · Carnet D3</span>
+              </li>
+            </ul>
+
+            <div class="channels-block">
+              <span class="mono-label">CANALES &amp; PRÓXIMO PROCESO ABIERTO</span>
+              <p class="channels-note">
+                El streaming, YouTube y las redes van a mostrar el proceso real detrás de estos 4 pilares para conectar audiencia, clientes y colaboradores.
+              </p>
+              <div class="channels-links">
+                <a href="https://github.com/Migueltejada86" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+                <a href="https://linkedin.com/in/migueltejada86" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+                <a href="https://instagram.com/malvado_migue" target="_blank" rel="noopener noreferrer">Instagram @malvado_migue ↗</a>
+                <a href="https://youtube.com/@malvado_migue" target="_blank" rel="noopener noreferrer">YouTube @malvado_migue ↗</a>
+                <a href="https://migueltejada86.github.io/tarjeta-nfc/" target="_blank" rel="noopener noreferrer">Tarjeta NFC ↗</a>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
     </section>
 
     <!-- Contacto -->
-    <section id="contacto" class="py-20 px-4 bg-slate-900/50">
-        <div class="max-w-4xl mx-auto text-center">
-            <h2 class="text-3xl md:text-4xl font-bold mb-6">Contacto</h2>
-            <p class="text-slate-400 mb-10 text-lg">Abierto a proyectos freelance, colaboraciones y conversaciones sobre roles de ciberseguridad y IA.</p>
-            <div class="flex flex-col sm:flex-row gap-4 justify-center mb-12">
-                <a href="mailto:migueltejada.86.arg@gmail.com" class="bg-primary hover:bg-sky-600 px-8 py-4 rounded-xl font-semibold transition">Email</a>
-                <a href="https://linkedin.com/in/migueltejada86" target="_blank" class="border border-slate-700 hover:border-primary px-8 py-4 rounded-xl font-semibold transition">LinkedIn</a>
-                <a href="https://wa.me/5493547604733" target="_blank" class="border border-slate-700 hover:border-primary px-8 py-4 rounded-xl font-semibold transition">WhatsApp</a>
-            </div>
-            <div class="flex justify-center gap-8 text-sm text-slate-500">
-                <a href="https://github.com/Migueltejada86" target="_blank" class="hover:text-primary">GitHub</a>
-                <a href="https://migueltejada86.github.io/portfolio-cv/" target="_blank" class="hover:text-primary">CV detallado</a>
-            </div>
+    <section class="section section-contact" id="contacto">
+      <div class="container contact-inner">
+        <div>
+          <p class="section-index">06 / CONTACTO</p>
+          <h2>¿Tenés un proyecto, una idea o una capacitación para armar?</h2>
+          <p class="section-sub">
+            Abierto a proyectos freelance, colaboraciones creativas/técnicas, capacitaciones en incendio/emergencias
+            y oportunidades donde sumen estos cuatro pilares.
+          </p>
         </div>
+
+        <div class="contact-actions">
+          <a href="https://wa.me/5493547604733" target="_blank" rel="noopener noreferrer" class="btn btn-primary" id="btn-whatsapp">
+            Escribir por WhatsApp ↗
+          </a>
+          <a href="mailto:migueltejada.86.arg@gmail.com" class="btn btn-secondary" id="btn-email">
+            migueltejada.86.arg@gmail.com
+          </a>
+          <button type="button" class="btn btn-ghost" id="btn-copy-email" data-email="migueltejada.86.arg@gmail.com">
+            Copiar email
+          </button>
+        </div>
+
+        <p class="copy-feedback" id="copy-feedback" role="status" aria-live="polite"></p>
+      </div>
     </section>
+  </main>
 
-    <footer class="border-t border-slate-800 py-8 text-center text-sm text-slate-500">
-        <p>© 2026 Miguel Angel Tejada. Hecho con Python, agentes y café.</p>
-    </footer>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© <span id="year">2026</span> Miguel Ángel Tejada · Alta Gracia, Córdoba, Argentina.</p>
+      <p class="mono-muted">Visuals, Beats &amp; Systems · migueltejada.dev</p>
+    </div>
+  </footer>
 
-    <script src="js/main.js"></script>
+  <script>
+(() => {
+  'use strict';
+
+  // 1. Mobile navigation toggle
+  const menuToggle = document.getElementById('menu-toggle');
+  const navMobile = document.getElementById('nav-mobile');
+
+  if (menuToggle && navMobile) {
+    menuToggle.addEventListener('click', () => {
+      const isOpen = menuToggle.getAttribute('aria-expanded') === 'true';
+      menuToggle.setAttribute('aria-expanded', String(!isOpen));
+      navMobile.hidden = isOpen;
+    });
+
+    navMobile.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => {
+        menuToggle.setAttribute('aria-expanded', 'false');
+        navMobile.hidden = true;
+      });
+    });
+  }
+
+  // 2. Hero interactive 4-pillar spotlight
+  const spotlightData = {
+    software: {
+      tag: 'PILAR 01 · SOFTWARE, DJANGO & IA',
+      color: 'var(--accent-software)',
+      text: 'Base sólida en Python, Django, PostgreSQL, Linux VPS (Gunicorn + Nginx), Mercado Pago (warning.com.ar en producción), RAG y n8n — consolidando en paralelo frontend JS/TS/React.',
+      linkText: 'Ver proyectos de Software & IA →',
+      filter: 'software',
+    },
+    cyber: {
+      tag: 'PILAR 02 · CIBERSEGURIDAD & APPSEC',
+      color: 'var(--accent-cyber)',
+      text: 'AppSec aplicado en producción (CSRF, XSS, SQLi, sesiones/roles en warning.com.ar), Vulpy (SAST multi-agente con Semgrep + GPT-4 + pytest), auditoría web de El Gringo 3.0 y HTB.',
+      linkText: 'Ver proyectos de Ciberseguridad →',
+      filter: 'cyber',
+    },
+    creative: {
+      tag: 'PILAR 03 · CREATIVO, FOTO, AUDIO & REDES',
+      color: 'var(--accent-creative)',
+      text: 'Diseño UI, video, GenAI + post (ComfyUI, Higgsfield, Runway, Kling, Luma), fotografía, gestión de redes (CM), Resolume/TouchDesigner y música. Portfolio creativo en armado progresivo desde cero.',
+      linkText: 'Ver proyectos Creativos & Puente →',
+      filter: 'creative',
+    },
+    emergencies: {
+      tag: 'PILAR 04 · EMERGENCIAS, INCENDIOS & HyS',
+      color: 'var(--accent-emergencies)',
+      text: '+15 años · +500 intervenciones reales · +200 operarios capacitados en VW CIC. Paramédico UTIM, Cabo 1° / Instructor 1° Nivel BVAG, auditorías IRAM/NFPA y clases de matafuegos, incendio y rescate vehicular.',
+      linkText: 'Ver Emergencias, Capacitaciones & Rescate →',
+      filter: 'emergencies',
+    },
+  };
+
+  const railButtons = document.querySelectorAll('.rail-item');
+  const readoutTag = document.getElementById('readout-tag');
+  const readoutText = document.getElementById('readout-text');
+  const readoutLink = document.getElementById('readout-link');
+
+  function activateSpotlight(key) {
+    const info = spotlightData[key];
+    if (!info) return;
+
+    railButtons.forEach((btn) => {
+      btn.classList.toggle('is-active', btn.dataset.spotlight === key);
+    });
+
+    if (readoutTag) {
+      readoutTag.textContent = info.tag;
+      readoutTag.style.color = info.color;
+    }
+    if (readoutText) readoutText.textContent = info.text;
+    if (readoutLink) {
+      readoutLink.textContent = info.linkText;
+      readoutLink.dataset.jumpFilter = info.filter;
+    }
+  }
+
+  railButtons.forEach((btn) => {
+    btn.addEventListener('click', () => activateSpotlight(btn.dataset.spotlight));
+  });
+
+  // 3. Project filters with live counts
+  const filterButtons = document.querySelectorAll('.filter-btn');
+  const projectCards = Array.from(document.querySelectorAll('.project-card'));
+
+  function matchesFilter(card, filter) {
+    if (filter === 'all') return true;
+    if (filter === 'bridge') return card.dataset.bridge === 'true';
+    const pillars = (card.dataset.pillars || '').split(/\s+/);
+    return pillars.includes(filter);
+  }
+
+  function updateCounts() {
+    document.querySelectorAll('.filter-count').forEach((badge) => {
+      const key = badge.dataset.count;
+      const total = projectCards.filter((card) => matchesFilter(card, key)).length;
+      badge.textContent = String(total);
+    });
+  }
+
+  function applyFilter(filter) {
+    filterButtons.forEach((btn) => {
+      const active = btn.dataset.filter === filter;
+      btn.classList.toggle('is-active', active);
+      btn.setAttribute('aria-selected', String(active));
+    });
+
+    projectCards.forEach((card) => {
+      const visible = matchesFilter(card, filter);
+      card.classList.toggle('is-hidden', !visible);
+    });
+  }
+
+  filterButtons.forEach((btn) => {
+    btn.addEventListener('click', () => applyFilter(btn.dataset.filter));
+  });
+
+  if (readoutLink) {
+    readoutLink.addEventListener('click', () => {
+      const targetFilter = readoutLink.dataset.jumpFilter || 'all';
+      applyFilter(targetFilter);
+    });
+  }
+
+  updateCounts();
+
+  // 4. Copy email button
+  const copyBtn = document.getElementById('btn-copy-email');
+  const copyFeedback = document.getElementById('copy-feedback');
+
+  if (copyBtn && copyFeedback) {
+    copyBtn.addEventListener('click', async () => {
+      const email = copyBtn.dataset.email || '';
+      try {
+        await navigator.clipboard.writeText(email);
+        copyFeedback.textContent = 'Email copiado al portapapeles: ' + email;
+      } catch {
+        copyFeedback.textContent = 'Email directo: ' + email;
+      }
+      window.setTimeout(() => {
+        copyFeedback.textContent = '';
+      }, 3500);
+    });
+  }
+
+  // 5. Quiet harmonic / pulse signal canvas in hero (4-pillar subtle waveforms + ECG nod)
+  const canvas = document.getElementById('signal-canvas');
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (canvas && canvas.getContext) {
+    const ctx = canvas.getContext('2d');
+    let width = 0;
+    let height = 0;
+    let phase = 0;
+    let pointerInfluence = 0.5;
+
+    function resize() {
+      const rect = canvas.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      width = rect.width;
+      height = rect.height;
+      canvas.width = Math.max(1, Math.floor(width * dpr));
+      canvas.height = Math.max(1, Math.floor(height * dpr));
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function drawWave(yOffset, amp, freq, speed, color, alpha, pulseMod) {
+      ctx.beginPath();
+      const step = 6;
+      for (let x = 0; x <= width; x += step) {
+        const nx = x / Math.max(width, 1);
+        const envelope = Math.sin(nx * Math.PI);
+        let y = Math.sin(nx * freq + phase * speed) * amp * envelope;
+
+        if (pulseMod) {
+          const cycle = (nx * 3.2 - phase * 0.16) % 1;
+          const dist = Math.abs((cycle < 0 ? cycle + 1 : cycle) - 0.5);
+          if (dist < 0.045) {
+            y -= Math.cos((dist / 0.045) * Math.PI * 0.5) * (amp * 1.45) * envelope;
+          }
+        }
+
+        const py = yOffset + y;
+        if (x === 0) ctx.moveTo(x, py);
+        else ctx.lineTo(x, py);
+      }
+      ctx.strokeStyle = color;
+      ctx.globalAlpha = alpha;
+      ctx.lineWidth = 1.25;
+      ctx.stroke();
+    }
+
+    function render() {
+      ctx.clearRect(0, 0, width, height);
+      const baseY = height * 0.8;
+      const ampScale = 0.85 + pointerInfluence * 0.45;
+
+      drawWave(baseY, 15 * ampScale, 9, 1.0, '#00e5ff', 0.34, true);
+      drawWave(baseY + 10, 10 * ampScale, 13, -0.7, '#00ff9d', 0.24, false);
+      drawWave(baseY - 10, 9 * ampScale, 6, 0.55, '#ff2bd6', 0.24, false);
+      drawWave(baseY + 2, 12 * ampScale, 7, 0.35, '#ffe600', 0.18, true);
+
+      ctx.globalAlpha = 1;
+      if (!prefersReducedMotion) {
+        phase += 0.015;
+        window.requestAnimationFrame(render);
+      }
+    }
+
+    window.addEventListener('resize', resize);
+    window.addEventListener('pointermove', (e) => {
+      pointerInfluence = Math.min(1, Math.max(0, e.clientX / Math.max(window.innerWidth, 1)));
+    }, { passive: true });
+
+    resize();
+    render();
+  }
+
+  // Dynamic footer year
+  const yearEl = document.getElementById('year');
+  if (yearEl) {
+    yearEl.textContent = String(new Date().getFullYear());
+  }
+})();
+  </script>
 </body>
 </html>
