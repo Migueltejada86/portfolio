@@ -257,13 +257,78 @@ p {
     var(--bg);
 }
 
-.signal-canvas {
+.vanta-bg,
+.signal-canvas,
+.hero-vignette {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   pointer-events: none;
-  opacity: 0.6;
+}
+
+.vanta-bg {
+  z-index: 0;
+  opacity: 0.72;
+  transition: opacity 0.35s ease;
+}
+
+.signal-canvas {
+  z-index: 1;
+  opacity: 0.85;
+  transition: opacity 0.35s ease;
+}
+
+.hero-vignette {
+  z-index: 1;
+  background:
+    radial-gradient(ellipse 68% 66% at 28% 44%, rgba(2, 3, 6, 0.52), rgba(2, 3, 6, 0.22) 60%, rgba(2, 3, 6, 0.76) 100%),
+    linear-gradient(180deg, rgba(2, 3, 6, 0.35) 0%, transparent 25%, rgba(2, 3, 6, 0.72) 100%);
+}
+
+.fx-switcher {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+  margin-top: 1.35rem;
+  padding: 0.3rem 0.45rem;
+  border-radius: 999px;
+  background: rgba(11, 14, 24, 0.78);
+  border: 1px solid rgba(0, 229, 255, 0.18);
+  backdrop-filter: blur(10px);
+}
+
+.fx-label {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-dim);
+  padding: 0 0.35rem 0 0.45rem;
+}
+
+.fx-btn {
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  padding: 0.24rem 0.65rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.05em;
+  color: var(--ink-muted);
+  cursor: pointer;
+  transition: color 0.16s ease, border-color 0.16s ease, background-color 0.16s ease;
+}
+
+.fx-btn:hover {
+  color: var(--ink);
+}
+
+.fx-btn.is-active {
+  color: #020306;
+  background: var(--accent-software);
+  font-weight: 600;
 }
 
 .hero-grid {
@@ -1266,7 +1331,9 @@ p {
   <main id="contenido">
     <!-- Hero -->
     <section class="hero" id="inicio">
+      <div id="vanta-bg" class="vanta-bg" aria-hidden="true"></div>
       <canvas id="signal-canvas" class="signal-canvas" aria-hidden="true"></canvas>
+      <div class="hero-vignette" aria-hidden="true"></div>
 
       <div class="container hero-grid">
         <div class="hero-copy">
@@ -1311,6 +1378,13 @@ p {
               <dd>+15 años · +500 intervenciones · IRAM/NFPA</dd>
             </div>
           </dl>
+
+          <div class="fx-switcher" role="group" aria-label="Selector de fondo animado">
+            <span class="fx-label">Fondo FX</span>
+            <button type="button" class="fx-btn is-active" data-fx="net" aria-pressed="true">NET 3D</button>
+            <button type="button" class="fx-btn" data-fx="circuit" aria-pressed="false">Circuit Flash</button>
+            <button type="button" class="fx-btn" data-fx="exposure" aria-pressed="false">Long Exposure</button>
+          </div>
         </div>
 
         <aside class="hero-panel" aria-label="Selector rápido de enfoque">
@@ -1351,7 +1425,7 @@ p {
               <span class="rail-accent accent-emergencies" aria-hidden="true"></span>
               <span class="rail-content">
                 <span class="rail-title">Emergencias, Incendios &amp; HyS</span>
-                <span class="rail-desc">Paramédico UTIM, auditorías IRAM/NFPA y clases prácticas.</span>
+                <span class="rail-desc">Paramédico UTIM, prep. IRAM/NFPA, auditorías HyS/SSO y clases.</span>
               </span>
               <span class="rail-arrow" aria-hidden="true">→</span>
             </button>
@@ -1447,7 +1521,7 @@ p {
             <ul class="pillar-list">
               <li>Instructor 1° Nivel BVAG · Ayudante Instructor Rescate Vehicular Pesado</li>
               <li>Clases: matafuegos, lucha contra incendio, rescate vehicular y primeros auxilios</li>
-              <li>Auditorías IRAM/NFPA (rociadores, hidrantes, detección), CFBT, MATPEL &amp; D3</li>
+              <li>Consultoría y prep. IRAM/NFPA (rociadores, hidrantes, detección), auditorías HyS/SSO exitosas, CFBT, MATPEL &amp; D3</li>
             </ul>
           </article>
         </div>
@@ -1684,15 +1758,15 @@ p {
             <div class="project-meta">
               <span class="cat-group">
                 <span class="dot dot-emergencies"></span>
-                IRAM / NFPA · CAPACITACIONES &amp; AUDITORÍA
+                IRAM / NFPA · CONSULTORÍA, HyS/SSO &amp; CAPACITACIONES
               </span>
               <span class="project-year">+500 INTERVENCIONES · +200 CAPACITADOS</span>
             </div>
-            <h3>Capacitaciones &amp; Auditorías en Incendios, Rescate &amp; HyS</h3>
+            <h3>Capacitaciones &amp; Consultoría Externa (IRAM/NFPA · HyS/SSO)</h3>
             <p>
               Respaldado por +15 años (VW CIC, Vittal, Bomberos Voluntarios Cabo 1°, Instructor 1° Nivel BVAG y Ayudante Instructor
               en Rescate Vehicular Pesado): clases prácticas de matafuegos, lucha contra incendio, rescate vehicular, primeros auxilios
-              y auditorías de sistemas contraincendio (IRAM / NFPA).
+              , consultoría externa / preparación integral para auditorías IRAM/NFPA y auditorías exitosas de HyS/SSO a cargo.
             </p>
             <ul class="tag-row">
               <li>IRAM / NFPA</li>
@@ -1701,7 +1775,7 @@ p {
               <li>MATPEL &amp; BLS</li>
             </ul>
             <div class="project-links">
-              <a href="#contacto" class="link-primary">Consultar capacitación / auditoría →</a>
+              <a href="#contacto" class="link-primary">Consultar capacitación / consultoría →</a>
             </div>
           </article>
 
@@ -1851,7 +1925,7 @@ p {
           <p class="section-index">03 / SERVICIOS</p>
           <h2>Lo que puedo construir, producir o capacitar con vos.</h2>
           <p class="section-sub">
-            Soluciones de backend/e-commerce, IA, seguridad, producción creativa y capacitaciones/auditorías en incendios y emergencias.
+            Soluciones de backend/e-commerce, IA, seguridad, producción creativa y capacitaciones / consultoría externa en incendios, HyS y emergencias.
           </p>
         </div>
 
@@ -1904,8 +1978,8 @@ p {
           <article class="service-row">
             <span class="service-num">06</span>
             <div class="service-body">
-              <h3>Capacitaciones &amp; Auditorías en Incendios, Rescate &amp; HyS</h3>
-              <p>Clases y talleres presenciales de uso de matafuegos, lucha contra incendio, rescate vehicular, primeros auxilios/RCP y formación de brigadas; auditorías de sistemas contraincendio (IRAM / NFPA) e informes técnicos.</p>
+              <h3>Capacitaciones &amp; Consultoría Externa (IRAM/NFPA · HyS/SSO)</h3>
+              <p>Clases y talleres presenciales de uso de matafuegos, lucha contra incendio, rescate vehicular, primeros auxilios/RCP y formación de brigadas; consultoría externa, preparación integral para auditorías IRAM/NFPA, gestión de auditorías HyS/SSO e informes técnicos.</p>
             </div>
             <span class="service-pillar tag-emergencies">Emergencias &amp; HyS</span>
           </article>
@@ -1953,7 +2027,7 @@ p {
 
           <div class="stack-group">
             <h3 class="stack-heading"><span class="dot dot-emergencies"></span> Emergencias, Incendios, Rescate &amp; HyS</h3>
-            <p class="stack-items">Paramédico UTIM (BLS, Intubación, RCP, Trauma, ECG/DEA) · Normativas IRAM / NFPA · Auditorías de rociadores, hidrantes y detección · CFBT · MATPEL / Hidrocarburos / GLP · Rescate Vehicular Pesado (Ayudante Instructor) · Cuerdas Nivel I · Instructor 1° Nivel BVAG · Carnet D3</p>
+            <p class="stack-items">Paramédico UTIM (BLS, Intubación, RCP, Trauma, ECG/DEA) · Normativas IRAM / NFPA · Consultoría y preparación de auditorías IRAM/NFPA (rociadores, hidrantes, detección) · Auditorías HyS/SSO · CFBT · MATPEL / Hidrocarburos / GLP · Rescate Vehicular Pesado (Ayudante Instructor) · Cuerdas Nivel I · Instructor 1° Nivel BVAG · Carnet D3</p>
           </div>
         </div>
 
@@ -1972,7 +2046,7 @@ p {
           </div>
           <div class="wave-item">
             <span class="mono-label">OLA EMERGENCIAS &amp; HyS</span>
-            <p>Paquetizar oferta de clases (matafuegos, incendio, rescate vehicular, primeros auxilios) y auditorías IRAM/NFPA + finalizar HyS + material visual didáctico + Proyecto Serpiente.</p>
+            <p>Paquetizar oferta de clases (matafuegos, incendio, rescate vehicular, primeros auxilios) , consultoría externa / preparación IRAM-NFPA + finalizar HyS + material visual didáctico + Proyecto Serpiente.</p>
           </div>
         </div>
       </div>
@@ -2008,7 +2082,7 @@ p {
               <span class="timeline-date">3 años (2013 — 2016)</span>
               <div>
                 <h3>Jefe de Turno — Bombero Industrial · Volkswagen CIC (Watchman)</h3>
-                <p>Liderazgo de brigadas en planta automotriz, reducción de tiempos en simulacros, auditorías IRAM/NFPA (rociadores, hidrantes, detección), informes/negociación con gerencia y +200 operarios capacitados.</p>
+                <p>Liderazgo de brigadas en planta automotriz, reducción de tiempos en simulacros, preparación integral de sistemas contraincendio (rociadores, hidrantes, detección) para auditorías IRAM/NFPA, auditorías exitosas de HyS/SSO a cargo, informes/negociación con gerencia y +200 operarios capacitados.</p>
               </div>
             </div>
 
@@ -2165,7 +2239,7 @@ p {
     emergencies: {
       tag: 'PILAR 04 · EMERGENCIAS, INCENDIOS & HyS',
       color: 'var(--accent-emergencies)',
-      text: '+15 años · +500 intervenciones reales · +200 operarios capacitados en VW CIC. Paramédico UTIM, Cabo 1° / Instructor 1° Nivel BVAG, auditorías IRAM/NFPA y clases de matafuegos, incendio y rescate vehicular.',
+      text: '+15 años · +500 intervenciones reales · +200 operarios capacitados en VW CIC. Paramédico UTIM, Cabo 1° / Instructor 1° Nivel BVAG, consultoría externa / preparación IRAM-NFPA, auditorías exitosas de HyS/SSO a cargo y clases de matafuegos, incendio y rescate vehicular.',
       linkText: 'Ver Emergencias, Capacitaciones & Rescate →',
       filter: 'emergencies',
     },
@@ -2263,77 +2337,398 @@ p {
     });
   }
 
-  // 5. Quiet harmonic / pulse signal canvas in hero (4-pillar subtle waveforms + ECG nod)
+  // 5. Interactive 3-mode animated hero background: NET 3D (Vanta + native fallback), Circuit Flash, Long Exposure
+  const vantaEl = document.getElementById('vanta-bg');
   const canvas = document.getElementById('signal-canvas');
+  const fxButtons = Array.from(document.querySelectorAll('.fx-btn'));
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   if (canvas && canvas.getContext) {
     const ctx = canvas.getContext('2d');
+    const PALETTE = ['#00e5ff', '#00ff9d', '#ff2bd6', '#ffe600', '#6688ff'];
     let width = 0;
     let height = 0;
-    let phase = 0;
-    let pointerInfluence = 0.5;
+    let rafId = null;
+    let vantaEffect = null;
+    let currentFx = 'net';
+    let pointer = { x: 0.5, y: 0.45, active: false };
+
+    // State per mode
+    let netNodes = [];
+    let circuitPaths = [];
+    let circuitPulses = [];
+    let exposureRibbons = [];
 
     function resize() {
       const rect = canvas.getBoundingClientRect();
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      width = rect.width;
-      height = rect.height;
-      canvas.width = Math.max(1, Math.floor(width * dpr));
-      canvas.height = Math.max(1, Math.floor(height * dpr));
+      width = Math.max(1, rect.width);
+      height = Math.max(1, rect.height);
+      canvas.width = Math.floor(width * dpr);
+      canvas.height = Math.floor(height * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      initNetNodes();
+      initCircuit();
+      initExposure();
+      if (vantaEffect && typeof vantaEffect.resize === 'function') {
+        vantaEffect.resize();
+      }
     }
 
-    function drawWave(yOffset, amp, freq, speed, color, alpha, pulseMod) {
-      ctx.beginPath();
-      const step = 6;
-      for (let x = 0; x <= width; x += step) {
-        const nx = x / Math.max(width, 1);
-        const envelope = Math.sin(nx * Math.PI);
-        let y = Math.sin(nx * freq + phase * speed) * amp * envelope;
+    function initNetNodes() {
+      const count = Math.min(58, Math.max(28, Math.floor((width * height) / 19000)));
+      netNodes = Array.from({ length: count }, (_, i) => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        vx: (Math.random() - 0.5) * 0.55,
+        vy: (Math.random() - 0.5) * 0.55,
+        r: 1.5 + (i % 3) * 0.65,
+        color: PALETTE[i % 4],
+      }));
+    }
 
-        if (pulseMod) {
-          const cycle = (nx * 3.2 - phase * 0.16) % 1;
-          const dist = Math.abs((cycle < 0 ? cycle + 1 : cycle) - 0.5);
-          if (dist < 0.045) {
-            y -= Math.cos((dist / 0.045) * Math.PI * 0.5) * (amp * 1.45) * envelope;
+    function initCircuit() {
+      const step = 44;
+      const cols = Math.max(8, Math.floor(width / step));
+      const rows = Math.max(6, Math.floor(height / step));
+      circuitPaths = [];
+      const pathCount = Math.min(28, Math.max(14, Math.floor((cols + rows) * 0.7)));
+
+      for (let i = 0; i < pathCount; i++) {
+        let cx = Math.floor(Math.random() * cols) * step;
+        let cy = Math.floor(Math.random() * rows) * step;
+        const pts = [{ x: cx, y: cy }];
+        const segs = 3 + (i % 4);
+        let horiz = i % 2 === 0;
+        for (let s = 0; s < segs; s++) {
+          const delta = (Math.random() > 0.5 ? 1 : -1) * (1 + Math.floor(Math.random() * 3)) * step;
+          if (horiz) {
+            cx = Math.max(step, Math.min(width - step, cx + delta));
+          } else {
+            cy = Math.max(step, Math.min(height - step, cy + delta));
+          }
+          pts.push({ x: cx, y: cy });
+          horiz = !horiz;
+        }
+        let totalLen = 0;
+        const lengths = [];
+        for (let k = 0; k < pts.length - 1; k++) {
+          const d = Math.hypot(pts[k + 1].x - pts[k].x, pts[k + 1].y - pts[k].y);
+          lengths.push(d);
+          totalLen += d;
+        }
+        if (totalLen > 40) {
+          circuitPaths.push({ pts, lengths, totalLen, color: PALETTE[i % 4] });
+        }
+      }
+
+      circuitPulses = circuitPaths.map((path, idx) => ({
+        pathIndex: idx,
+        pos: Math.random() * path.totalLen,
+        speed: 1.8 + (idx % 5) * 0.55,
+        tail: 46 + (idx % 3) * 22,
+      }));
+    }
+
+    function initExposure() {
+      exposureRibbons = Array.from({ length: 7 }, (_, i) => ({
+        color: PALETTE[i % PALETTE.length],
+        yBase: height * (0.18 + (i / 7) * 0.68),
+        amp: 28 + (i % 3) * 26,
+        freq: 0.0022 + i * 0.00045,
+        speed: (i % 2 === 0 ? 1 : -1) * (0.012 + i * 0.0025),
+        phase: i * 1.15,
+        lineWidth: 1.4 + (i % 3) * 0.7,
+      }));
+    }
+
+    function samplePath(path, dist) {
+      let remaining = dist;
+      for (let i = 0; i < path.lengths.length; i++) {
+        const segLen = path.lengths[i];
+        if (remaining <= segLen || i === path.lengths.length - 1) {
+          const t = segLen > 0 ? Math.max(0, Math.min(1, remaining / segLen)) : 0;
+          return {
+            x: path.pts[i].x + (path.pts[i + 1].x - path.pts[i].x) * t,
+            y: path.pts[i].y + (path.pts[i + 1].y - path.pts[i].y) * t,
+          };
+        }
+        remaining -= segLen;
+      }
+      return path.pts[0];
+    }
+
+    function renderFallbackNet() {
+      ctx.clearRect(0, 0, width, height);
+      const px = pointer.x * width;
+      const py = pointer.y * height;
+      const maxDist = 150;
+
+      for (let i = 0; i < netNodes.length; i++) {
+        const n = netNodes[i];
+        if (!prefersReducedMotion) {
+          n.x += n.vx;
+          n.y += n.vy;
+          if (n.x < 0 || n.x > width) n.vx *= -1;
+          if (n.y < 0 || n.y > height) n.vy *= -1;
+        }
+        for (let j = i + 1; j < netNodes.length; j++) {
+          const m = netNodes[j];
+          const d = Math.hypot(n.x - m.x, n.y - m.y);
+          if (d < maxDist) {
+            ctx.beginPath();
+            ctx.moveTo(n.x, n.y);
+            ctx.lineTo(m.x, m.y);
+            ctx.strokeStyle = 'rgba(0, 229, 255,' + ((1 - d / maxDist) * 0.28).toFixed(3) + ')';
+            ctx.lineWidth = 0.9;
+            ctx.stroke();
+          }
+        }
+        if (pointer.active) {
+          const dp = Math.hypot(n.x - px, n.y - py);
+          if (dp < 190) {
+            ctx.beginPath();
+            ctx.moveTo(n.x, n.y);
+            ctx.lineTo(px, py);
+            ctx.strokeStyle = 'rgba(255, 43, 214,' + ((1 - dp / 190) * 0.36).toFixed(3) + ')';
+            ctx.lineWidth = 1;
+            ctx.stroke();
+          }
+        }
+        ctx.beginPath();
+        ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+        ctx.fillStyle = n.color;
+        ctx.globalAlpha = 0.72;
+        ctx.fill();
+        ctx.globalAlpha = 1;
+      }
+    }
+
+    function renderCircuit() {
+      ctx.clearRect(0, 0, width, height);
+      const px = pointer.x * width;
+      const py = pointer.y * height;
+
+      // Subtle PCB trace grid
+      ctx.lineWidth = 1;
+      for (let i = 0; i < circuitPaths.length; i++) {
+        const path = circuitPaths[i];
+        ctx.beginPath();
+        ctx.moveTo(path.pts[0].x, path.pts[0].y);
+        for (let k = 1; k < path.pts.length; k++) {
+          ctx.lineTo(path.pts[k].x, path.pts[k].y);
+        }
+        ctx.strokeStyle = 'rgba(130, 155, 190, 0.13)';
+        ctx.stroke();
+
+        // Solder pad nodes
+        for (let k = 0; k < path.pts.length; k++) {
+          const pt = path.pts[k];
+          const near = pointer.active && Math.hypot(pt.x - px, pt.y - py) < 150;
+          ctx.beginPath();
+          ctx.arc(pt.x, pt.y, near ? 3.2 : 2, 0, Math.PI * 2);
+          ctx.fillStyle = near ? path.color : 'rgba(140, 165, 200, 0.28)';
+          ctx.fill();
+        }
+      }
+
+      // Flashing neon pulses running along circuit paths
+      for (let i = 0; i < circuitPulses.length; i++) {
+        const pulse = circuitPulses[i];
+        const path = circuitPaths[pulse.pathIndex];
+        if (!path) continue;
+        if (!prefersReducedMotion) {
+          pulse.pos += pulse.speed;
+          if (pulse.pos > path.totalLen + pulse.tail) {
+            pulse.pos = -pulse.tail * 0.4;
           }
         }
 
-        const py = yOffset + y;
-        if (x === 0) ctx.moveTo(x, py);
-        else ctx.lineTo(x, py);
+        const headPos = Math.max(0, Math.min(path.totalLen, pulse.pos));
+        const tailPos = Math.max(0, Math.min(path.totalLen, pulse.pos - pulse.tail));
+        if (headPos - tailPos < 2) continue;
+
+        const steps = 10;
+        ctx.beginPath();
+        for (let s = 0; s <= steps; s++) {
+          const d = tailPos + ((headPos - tailPos) * s) / steps;
+          const pt = samplePath(path, d);
+          if (s === 0) ctx.moveTo(pt.x, pt.y);
+          else ctx.lineTo(pt.x, pt.y);
+        }
+        ctx.strokeStyle = path.color;
+        ctx.lineWidth = 2;
+        ctx.shadowColor = path.color;
+        ctx.shadowBlur = 12;
+        ctx.globalAlpha = 0.85;
+        ctx.stroke();
+
+        const headPt = samplePath(path, headPos);
+        ctx.beginPath();
+        ctx.arc(headPt.x, headPt.y, 2.8, 0, Math.PI * 2);
+        ctx.fillStyle = '#ffffff';
+        ctx.fill();
+        ctx.shadowBlur = 0;
+        ctx.globalAlpha = 1;
       }
-      ctx.strokeStyle = color;
-      ctx.globalAlpha = alpha;
-      ctx.lineWidth = 1.25;
-      ctx.stroke();
     }
 
-    function render() {
+    function renderExposure() {
+      // Soft motion-blur persistence trail
+      ctx.fillStyle = 'rgba(2, 3, 6, 0.11)';
+      ctx.fillRect(0, 0, width, height);
+
+      const pointerShift = (pointer.y - 0.5) * 90;
+      for (let i = 0; i < exposureRibbons.length; i++) {
+        const r = exposureRibbons[i];
+        if (!prefersReducedMotion) {
+          r.phase += r.speed;
+        }
+        ctx.beginPath();
+        for (let x = 0; x <= width; x += 10) {
+          const nx = x / width;
+          const env = Math.sin(nx * Math.PI);
+          const y =
+            r.yBase +
+            Math.sin(x * r.freq + r.phase) * r.amp * env +
+            Math.cos(x * r.freq * 0.55 - r.phase * 0.7) * (r.amp * 0.55) +
+            pointerShift * env * 0.45;
+          if (x === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.strokeStyle = r.color;
+        ctx.lineWidth = r.lineWidth;
+        ctx.shadowColor = r.color;
+        ctx.shadowBlur = 14;
+        ctx.globalAlpha = 0.34;
+        ctx.stroke();
+        ctx.shadowBlur = 0;
+        ctx.globalAlpha = 1;
+      }
+    }
+
+    function stopLoop() {
+      if (rafId !== null) {
+        window.cancelAnimationFrame(rafId);
+        rafId = null;
+      }
+    }
+
+    function destroyVanta() {
+      if (vantaEffect) {
+        try {
+          vantaEffect.destroy();
+        } catch {}
+        vantaEffect = null;
+      }
+      if (vantaEl) {
+        vantaEl.style.opacity = '0';
+      }
+    }
+
+    function tryStartVanta() {
+      if (!vantaEl || prefersReducedMotion || !window.VANTA || !window.VANTA.NET || !window.THREE) {
+        return false;
+      }
+      try {
+        destroyVanta();
+        vantaEffect = window.VANTA.NET({
+          el: vantaEl,
+          THREE: window.THREE,
+          mouseControls: true,
+          touchControls: true,
+          gyroControls: false,
+          minHeight: 200.0,
+          minWidth: 200.0,
+          scale: 1.0,
+          scaleMobile: 1.0,
+          color: 0x00d9ff,
+          backgroundColor: 0x020306,
+          points: 18.0,
+          maxDistance: 27.0,
+          spacing: 17.0,
+          showDots: true,
+        });
+        vantaEl.style.opacity = '0.78';
+        return true;
+      } catch {
+        vantaEffect = null;
+        return false;
+      }
+    }
+
+    function loop() {
+      if (currentFx === 'net' && !vantaEffect) {
+        renderFallbackNet();
+      } else if (currentFx === 'circuit') {
+        renderCircuit();
+      } else if (currentFx === 'exposure') {
+        renderExposure();
+      }
+      if (!prefersReducedMotion && (currentFx !== 'net' || !vantaEffect)) {
+        rafId = window.requestAnimationFrame(loop);
+      }
+    }
+
+    function setFxMode(mode) {
+      currentFx = mode;
+      try {
+        window.localStorage.setItem('migueltejada_fx', mode);
+      } catch {}
+
+      fxButtons.forEach((btn) => {
+        const active = btn.dataset.fx === mode;
+        btn.classList.toggle('is-active', active);
+        btn.setAttribute('aria-pressed', String(active));
+      });
+
+      stopLoop();
       ctx.clearRect(0, 0, width, height);
-      const baseY = height * 0.8;
-      const ampScale = 0.85 + pointerInfluence * 0.45;
 
-      drawWave(baseY, 15 * ampScale, 9, 1.0, '#00e5ff', 0.34, true);
-      drawWave(baseY + 10, 10 * ampScale, 13, -0.7, '#00ff9d', 0.24, false);
-      drawWave(baseY - 10, 9 * ampScale, 6, 0.55, '#ff2bd6', 0.24, false);
-      drawWave(baseY + 2, 12 * ampScale, 7, 0.35, '#ffe600', 0.18, true);
-
-      ctx.globalAlpha = 1;
-      if (!prefersReducedMotion) {
-        phase += 0.015;
-        window.requestAnimationFrame(render);
+      if (mode === 'net') {
+        const started = tryStartVanta();
+        canvas.style.opacity = started ? '0' : '0.88';
+        if (!started) {
+          loop();
+        }
+      } else {
+        destroyVanta();
+        canvas.style.opacity = '0.9';
+        loop();
       }
     }
+
+    fxButtons.forEach((btn) => {
+      btn.addEventListener('click', () => setFxMode(btn.dataset.fx || 'net'));
+    });
 
     window.addEventListener('resize', resize);
     window.addEventListener('pointermove', (e) => {
-      pointerInfluence = Math.min(1, Math.max(0, e.clientX / Math.max(window.innerWidth, 1)));
+      const rect = canvas.getBoundingClientRect();
+      if (rect.width > 0 && rect.height > 0) {
+        pointer.x = Math.min(1, Math.max(0, (e.clientX - rect.left) / rect.width));
+        pointer.y = Math.min(1, Math.max(0, (e.clientY - rect.top) / rect.height));
+        pointer.active = true;
+      }
     }, { passive: true });
 
+    let savedFx = 'net';
+    try {
+      const stored = window.localStorage.getItem('migueltejada_fx');
+      if (stored && ['net', 'circuit', 'exposure'].includes(stored)) {
+        savedFx = stored;
+      }
+    } catch {}
+
     resize();
-    render();
+    setFxMode(savedFx);
+
+    // If Vanta CDN finishes loading after inline script, upgrade smoothly to Vanta NET 3D
+    window.addEventListener('load', () => {
+      if (currentFx === 'net' && !vantaEffect) {
+        setFxMode('net');
+      }
+    });
   }
 
   // Dynamic footer year
@@ -2343,5 +2738,7 @@ p {
   }
 })();
   </script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/vanta@latest/dist/vanta.net.min.js" defer></script>
 </body>
 </html>
