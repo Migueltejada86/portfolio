@@ -3,55 +3,127 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Gendo / Lab Crew — Caso de estudio | Miguel Tejada</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <style>body { font-family: 'Inter', system_ui, sans-serif; }</style>
+    <title>GENDO Lab Crew — Caso de estudio | Miguel Tejada</title>
+    <meta name="description" content="GENDO Lab Crew v0.3: orquestador multi-agente de auditorías de ciberseguridad con ScopeGuard dual, 8 adaptadores, reglas Sigma/Suricata y reportes PDF PTES.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+    <style>
+      :root {
+        --bg: #020306;
+        --surface: rgba(11, 14, 24, 0.9);
+        --ink: #f5f7fc;
+        --muted: #a6b2c7;
+        --line: rgba(245, 247, 252, 0.12);
+        --cyber: #00ff9d;
+        --soft: #00e5ff;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: 'Inter', system-ui, sans-serif;
+        line-height: 1.65;
+      }
+      a { color: inherit; text-decoration: none; }
+      .wrap { width: min(100% - 2.5rem, 860px); margin: 0 auto; }
+      nav { border-bottom: 1px solid var(--line); padding: 1.1rem 0; }
+      .back { font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; color: var(--cyber); }
+      .back:hover { text-decoration: underline; }
+      main { padding: 3.5rem 0 5rem; }
+      .kicker { font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; letter-spacing: 0.08em; color: var(--cyber); text-transform: uppercase; margin: 0 0 0.6rem; }
+      h1, h2 { font-family: 'Space Grotesk', system-ui, sans-serif; margin: 0; }
+      h1 { font-size: clamp(2rem, 4vw, 3rem); letter-spacing: -0.02em; margin-bottom: 1rem; }
+      h2 { font-size: 1.4rem; margin: 2.25rem 0 0.75rem; }
+      .lead { color: var(--muted); font-size: 1.12rem; margin: 0 0 2rem; }
+      p, li { color: var(--muted); }
+      ul { padding-left: 1.2rem; display: grid; gap: 0.45rem; }
+      strong { color: var(--ink); }
+      code { font-family: 'JetBrains Mono', monospace; font-size: 0.86em; color: var(--soft); }
+      .tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1.5rem 0; }
+      .tags span {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.76rem;
+        padding: 0.35rem 0.7rem;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        background: var(--surface);
+      }
+      .cta-box {
+        margin-top: 2.5rem;
+        padding: 1.5rem;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.8rem;
+        align-items: center;
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        padding: 0.65rem 1.15rem;
+        border-radius: 8px;
+        font-size: 0.9rem;
+        font-weight: 600;
+        border: 1px solid var(--line);
+      }
+      .btn-primary { background: var(--cyber); color: #03120c; border-color: transparent; }
+      .btn-ghost:hover { border-color: var(--cyber); }
+    </style>
 </head>
-<body class="bg-slate-950 text-slate-100">
-    <nav class="border-b border-slate-800">
-        <div class="max-w-4xl mx-auto px-4 py-4">
-            <a href="../index.html" class="text-primary hover:underline">← Volver al portafolio</a>
+<body>
+    <nav>
+        <div class="wrap">
+            <a href="../index.html#auditorias" class="back">← Volver a migueltejada.dev</a>
         </div>
     </nav>
 
-    <article class="max-w-4xl mx-auto px-4 py-16">
-        <p class="text-primary text-sm font-semibold mb-2">CASO DE ESTUDIO · ORQUESTADOR</p>
-        <h1 class="text-4xl md:text-5xl font-bold mb-6">Gendo / Lab Crew</h1>
-        <p class="text-xl text-slate-400 mb-12">Orquestador multi-agente de ciberseguridad diseñado para entornos de laboratorio y práctica ofensiva.</p>
+    <main class="wrap">
+        <p class="kicker">Caso de estudio · Orquestador de Ciberseguridad v0.3</p>
+        <h1>GENDO Lab Crew</h1>
+        <p class="lead">Orquestador multi-agente de auditorías defensivas, validación Purple Team y reportes ejecutivos PDF con enforcement estricto de alcance.</p>
 
-        <div>
-            <h2 class="text-2xl font-bold mt-10 mb-4">Problema</h2>
-            <p class="text-slate-300 leading-relaxed mb-6">
-                En labs de ciberseguridad (HTB, entornos internos, CTFs) el trabajo es repetitivo: enumeración, análisis de resultados, priorización de vectores y documentación. Un solo operador no escala. Se necesita un equipo de agentes especializados que trabajen en paralelo bajo un orquestador.
-            </p>
+        <h2>Problema</h2>
+        <p>
+            Auditar infraestructura web, DNS/TLS, APIs, entornos cloud y servicios LLM requiere combinar múltiples herramientas, mantener trazabilidad de cada prueba, evitar fugas fuera de alcance y traducir hallazgos técnicos en reportes accionables para equipos de desarrollo y clientes.
+        </p>
 
-            <h2 class="text-2xl font-bold mt-10 mb-4">Solución</h2>
-            <p class="text-slate-300 leading-relaxed mb-6">
-                Gendo / Lab Crew coordina agentes con roles definidos:
-            </p>
-            <ul class="list-disc list-inside text-slate-300 space-y-2 mb-6">
-                <li>Agente de Recon (Nmap, enumeración de servicios)</li>
-                <li>Agente de Análisis de vulnerabilidades</li>
-                <li>Agente de Explotación (en entornos controlados)</li>
-                <li>Agente de Documentación / Writeup</li>
-            </ul>
-            <p class="text-slate-300 leading-relaxed mb-6">
-                El orquestador asigna tareas, mantiene contexto compartido y genera reportes estructurados.
-            </p>
+        <h2>Arquitectura y Solución (v0.3 Operativa)</h2>
+        <p>
+            GENDO expone una API FastAPI v1 (compatible con ULTRON) respaldada por <strong>PostgreSQL</strong> y <strong>Redis</strong>, con worker asíncrono, trazabilidad en <code>audit_events</code> y un <code>ScopeGuard</code> dual:
+        </p>
+        <ul>
+            <li><strong>Modo Laboratorio (por defecto):</strong> bloquea IPs/dominios públicos y valida resolución DNS dentro de subredes privadas (<code>172.28.0.0/16</code>, <code>.lab</code>).</li>
+            <li><strong>Modo Cliente Autorizado:</strong> opt-in explícito con referencia de contrato (RoE), ventana de vigencia, verificación de propiedad de dominio vía DNS TXT (<code>_gendo-verify</code>) o <code>/.well-known/gendo-verify.txt</code> y protección SSRF.</li>
+            <li><strong>8 Adaptadores reales:</strong> <code>passive_recon</code>, <code>nmap</code> (con correlación de versiones obsoletas), <code>http_discovery</code> (redirects same-origin, cookies, CSRF, headers, rutas), <code>tls_dns_audit</code> (certificados, HSTS, SPF, DMARC, CAA), <code>localstack_audit</code>, <code>ollama_audit</code>, <code>mobsf_audit</code> y <code>nuclei</code>.</li>
+            <li><strong>Blue / Purple Team &amp; Reportes:</strong> genera reglas <strong>Sigma</strong> y <strong>Suricata</strong> (MITRE ATT&amp;CK / D3FEND) y exporta reportes PTES en JSON, Markdown y <strong>PDF con branding</strong>.</li>
+        </ul>
 
-            <h2 class="text-2xl font-bold mt-10 mb-4">Impacto</h2>
-            <ul class="list-disc list-inside text-slate-300 space-y-2 mb-8">
-                <li>Acelera la fase de reconocimiento y priorización en labs.</li>
-                <li>Genera documentación consistente automáticamente.</li>
-                <li>Sirve como base para herramientas de red team / blue team asistidas por agentes.</li>
-                <li>Alineado con el objetivo de evolucionar hacia roles de CISO con visión de automatización.</li>
-            </ul>
-
-            <div class="bg-slate-900 border border-slate-800 rounded-xl p-6 mt-10">
-                <p class="text-slate-400 text-sm">Proyecto en desarrollo activo. Repositorio y demos disponibles bajo solicitud o próximamente públicos.</p>
-            </div>
+        <div class="tags">
+            <span>Python 3.12</span>
+            <span>FastAPI</span>
+            <span>PostgreSQL</span>
+            <span>Redis</span>
+            <span>Nmap / Nuclei</span>
+            <span>TLS / SPF / DMARC</span>
+            <span>Sigma / Suricata</span>
+            <span>PDF PTES</span>
         </div>
-    </article>
+
+        <h2>Validación real en laboratorio</h2>
+        <ul>
+            <li>Stack Docker de 9 contenedores: API, Postgres, Redis, DVWA, Juice Shop, LocalStack, Ollama, MobSF y Kali.</li>
+            <li>Barrido multi-dominio sobre 5 targets simultáneos: <strong>18/18 tareas exitosas</strong>, <strong>45 hallazgos correlacionados</strong>, <strong>7 reglas Sigma/Suricata</strong> y reporte PDF ejecutivo de 8 páginas.</li>
+        </ul>
+
+        <div class="cta-box">
+            <a href="../assets/gendo-sample-report.pdf" download="GENDO-Reporte-Ejemplo-PTES.pdf" class="btn btn-primary">Descargar PDF de muestra (8 págs.) ↓</a>
+            <a href="https://github.com/Migueltejada86/gendo-lab-crew" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">Repositorio en GitHub ↗</a>
+            <a href="../index.html#auditorias" class="btn btn-ghost">Ver planes de auditoría</a>
+        </div>
+    </main>
 </body>
 </html>

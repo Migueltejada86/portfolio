@@ -1300,6 +1300,351 @@ main {
   }
 }
 
+/* ===== Auditorías de Seguridad & Hacking Ético (#auditorias) ===== */
+.audit-domains-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.15rem;
+  margin-bottom: 2.5rem;
+}
+
+.audit-domain-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  padding: 1.35rem 1.4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  backdrop-filter: blur(10px);
+  transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.audit-domain-card:hover {
+  transform: translateY(-2px);
+  background: var(--surface-hover);
+  border-color: rgba(0, 255, 157, 0.28);
+}
+
+.audit-domain-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-cyber);
+}
+
+.audit-domain-card h3 {
+  font-size: 1.08rem;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+
+.audit-domain-card p {
+  font-size: 0.92rem;
+  color: var(--ink-muted);
+  line-height: 1.55;
+}
+
+.audit-engines-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin-bottom: 2.75rem;
+}
+
+.audit-engine-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: 1.6rem 1.7rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  backdrop-filter: blur(12px);
+}
+
+.audit-engine-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.audit-engine-tag {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent-cyber);
+}
+
+.audit-engine-status {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--ink-dim);
+}
+
+.audit-engine-card h3 {
+  font-size: 1.28rem;
+  letter-spacing: -0.015em;
+}
+
+.audit-engine-card p {
+  color: var(--ink-muted);
+  font-size: 0.95rem;
+}
+
+.audit-engine-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: auto;
+  padding-top: 0.5rem;
+}
+
+.audit-pricing-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.5rem;
+}
+
+.audit-pricing-header h3 {
+  font-size: 1.45rem;
+  letter-spacing: -0.02em;
+}
+
+.audit-pricing-header p {
+  color: var(--ink-muted);
+  font-size: 0.94rem;
+  margin-top: 0.25rem;
+}
+
+.audit-mode-switch {
+  display: inline-flex;
+  background: rgba(11, 14, 24, 0.92);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 0.25rem;
+  gap: 0.25rem;
+}
+
+.audit-mode-btn {
+  border: 0;
+  background: transparent;
+  color: var(--ink-muted);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.03em;
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+.audit-mode-btn.is-active {
+  background: var(--accent-cyber);
+  color: #03120c;
+  font-weight: 600;
+}
+
+.audit-plans-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin-bottom: 2.5rem;
+}
+
+.audit-plans-grid.is-two-col {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.audit-plans-grid[hidden] {
+  display: none;
+}
+
+.audit-plan-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: 1.65rem 1.55rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.95rem;
+  backdrop-filter: blur(12px);
+  transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.audit-plan-card:hover {
+  transform: translateY(-2px);
+  background: var(--surface-hover);
+  border-color: rgba(245, 247, 252, 0.22);
+}
+
+.audit-plan-card.is-featured {
+  border-color: rgba(0, 255, 157, 0.36);
+  background: rgba(13, 21, 30, 0.88);
+}
+
+.audit-plan-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.audit-plan-tier {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-cyber);
+}
+
+.audit-plan-sla {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--ink-dim);
+}
+
+.audit-plan-card h4 {
+  font-family: var(--font-display);
+  font-size: 1.18rem;
+  margin: 0;
+  color: var(--ink);
+  line-height: 1.25;
+}
+
+.audit-plan-price {
+  font-family: var(--font-display);
+  font-size: 1.7rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.audit-plan-price span {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 400;
+  color: var(--ink-muted);
+}
+
+.audit-plan-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  color: var(--ink-muted);
+  font-size: 0.91rem;
+}
+
+.audit-plan-list li {
+  position: relative;
+  padding-left: 1.15rem;
+}
+
+.audit-plan-list li::before {
+  content: '—';
+  position: absolute;
+  left: 0;
+  color: var(--accent-cyber);
+  font-family: var(--font-mono);
+}
+
+.audit-plan-cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: auto;
+  padding-top: 0.65rem;
+}
+
+.audit-plan-cta .btn {
+  font-size: 0.86rem;
+  padding: 0.62rem 1rem;
+}
+
+.audit-process-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.audit-step {
+  background: rgba(11, 14, 24, 0.66);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  padding: 1.15rem 1.2rem;
+}
+
+.audit-step-num {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--accent-software);
+  display: block;
+  margin-bottom: 0.35rem;
+}
+
+.audit-step h4 {
+  font-family: var(--font-display);
+  font-size: 0.98rem;
+  margin: 0 0 0.35rem;
+  color: var(--ink);
+}
+
+.audit-step p {
+  font-size: 0.86rem;
+  color: var(--ink-muted);
+  line-height: 1.5;
+}
+
+.audit-commercial-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.15rem 1.35rem;
+  background: rgba(11, 14, 24, 0.76);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  font-size: 0.88rem;
+  color: var(--ink-muted);
+}
+
+.audit-commercial-meta strong {
+  color: var(--ink);
+}
+
+@media (max-width: 980px) {
+  .audit-domains-grid,
+  .audit-plans-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .audit-process-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .audit-domains-grid,
+  .audit-engines-grid,
+  .audit-plans-grid,
+  .audit-plans-grid.is-two-col,
+  .audit-process-strip {
+    grid-template-columns: 1fr;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -1307,6 +1652,8 @@ main {
 
   .btn,
   .project-card,
+  .audit-domain-card,
+  .audit-plan-card,
   .rail-arrow {
     transition: none;
   }
@@ -1335,6 +1682,7 @@ main {
         <a href="#pilares">4 Pilares</a>
         <a href="#proyectos">Proyectos</a>
         <a href="#servicios">Servicios</a>
+        <a href="#auditorias">Auditorías</a>
         <a href="#stack">Stack &amp; Olas</a>
         <a href="#trayectoria">Trayectoria</a>
         <a href="#contacto" class="nav-cta">Contacto</a>
@@ -1357,6 +1705,7 @@ main {
       <a href="#pilares">4 Pilares</a>
       <a href="#proyectos">Proyectos</a>
       <a href="#servicios">Servicios</a>
+      <a href="#auditorias">Auditorías</a>
       <a href="#stack">Stack &amp; Olas</a>
       <a href="#trayectoria">Trayectoria</a>
       <a href="#contacto">Contacto</a>
@@ -1755,6 +2104,36 @@ main {
             </ul>
             <div class="project-links">
               <a href="https://github.com/Migueltejada86/vulpy-ai-sec" target="_blank" rel="noopener noreferrer" class="link-primary">Ver en GitHub ↗</a>
+              <a href="casos/vulpy.html">Caso de estudio</a>
+            </div>
+          </article>
+
+          <!-- 4b. GENDO Lab Crew -->
+          <article class="project-card" data-pillars="cyber software" data-bridge="true">
+            <div class="project-meta">
+              <span class="cat-group">
+                <span class="dot dot-cyber"></span>
+                <span class="dot dot-software"></span>
+                CIBERSEGURIDAD · ORQUESTADOR
+              </span>
+              <span class="project-year">OPERATIVO v0.3 · 2026</span>
+            </div>
+            <h3>GENDO Lab Crew — Orquestador de Auditorías &amp; Purple Team</h3>
+            <p>
+              Orquestador multi-agente en FastAPI + PostgreSQL + Redis con ScopeGuard dual (lab y modo cliente autorizado),
+              8 adaptadores (Nmap, HTTP/OWASP, TLS/DNS, LocalStack, Ollama, MobSF, Nuclei), reglas Sigma/Suricata y reportes PDF PTES.
+            </p>
+            <ul class="tag-row">
+              <li>FastAPI</li>
+              <li>PostgreSQL</li>
+              <li>Redis</li>
+              <li>Nmap / OWASP</li>
+              <li>Sigma / PDF</li>
+            </ul>
+            <div class="project-links">
+              <a href="https://github.com/Migueltejada86/gendo-lab-crew" target="_blank" rel="noopener noreferrer" class="link-primary">Ver en GitHub ↗</a>
+              <a href="casos/gendo.html">Caso de estudio</a>
+              <a href="#auditorias">Planes</a>
             </div>
           </article>
 
@@ -2019,8 +2398,338 @@ main {
       </div>
     </section>
 
+    <!-- Auditorías de Seguridad & Hacking Ético -->
+    <section class="section section-alt" id="auditorias">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-index">03B / AUDITORÍAS DE SEGURIDAD &amp; HACKING ÉTICO</p>
+          <h2>Auditorías defensivas y hacking ético autorizado para Web, Apps, APIs, LLMs y Agentes IA.</h2>
+          <p class="section-sub">
+            Combino motores propios de automatización (<strong>GENDO</strong> + <strong>Vulpy</strong>) con validación manual
+            para entregar diagnósticos claros, sin falsos positivos y con <strong>reporte PDF ejecutivo</strong> accionable.
+            Disponible para clientes directos, agencias web, freelances, Fiverr y Upwork.
+          </p>
+        </div>
+
+        <!-- 6 Verticales de Hacking Ético -->
+        <div class="audit-domains-grid">
+          <article class="audit-domain-card">
+            <span class="audit-domain-kicker">01 · WEB &amp; SUPERFICIE</span>
+            <h3>Webapps, E-commerce &amp; DNS/TLS</h3>
+            <p>
+              OWASP Top 10/ASVS, cabeceras HTTP, cookies de sesión, CORS, certificados TLS/SSL, HSTS,
+              registros DNS/Email (SPF, DMARC, CAA), rutas sensibles expuestas y servicios abiertos (Nmap / Nuclei).
+            </p>
+          </article>
+
+          <article class="audit-domain-card">
+            <span class="audit-domain-kicker">02 · CÓDIGO &amp; SAST (VULPY)</span>
+            <h3>Revisión Segura de Código &amp; PRs</h3>
+            <p>
+              Análisis estático con Semgrep + IA (Vulpy AI-Sec) para Python/JS: explicación OWASP/CWE en español,
+              parches <code>diff</code> listos para aplicar y tests <code>pytest</code> de regresión.
+            </p>
+          </article>
+
+          <article class="audit-domain-card">
+            <span class="audit-domain-kicker">03 · APIS &amp; CLOUD</span>
+            <h3>APIs REST/GraphQL &amp; Entornos Cloud</h3>
+            <p>
+              Control de autenticación y autorización (OWASP API Top 10), exposición de Swagger/OpenAPI,
+              permisos IAM, STS y buckets S3 mal configurados (probado en labs LocalStack y producción autorizada).
+            </p>
+          </article>
+
+          <article class="audit-domain-card">
+            <span class="audit-domain-kicker">04 · LLMS &amp; AGENTES IA</span>
+            <h3>Seguridad de LLMs, RAG &amp; Agentes</h3>
+            <p>
+              Evaluación alineada a OWASP LLM Top 10 y MITRE ATLAS: APIs Ollama/inferencia expuestas sin auth,
+              prompt injection, fugas de contexto, límites de herramientas (tool permissions) y guardrails.
+            </p>
+          </article>
+
+          <article class="audit-domain-card">
+            <span class="audit-domain-kicker">05 · APPS MOBILE</span>
+            <h3>Análisis Estático Mobile (APK / IPA)</h3>
+            <p>
+              Revisión asistida con MobSF sobre permisos excesivos, secretos hardcodeados, endpoints sin cifrar,
+              almacenamiento inseguro y postura de servicios backend móviles.
+            </p>
+          </article>
+
+          <article class="audit-domain-card">
+            <span class="audit-domain-kicker">06 · BLUE / PURPLE TEAM</span>
+            <h3>Reglas de Detección &amp; Hardening</h3>
+            <p>
+              Además del diagnóstico ofensivo controlado, entrego reglas defensivas <strong>Sigma</strong> y
+              <strong>Suricata</strong> mapeadas a MITRE ATT&amp;CK y D3FEND, más guía de hardening para Nginx, Apache y Cloudflare.
+            </p>
+          </article>
+        </div>
+
+        <!-- Motores propios: GENDO + Vulpy -->
+        <div class="audit-engines-grid">
+          <article class="audit-engine-card">
+            <div class="audit-engine-head">
+              <span class="audit-engine-tag">MOTOR PROPIO · DAST &amp; SUPERFICIE</span>
+              <span class="audit-engine-status">GENDO v0.3 · OPERATIVO</span>
+            </div>
+            <h3>GENDO Lab Crew — Orquestador de Auditorías</h3>
+            <p>
+              Orquestador multi-agente con <code>ScopeGuard</code> estricto (verificación DNS TXT / <code>.well-known</code>),
+              8 adaptadores reales (Nmap, HTTP/OWASP, TLS/DNS, LocalStack, Ollama, MobSF, Nuclei), trazabilidad completa
+              en PostgreSQL y generación directa de <strong>reportes PTES en PDF con branding</strong>.
+            </p>
+            <div class="audit-engine-actions">
+              <a href="assets/gendo-sample-report.pdf" download="GENDO-Reporte-Ejemplo-PTES.pdf" class="btn btn-primary" id="btn-sample-pdf">
+                Descargar PDF de muestra (8 págs.) ↓
+              </a>
+              <a href="https://github.com/Migueltejada86/gendo-lab-crew" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">
+                Repo GitHub ↗
+              </a>
+              <a href="casos/gendo.html" class="btn btn-ghost">Caso de estudio</a>
+            </div>
+          </article>
+
+          <article class="audit-engine-card">
+            <div class="audit-engine-head">
+              <span class="audit-engine-tag">MOTOR PROPIO · SAST &amp; AUTO-PATCHING</span>
+              <span class="audit-engine-status">VULPY AI-SEC · OPEN SOURCE</span>
+            </div>
+            <h3>Vulpy — Auditoría Estática de Código con IA</h3>
+            <p>
+              Pipeline multi-agente (Detector Semgrep, Explainer OWASP/CWE, Patcher <code>diff</code> y Tester <code>pytest</code>)
+              pensado para startups, agencias y freelances que quieren detectar y corregir deuda de seguridad antes de
+              mergear a producción.
+            </p>
+            <div class="audit-engine-actions">
+              <a href="https://github.com/Migueltejada86/vulpy-ai-sec" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+                Ver Vulpy en GitHub ↗
+              </a>
+              <a href="casos/vulpy.html" class="btn btn-ghost">Caso de estudio</a>
+            </div>
+          </article>
+        </div>
+
+        <!-- Planes y Abonos -->
+        <div class="audit-pricing-header">
+          <div>
+            <h3>Planes de Auditoría &amp; Abonos para Agencias / Freelances</h3>
+            <p>Elegí auditoría puntual o monitoreo continuo semanal/mensual para tus sitios y lanzamientos.</p>
+          </div>
+
+          <div class="audit-mode-switch" role="tablist" aria-label="Modalidad de contratación">
+            <button
+              type="button"
+              class="audit-mode-btn is-active"
+              role="tab"
+              aria-selected="true"
+              aria-controls="plans-puntuales"
+              data-audit-mode="puntuales"
+              id="tab-audit-puntuales"
+            >
+              Auditorías Puntuales
+            </button>
+            <button
+              type="button"
+              class="audit-mode-btn"
+              role="tab"
+              aria-selected="false"
+              aria-controls="plans-abonos"
+              data-audit-mode="abonos"
+              id="tab-audit-abonos"
+            >
+              Abonos Semanal / Mensual
+            </button>
+          </div>
+        </div>
+
+        <!-- Panel 1: Puntuales -->
+        <div class="audit-plans-grid" id="plans-puntuales" role="tabpanel" aria-labelledby="tab-audit-puntuales">
+          <article class="audit-plan-card">
+            <div class="audit-plan-top">
+              <span class="audit-plan-tier">BÁSICO</span>
+              <span class="audit-plan-sla">Entrega 24–48 hs</span>
+            </div>
+            <h4>Web &amp; Email Security Health Check</h4>
+            <p class="audit-plan-price">USD 55 – 75 <span>/ sitio</span></p>
+            <ul class="audit-plan-list">
+              <li>Cabeceras HTTP, cookies (<code>HttpOnly</code>/<code>Secure</code>/<code>SameSite</code>) y CORS.</li>
+              <li>Certificado TLS/SSL, protocolos, vencimiento y HSTS.</li>
+              <li>Postura DNS y anti-spoofing de correo (<code>SPF</code>, <code>DMARC</code>, <code>CAA</code>).</li>
+              <li>Validación manual + <strong>Reporte PDF ejecutivo</strong> con fixes copy-paste.</li>
+            </ul>
+            <div class="audit-plan-cta">
+              <a
+                href="https://wa.me/5493547604733?text=Hola%20Miguel%2C%20quiero%20consultar%20por%20el%20plan%20B%C3%A1sico%20de%20Auditor%C3%ADa%20GENDO%20(Health%20Check)."
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-primary"
+              >
+                Pedir por WhatsApp ↗
+              </a>
+              <a href="mailto:migueltejada.86.arg@gmail.com?subject=Consulta%20Auditor%C3%ADa%20Plan%20B%C3%A1sico" class="btn btn-ghost">
+                Email
+              </a>
+            </div>
+          </article>
+
+          <article class="audit-plan-card is-featured">
+            <div class="audit-plan-top">
+              <span class="audit-plan-tier">ESTÁNDAR · RECOMENDADO</span>
+              <span class="audit-plan-sla">Entrega 3 días hábiles</span>
+            </div>
+            <h4>Full Surface, OWASP &amp; Re-test</h4>
+            <p class="audit-plan-price">USD 140 – 200 <span>/ sitio</span></p>
+            <ul class="audit-plan-list">
+              <li>Todo el plan Básico + escaneo de puertos y versiones obsoletas (Nmap).</li>
+              <li>Rutas sensibles, formularios sin TLS/CSRF y templates Nuclei.</li>
+              <li>Revisión opcional de repositorio con <strong>Vulpy SAST</strong> (parches <code>diff</code>).</li>
+              <li><strong>1 re-test incluido</strong> para verificar las correcciones + PDF actualizado.</li>
+            </ul>
+            <div class="audit-plan-cta">
+              <a
+                href="https://wa.me/5493547604733?text=Hola%20Miguel%2C%20quiero%20consultar%20por%20el%20plan%20Est%C3%A1ndar%20de%20Auditor%C3%ADa%20GENDO%20%2B%20Re-test."
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-primary"
+              >
+                Pedir por WhatsApp ↗
+              </a>
+              <a href="mailto:migueltejada.86.arg@gmail.com?subject=Consulta%20Auditor%C3%ADa%20Plan%20Est%C3%A1ndar" class="btn btn-ghost">
+                Email
+              </a>
+            </div>
+          </article>
+
+          <article class="audit-plan-card">
+            <div class="audit-plan-top">
+              <span class="audit-plan-tier">PREMIUM</span>
+              <span class="audit-plan-sla">Entrega 5 días hábiles</span>
+            </div>
+            <h4>Multi-Dominio + Hardening &amp; Purple Pack</h4>
+            <p class="audit-plan-price">USD 290 – 450+ <span>/ proyecto</span></p>
+            <ul class="audit-plan-list">
+              <li>Auditoría Web + APIs + Cloud + LLMs/Agentes IA o App Mobile (MobSF).</li>
+              <li>Revisión de código SAST (Vulpy) + acompañamiento de hardening aplicado.</li>
+              <li>Pack de reglas <strong>Sigma &amp; Suricata</strong> (MITRE ATT&amp;CK / D3FEND).</li>
+              <li>Reunión de cierre + <strong>re-test certificado</strong> en PDF ejecutivo.</li>
+            </ul>
+            <div class="audit-plan-cta">
+              <a
+                href="https://wa.me/5493547604733?text=Hola%20Miguel%2C%20quiero%20consultar%20por%20el%20plan%20Premium%20Multi-Dominio%20(GENDO%20%2B%20Vulpy)."
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-primary"
+              >
+                Pedir por WhatsApp ↗
+              </a>
+              <a href="mailto:migueltejada.86.arg@gmail.com?subject=Consulta%20Auditor%C3%ADa%20Plan%20Premium" class="btn btn-ghost">
+                Email
+              </a>
+            </div>
+          </article>
+        </div>
+
+        <!-- Panel 2: Abonos Semanal / Mensual -->
+        <div class="audit-plans-grid is-two-col" id="plans-abonos" role="tabpanel" aria-labelledby="tab-audit-abonos" hidden>
+          <article class="audit-plan-card is-featured">
+            <div class="audit-plan-top">
+              <span class="audit-plan-tier">ABONO SEMANAL · AGENCIAS &amp; DEPLOYS</span>
+              <span class="audit-plan-sla">Reporte fijo semanal</span>
+            </div>
+            <h4>Pre-Launch &amp; Continuous Check para Agencias</h4>
+            <p class="audit-plan-price">USD 90 – 150 <span>/ semana (hasta 5 sitios)</span></p>
+            <ul class="audit-plan-list">
+              <li>Auditoría semanal pre-deploy / post-deploy sobre staging y producción.</li>
+              <li>Detección rápida de regresiones: cabeceras rotas, certificados por vencer o puertos nuevos.</li>
+              <li>Reporte PDF listo para entregar a tus clientes como sello de calidad de agencia.</li>
+              <li>Soporte ágil por WhatsApp / Slack para tu equipo dev o freelance.</li>
+            </ul>
+            <div class="audit-plan-cta">
+              <a
+                href="https://wa.me/5493547604733?text=Hola%20Miguel%2C%20me%20interesa%20el%20Abono%20Semanal%20de%20Auditor%C3%ADas%20GENDO%20para%20agencia%2Ffreelance."
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-primary"
+              >
+                Consultar Abono Semanal ↗
+              </a>
+              <a href="mailto:migueltejada.86.arg@gmail.com?subject=Consulta%20Abono%20Semanal%20GENDO" class="btn btn-ghost">
+                Email
+              </a>
+            </div>
+          </article>
+
+          <article class="audit-plan-card">
+            <div class="audit-plan-top">
+              <span class="audit-plan-tier">ABONO MENSUAL · PYMES, E-COMMERCE &amp; ESTUDIOS</span>
+              <span class="audit-plan-sla">Primera semana de cada mes</span>
+            </div>
+            <h4>Monitoreo Mensual + Re-test &amp; Evolución CVSS</h4>
+            <p class="audit-plan-price">USD 120 – 280 <span>/ mes (packs mayoristas para agencias)</span></p>
+            <ul class="audit-plan-list">
+              <li>1 auditoría mensual completa (Web + TLS/SSL + DNS/Email + Puertos/Servicios).</li>
+              <li>Reporte PDF mensual con marca blanca o branding + evolución del riesgo CVSS.</li>
+              <li><strong>1 re-test mensual incluido</strong> tras aplicar remediaciones.</li>
+              <li>Alerta prioritaria ante cualquier hallazgo <code>HIGH</code> o <code>CRITICAL</code>.</li>
+            </ul>
+            <div class="audit-plan-cta">
+              <a
+                href="https://wa.me/5493547604733?text=Hola%20Miguel%2C%20me%20interesa%20el%20Abono%20Mensual%20de%20Auditor%C3%ADas%20GENDO."
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-primary"
+              >
+                Consultar Abono Mensual ↗
+              </a>
+              <a href="mailto:migueltejada.86.arg@gmail.com?subject=Consulta%20Abono%20Mensual%20GENDO" class="btn btn-ghost">
+                Email
+              </a>
+            </div>
+          </article>
+        </div>
+
+        <!-- Flujo Autorizado en 4 pasos -->
+        <div class="audit-process-strip">
+          <div class="audit-step">
+            <span class="audit-step-num">PASO 01</span>
+            <h4>Autorización &amp; Propiedad</h4>
+            <p>Firmamos alcance no destructivo (RoE) y validamos el dominio vía DNS TXT o <code>.well-known</code>.</p>
+          </div>
+          <div class="audit-step">
+            <span class="audit-step-num">PASO 02</span>
+            <h4>Ejecución GENDO / Vulpy</h4>
+            <p>Relevamiento automatizado con <code>ScopeGuard</code> activo y trazabilidad completa de cada prueba.</p>
+          </div>
+          <div class="audit-step">
+            <span class="audit-step-num">PASO 03</span>
+            <h4>Validación Manual</h4>
+            <p>Filtro falsos positivos, priorizo por impacto real (CVSS / OWASP) y adapto fixes a tu stack.</p>
+          </div>
+          <div class="audit-step">
+            <span class="audit-step-num">PASO 04</span>
+            <h4>PDF Ejecutivo &amp; Re-test</h4>
+            <p>Recibís el informe PDF listo para tu equipo o cliente final, con re-test incluido en Estándar/Premium.</p>
+          </div>
+        </div>
+
+        <!-- Condiciones comerciales transparentes -->
+        <div class="audit-commercial-meta">
+          <p>
+            <strong>Contratación &amp; Cobro:</strong> Argentina (Transferencia CBU/Alias, Mercado Pago / Suscripciones, Factura C) ·
+            Exterior (Fiverr, Upwork, Payoneer, Wise o USDC).
+          </p>
+          <p>
+            <strong>Solo activos autorizados:</strong> todas las auditorías son defensivas, no destructivas y bajo permiso escrito.
+          </p>
+        </div>
+      </div>
+    </section>
+
     <!-- Stack Completo & Olas Progresivas -->
-    <section class="section section-alt" id="stack">
+    <section class="section" id="stack">
       <div class="container">
         <div class="section-head">
           <p class="section-index">04 / STACK &amp; CRECIMIENTO POR OLAS</p>
@@ -2773,6 +3482,26 @@ main {
       if (currentFx === 'net' && !vantaEffect) {
         setFxMode('net');
       }
+    });
+  }
+
+  // Audit plans mode switcher (Puntuales vs Abonos Semanal/Mensual)
+  const auditModeButtons = document.querySelectorAll('.audit-mode-btn');
+  const plansPuntuales = document.getElementById('plans-puntuales');
+  const plansAbonos = document.getElementById('plans-abonos');
+  if (auditModeButtons.length && plansPuntuales && plansAbonos) {
+    auditModeButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const mode = btn.dataset.auditMode;
+        const showAbonos = mode === 'abonos';
+        plansPuntuales.hidden = showAbonos;
+        plansAbonos.hidden = !showAbonos;
+        auditModeButtons.forEach((other) => {
+          const active = other === btn;
+          other.classList.toggle('is-active', active);
+          other.setAttribute('aria-selected', String(active));
+        });
+      });
     });
   }
 

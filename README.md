@@ -7,7 +7,7 @@ Sitio web y portfolio unificado de **Miguel Ángel Tejada** (Alta Gracia, Córdo
 ## 4 Pilares en Equilibrio
 
 1. **Software, Backend Python/Django & IA Aplicada** (`#00E5FF`) — Python, Django, PostgreSQL, VPS Linux, Mercado Pago, RAG, n8n y orquestación multi-agente (`warning.com.ar`, `ULTRON`).
-2. **Ciberseguridad & AppSec** (`#00FF9D`) — AppSec en producción, SAST multi-agente (`Vulpy`), auditorías web (`El Gringo 3.0`) y laboratorios defensivos/ofensivos (`HTB`).
+2. **Ciberseguridad & AppSec** (`#00FF9D`) — AppSec en producción, auditorías defensivas y hacking ético autorizado (`GENDO v0.3` + `Vulpy SAST`), Web/Apps/APIs/LLMs/Agentes IA, reportes PDF PTES y laboratorios (`HTB`).
 3. **Creativo, Visual, Fotografía, Audio & Redes (CM)** (`#FF2BD6`) — Diseño UI, video/motion, GenAI + post-producción, fotografía, Community Management, visuales live y música.
 4. **Emergencias, Seguridad Contra Incendios, Rescate & HyS** (`#FFE600`) — +15 años de trayectoria operativa (+500 intervenciones, +200 capacitados, auditorías IRAM/NFPA y capacitaciones prácticas).
 
@@ -15,9 +15,11 @@ Sitio web y portfolio unificado de **Miguel Ángel Tejada** (Alta Gracia, Córdo
 
 ```text
 portfolio/
-├── index.html          # Sitio estático autocontenido (HTML + CSS + JS + favicon SVG inline)
-├── favicon.svg         # Ícono SVG de respaldo
-├── casos/              # Casos de estudio detallados (vulpy.html, gendo.html, ultron.html)
+├── index.html                    # Sitio estático autocontenido (incluye sección #auditorias)
+├── assets/
+│   └── gendo-sample-report.pdf   # Reporte PTES PDF real de muestra generado por GENDO v0.3
+├── favicon.svg                   # Ícono SVG de respaldo
+├── casos/                        # Casos de estudio detallados (vulpy.html, gendo.html, ultron.html)
 └── README.md
 ```
 
