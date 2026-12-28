@@ -3,65 +3,129 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Vulpy — Caso de estudio | Miguel Tejada</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <style>body { font-family: 'Inter', system_ui, sans-serif; }</style>
+    <title>Vulpy v2.1 — Caso de estudio | Miguel Tejada</title>
+    <meta name="description" content="Vulpy v2.1: pipeline AppSec modular en Python puro con SAST, SCA real, Secrets redactados, SBOM CycloneDX, mapeo OWASP ASVS 4.0 y Auto-Fix PRs verificados en sandbox.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+    <style>
+      :root {
+        --bg: #020306;
+        --surface: rgba(11, 14, 24, 0.9);
+        --ink: #f5f7fc;
+        --muted: #a6b2c7;
+        --line: rgba(245, 247, 252, 0.12);
+        --cyber: #00ff9d;
+        --soft: #00e5ff;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: 'Inter', system-ui, sans-serif;
+        line-height: 1.65;
+      }
+      a { color: inherit; text-decoration: none; }
+      .wrap { width: min(100% - 2.5rem, 860px); margin: 0 auto; }
+      nav { border-bottom: 1px solid var(--line); padding: 1.1rem 0; }
+      .back { font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; color: var(--cyber); }
+      .back:hover { text-decoration: underline; }
+      main { padding: 3.5rem 0 5rem; }
+      .kicker { font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; letter-spacing: 0.08em; color: var(--cyber); text-transform: uppercase; margin: 0 0 0.6rem; }
+      h1, h2 { font-family: 'Space Grotesk', system-ui, sans-serif; margin: 0; }
+      h1 { font-size: clamp(2rem, 4vw, 3rem); letter-spacing: -0.02em; margin-bottom: 1rem; }
+      h2 { font-size: 1.4rem; margin: 2.25rem 0 0.75rem; }
+      .lead { color: var(--muted); font-size: 1.12rem; margin: 0 0 2rem; }
+      p, li { color: var(--muted); }
+      ul { padding-left: 1.2rem; display: grid; gap: 0.45rem; }
+      strong { color: var(--ink); }
+      code { font-family: 'JetBrains Mono', monospace; font-size: 0.86em; color: var(--soft); }
+      .tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1.5rem 0; }
+      .tags span {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.76rem;
+        padding: 0.35rem 0.7rem;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        background: var(--surface);
+      }
+      .cta-box {
+        margin-top: 2.5rem;
+        padding: 1.5rem;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.8rem;
+        align-items: center;
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        padding: 0.65rem 1.15rem;
+        border-radius: 8px;
+        font-size: 0.9rem;
+        font-weight: 600;
+        border: 1px solid var(--line);
+      }
+      .btn-primary { background: var(--cyber); color: #03120c; border-color: transparent; }
+      .btn-ghost:hover { border-color: var(--cyber); }
+    </style>
 </head>
-<body class="bg-slate-950 text-slate-100">
-    <nav class="border-b border-slate-800">
-        <div class="max-w-4xl mx-auto px-4 py-4">
-            <a href="../index.html" class="text-primary hover:underline">← Volver al portafolio</a>
+<body>
+    <nav>
+        <div class="wrap">
+            <a href="../index.html#auditorias" class="back">← Volver a migueltejada.dev</a>
         </div>
     </nav>
 
-    <article class="max-w-4xl mx-auto px-4 py-16">
-        <p class="text-primary text-sm font-semibold mb-2">CASO DE ESTUDIO · APPSEC</p>
-        <h1 class="text-4xl md:text-5xl font-bold mb-6">Vulpy</h1>
-        <p class="text-xl text-slate-400 mb-12">Pipeline multi-agente de AppSec que genera parches a partir de hallazgos de SAST.</p>
+    <main class="wrap">
+        <p class="kicker">Caso de estudio · Pipeline AppSec v2.1 Operativo</p>
+        <h1>Vulpy AI-Sec</h1>
+        <p class="lead">Pipeline modular en Python puro que automatiza SAST, SCA, detección de secretos, SBOM, mapeo OWASP ASVS 4.0, parches verificados en sandbox y Security Gate en CI/CD.</p>
 
-        <div class="prose prose-invert max-w-none">
-            <h2 class="text-2xl font-bold mt-10 mb-4">Problema</h2>
-            <p class="text-slate-300 leading-relaxed mb-6">
-                Los desarrolladores y equipos pequeños pierden tiempo revisando hallazgos de herramientas SAST. Semgrep detecta vulnerabilidades, pero no explica el impacto en lenguaje claro, no genera el parche y no propone tests de regresión. El resultado: deuda de seguridad que se acumula.
-            </p>
+        <h2>Problema</h2>
+        <p>
+            Los equipos pequeños, startups y software factories pierden horas revisando alertas ruidosas de scanners estáticos sin contexto de negocio, sin saber qué controles OWASP/ASVS incumplen ni tener parches confiables listos para mergear. El resultado: deuda de seguridad acumulada o bloqueos justo antes de salir a producción o auditar con un cliente.
+        </p>
 
-            <h2 class="text-2xl font-bold mt-10 mb-4">Solución</h2>
-            <p class="text-slate-300 leading-relaxed mb-6">
-                Vulpy orquesta 4 agentes:
-            </p>
-            <ul class="list-disc list-inside text-slate-300 space-y-2 mb-6">
-                <li><strong>Detector</strong>: ejecuta Semgrep sobre el código.</li>
-                <li><strong>Explainer</strong>: usa GPT-4 para explicar la vulnerabilidad con contexto OWASP/CWE en español.</li>
-                <li><strong>Patcher</strong>: genera un parche en formato diff.</li>
-                <li><strong>Tester</strong>: propone tests pytest para validar el fix.</li>
-            </ul>
-            <p class="text-slate-300 leading-relaxed mb-6">
-                El flujo es end-to-end: del hallazgo al parche listo para revisar.
-            </p>
+        <h2>Arquitectura y Solución (v2.1 Operativa)</h2>
+        <p>
+            Reconstruido en <strong>Python puro</strong> (sin frameworks pesados ni conflictos de dependencias), Vulpy ejecuta motores deterministas primero y enriquece con IA (Groq, OpenAI, Gemini, Ollama o modo 100% offline con caché SHA-256):
+        </p>
+        <ul>
+            <li><strong>Scanners reales:</strong> <code>Semgrep</code> (<code>p/security-audit</code> + reglas locales + fallback AST), <code>pip-audit</code> para CVEs reales en dependencias, inventario <strong>SBOM CycloneDX</strong> y scanner de secretos con <strong>redacción automática</strong> incluso en líneas de contexto de diffs.</li>
+            <li><strong>Mapeo determinista OWASP Top 10 (2021) + ASVS 4.0:</strong> cruza cada CWE contra la tabla oficial de controles ASVS (L1/L2/L3) sin alucinaciones.</li>
+            <li><strong>6 Agentes especializados:</strong> Triage/deduplicación, Explainer (ES/EN), Patcher, Tester <code>pytest</code> dinámico por vulnerabilidad, <strong>Sandbox Verifier</strong> (valida sintaxis AST y re-escanea antes de aprobar el fix) y Red Team / Security Gate con Score 0–100 (Nota A–F).</li>
+            <li><strong>Auto-Fix PRs &amp; 4 Reportes:</strong> comando <code>vulpy fix --apply --create-pr</code> para abrir PRs solo con parches verificados, y salida en <strong>Markdown</strong> (PR), <strong>HTML Ejecutivo marca blanca</strong> (listo para imprimir a PDF), <strong>SARIF 2.1.0</strong> (GitHub Code Scanning) y <strong>JSON</strong>.</li>
+        </ul>
 
-            <h2 class="text-2xl font-bold mt-10 mb-4">Stack</h2>
-            <div class="flex flex-wrap gap-2 mb-8">
-                <span class="bg-slate-800 px-3 py-1 rounded-full text-sm">Python</span>
-                <span class="bg-slate-800 px-3 py-1 rounded-full text-sm">Semgrep</span>
-                <span class="bg-slate-800 px-3 py-1 rounded-full text-sm">OpenAI GPT-4</span>
-                <span class="bg-slate-800 px-3 py-1 rounded-full text-sm">pytest</span>
-                <span class="bg-slate-800 px-3 py-1 rounded-full text-sm">OWASP / CWE</span>
-            </div>
-
-            <h2 class="text-2xl font-bold mt-10 mb-4">Impacto</h2>
-            <ul class="list-disc list-inside text-slate-300 space-y-2 mb-8">
-                <li>Reduce el tiempo de triaje de hallazgos de minutos a segundos.</li>
-                <li>Genera parches y tests accionables en lugar de solo alertas.</li>
-                <li>Documentación y explicación en español, pensada para equipos locales.</li>
-                <li>Base para integrar como gate de seguridad en CI/CD (roadmap v2).</li>
-            </ul>
-
-            <div class="bg-slate-900 border border-slate-800 rounded-xl p-6 mt-10">
-                <h3 class="font-semibold mb-3">Links</h3>
-                <a href="https://github.com/Migueltejada86/vulpy-ai-sec" target="_blank" class="text-primary hover:underline">Repositorio en GitHub →</a>
-            </div>
+        <div class="tags">
+            <span>Python 3.12</span>
+            <span>Semgrep + AST</span>
+            <span>pip-audit / SBOM</span>
+            <span>OWASP ASVS 4.0</span>
+            <span>Sandbox Auto-Fix</span>
+            <span>GitHub Actions / SARIF</span>
+            <span>Multi-LLM + Offline</span>
+            <span>HTML / PDF Audit</span>
         </div>
-    </article>
+
+        <h2>Validación en CI/CD</h2>
+        <ul>
+            <li>Suite automatizada de <strong>18 tests <code>pytest</code></strong> corriendo en GitHub Actions en ~1 minuto.</li>
+            <li>Auto-escaneo continuo sobre su propio código (<code>vulpy scan vulpy --fail-on LOW</code> → <strong>0 hallazgos / PASS</strong>) más prueba negativa controlada sobre código vulnerable.</li>
+            <li>Usado como motor SAST/SCA junto a <strong>GENDO</strong> en auditorías reales para startups, agencias y equipos de producto.</li>
+        </ul>
+
+        <div class="cta-box">
+            <a href="../assets/vulpy-sample-report.html" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Ver reporte de muestra (HTML/PDF) ↗</a>
+            <a href="https://wa.me/5493547604733?text=Hola%20Miguel%2C%20quiero%20cotizar%20una%20Auditor%C3%ADa%20de%20C%C3%B3digo%20con%20Vulpy%20v2.1." target="_blank" rel="noopener noreferrer" class="btn btn-ghost">Pedir auditoría por WhatsApp ↗</a>
+            <a href="https://github.com/Migueltejada86/vulpy-ai-sec" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">Repositorio en GitHub ↗</a>
+            <a href="../index.html#auditorias" class="btn btn-ghost">Ver planes</a>
+        </div>
+    </main>
 </body>
 </html>

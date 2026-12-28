@@ -1867,7 +1867,7 @@ main {
             </p>
             <ul class="pillar-list">
               <li>AppSec en producción (warning.com.ar) · OWASP Top 10, ASVS &amp; LLM Top 10</li>
-              <li>Semgrep + GPT-4 (Vulpy) · Auditoría práctica en El Gringo 3.0</li>
+              <li>Vulpy v2.1 (SAST/SCA/ASVS 4.0 + Auto-Fix) · Auditoría práctica en El Gringo 3.0</li>
               <li>Hack The Box (máquinas y Sherlocks), Kali, Nmap, Burp, logs .evtx</li>
             </ul>
           </article>
@@ -2088,23 +2088,24 @@ main {
                 <span class="dot dot-software"></span>
                 APPSEC · MULTI-AGENTE
               </span>
-              <span class="project-year">OPEN SOURCE · 2026</span>
+              <span class="project-year">OPERATIVO v2.1 · 2026</span>
             </div>
-            <h3>Vulpy — Pipeline SAST Multi-Agente</h3>
+            <h3>Vulpy — Pipeline AppSec Multi-Agente</h3>
             <p>
-              Sistema de 4 agentes que escanea código con Semgrep, explica cada vulnerabilidad en español con contexto
-              OWASP Top 10 / CWE, genera parches diff automáticos y propone tests pytest de validación.
+              Pipeline modular en Python puro: SAST (Semgrep + AST), SCA real (<code>pip-audit</code>), Secrets con
+              redacción, SBOM CycloneDX, mapeo OWASP ASVS 4.0, <strong>Auto-Fix PRs verificados en sandbox</strong> y CI/CD SARIF.
             </p>
             <ul class="tag-row">
               <li>Python</li>
-              <li>Semgrep</li>
-              <li>GPT-4</li>
-              <li>OWASP / CWE</li>
-              <li>pytest</li>
+              <li>Semgrep / SCA</li>
+              <li>OWASP ASVS 4.0</li>
+              <li>Auto-Fix PR</li>
+              <li>SARIF / PDF</li>
             </ul>
             <div class="project-links">
               <a href="https://github.com/Migueltejada86/vulpy-ai-sec" target="_blank" rel="noopener noreferrer" class="link-primary">Ver en GitHub ↗</a>
               <a href="casos/vulpy.html">Caso de estudio</a>
+              <a href="#auditorias">Planes</a>
             </div>
           </article>
 
@@ -2405,9 +2406,9 @@ main {
           <p class="section-index">03B / AUDITORÍAS DE SEGURIDAD &amp; HACKING ÉTICO</p>
           <h2>Auditorías defensivas y hacking ético autorizado para Web, Apps, APIs, LLMs y Agentes IA.</h2>
           <p class="section-sub">
-            Combino motores propios de automatización (<strong>GENDO</strong> + <strong>Vulpy</strong>) con validación manual
-            para entregar diagnósticos claros, sin falsos positivos y con <strong>reporte PDF ejecutivo</strong> accionable.
-            Disponible para clientes directos, agencias web, freelances, Fiverr y Upwork.
+            Combino motores propios de automatización (<strong>GENDO</strong> + <strong>Vulpy v2.1</strong>) con validación manual
+            para entregar diagnósticos claros, sin falsos positivos y con <strong>reporte ejecutivo PDF</strong> accionable.
+            Disponible para startups, agencias web y equipos de producto (LATAM y exterior).
           </p>
         </div>
 
@@ -2423,11 +2424,11 @@ main {
           </article>
 
           <article class="audit-domain-card">
-            <span class="audit-domain-kicker">02 · CÓDIGO &amp; SAST (VULPY)</span>
-            <h3>Revisión Segura de Código &amp; PRs</h3>
+            <span class="audit-domain-kicker">02 · CÓDIGO, SCA &amp; AUTO-FIX (VULPY)</span>
+            <h3>Revisión Segura de Código, Dependencias &amp; PRs</h3>
             <p>
-              Análisis estático con Semgrep + IA (Vulpy AI-Sec) para Python/JS: explicación OWASP/CWE en español,
-              parches <code>diff</code> listos para aplicar y tests <code>pytest</code> de regresión.
+              Pipeline <strong>Vulpy v2.1</strong>: SAST (Semgrep + AST), SCA real (<code>pip-audit</code>), Secrets
+              redactados, SBOM CycloneDX, mapeo OWASP ASVS 4.0 y <strong>PRs con parches verificados en sandbox</strong>.
             </p>
           </article>
 
@@ -2494,18 +2495,21 @@ main {
 
           <article class="audit-engine-card">
             <div class="audit-engine-head">
-              <span class="audit-engine-tag">MOTOR PROPIO · SAST &amp; AUTO-PATCHING</span>
-              <span class="audit-engine-status">VULPY AI-SEC · OPEN SOURCE</span>
+              <span class="audit-engine-tag">MOTOR PROPIO · SAST, SCA &amp; AUTO-FIX</span>
+              <span class="audit-engine-status">VULPY v2.1 · OPERATIVO</span>
             </div>
-            <h3>Vulpy — Auditoría Estática de Código con IA</h3>
+            <h3>Vulpy — Auditoría de Código &amp; CI/CD Gate</h3>
             <p>
-              Pipeline multi-agente (Detector Semgrep, Explainer OWASP/CWE, Patcher <code>diff</code> y Tester <code>pytest</code>)
-              pensado para startups, agencias y freelances que quieren detectar y corregir deuda de seguridad antes de
-              mergear a producción.
+              Pipeline modular en Python puro (Semgrep + AST, <code>pip-audit</code>, Secrets redactados, SBOM CycloneDX,
+              mapeo <strong>OWASP ASVS 4.0</strong> y <code>vulpy fix --create-pr</code> verificado en sandbox) con reportes
+              ejecutivos marca blanca y salida <strong>SARIF</strong> para GitHub Code Scanning.
             </p>
             <div class="audit-engine-actions">
-              <a href="https://github.com/Migueltejada86/vulpy-ai-sec" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
-                Ver Vulpy en GitHub ↗
+              <a href="assets/vulpy-sample-report.html" target="_blank" rel="noopener noreferrer" class="btn btn-primary" id="btn-vulpy-sample">
+                Ver reporte de muestra ↗
+              </a>
+              <a href="https://github.com/Migueltejada86/vulpy-ai-sec" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">
+                Repo GitHub ↗
               </a>
               <a href="casos/vulpy.html" class="btn btn-ghost">Caso de estudio</a>
             </div>
@@ -2515,8 +2519,8 @@ main {
         <!-- Planes y Abonos -->
         <div class="audit-pricing-header">
           <div>
-            <h3>Planes de Auditoría &amp; Abonos para Agencias / Freelances</h3>
-            <p>Elegí auditoría puntual o monitoreo continuo semanal/mensual para tus sitios y lanzamientos.</p>
+            <h3>Planes de Auditoría &amp; Abonos para Agencias / Startups</h3>
+            <p>Elegí auditoría puntual o monitoreo continuo semanal/mensual para tus sitios, repositorios y lanzamientos.</p>
           </div>
 
           <div class="audit-mode-switch" role="tablist" aria-label="Modalidad de contratación">
@@ -2553,7 +2557,7 @@ main {
               <span class="audit-plan-sla">Entrega 24–48 hs</span>
             </div>
             <h4>Web &amp; Email Security Health Check</h4>
-            <p class="audit-plan-price">USD 55 – 75 <span>/ sitio</span></p>
+            <p class="audit-plan-price">USD 65 <span>/ sitio</span></p>
             <ul class="audit-plan-list">
               <li>Cabeceras HTTP, cookies (<code>HttpOnly</code>/<code>Secure</code>/<code>SameSite</code>) y CORS.</li>
               <li>Certificado TLS/SSL, protocolos, vencimiento y HSTS.</li>
@@ -2580,17 +2584,17 @@ main {
               <span class="audit-plan-tier">ESTÁNDAR · RECOMENDADO</span>
               <span class="audit-plan-sla">Entrega 3 días hábiles</span>
             </div>
-            <h4>Full Surface, OWASP &amp; Re-test</h4>
-            <p class="audit-plan-price">USD 140 – 200 <span>/ sitio</span></p>
+            <h4>Full Surface, Código Vulpy &amp; Re-test</h4>
+            <p class="audit-plan-price">USD 190 <span>/ sitio o repo</span></p>
             <ul class="audit-plan-list">
-              <li>Todo el plan Básico + escaneo de puertos y versiones obsoletas (Nmap).</li>
-              <li>Rutas sensibles, formularios sin TLS/CSRF y templates Nuclei.</li>
-              <li>Revisión opcional de repositorio con <strong>Vulpy SAST</strong> (parches <code>diff</code>).</li>
+              <li>Todo el plan Básico + escaneo de puertos, rutas sensibles y templates Nuclei.</li>
+              <li>Auditoría de código con <strong>Vulpy v2.1</strong> (SAST + SCA + Secrets + <strong>PR con parches verificados</strong>).</li>
+              <li>Matriz de cumplimiento <strong>OWASP Top 10 + ASVS 4.0</strong> y SBOM CycloneDX.</li>
               <li><strong>1 re-test incluido</strong> para verificar las correcciones + PDF actualizado.</li>
             </ul>
             <div class="audit-plan-cta">
               <a
-                href="https://wa.me/5493547604733?text=Hola%20Miguel%2C%20quiero%20consultar%20por%20el%20plan%20Est%C3%A1ndar%20de%20Auditor%C3%ADa%20GENDO%20%2B%20Re-test."
+                href="https://wa.me/5493547604733?text=Hola%20Miguel%2C%20quiero%20consultar%20por%20el%20plan%20Est%C3%A1ndar%20de%20Auditor%C3%ADa%20GENDO%20%2B%20Vulpy."
                 target="_blank"
                 rel="noopener noreferrer"
                 class="btn btn-primary"
@@ -2608,13 +2612,13 @@ main {
               <span class="audit-plan-tier">PREMIUM</span>
               <span class="audit-plan-sla">Entrega 5 días hábiles</span>
             </div>
-            <h4>Multi-Dominio + Hardening &amp; Purple Pack</h4>
-            <p class="audit-plan-price">USD 290 – 450+ <span>/ proyecto</span></p>
+            <h4>Multi-Dominio + CI/CD Gate &amp; Purple Pack</h4>
+            <p class="audit-plan-price">Desde USD 450 <span>/ proyecto</span></p>
             <ul class="audit-plan-list">
-              <li>Auditoría Web + APIs + Cloud + LLMs/Agentes IA o App Mobile (MobSF).</li>
-              <li>Revisión de código SAST (Vulpy) + acompañamiento de hardening aplicado.</li>
-              <li>Pack de reglas <strong>Sigma &amp; Suricata</strong> (MITRE ATT&amp;CK / D3FEND).</li>
-              <li>Reunión de cierre + <strong>re-test certificado</strong> en PDF ejecutivo.</li>
+              <li><strong>Hasta 2 frentes a elección:</strong> Web/APIs, Cloud, LLMs/Agentes IA o App Mobile (MobSF).</li>
+              <li>Auditoría de código <strong>Vulpy v2.1</strong> + instalación de <strong>Security Gate en GitHub Actions (SARIF)</strong>.</li>
+              <li>Pack de reglas <strong>Sigma &amp; Suricata</strong> (MITRE ATT&amp;CK) y guía de hardening aplicada.</li>
+              <li>Reunión de cierre con tu equipo + <strong>re-test certificado</strong> en PDF ejecutivo.</li>
             </ul>
             <div class="audit-plan-cta">
               <a
@@ -2640,7 +2644,7 @@ main {
               <span class="audit-plan-sla">Reporte fijo semanal</span>
             </div>
             <h4>Pre-Launch &amp; Continuous Check para Agencias</h4>
-            <p class="audit-plan-price">USD 90 – 150 <span>/ semana (hasta 5 sitios)</span></p>
+            <p class="audit-plan-price">Desde USD 110 <span>/ semana (hasta 5 sitios)</span></p>
             <ul class="audit-plan-list">
               <li>Auditoría semanal pre-deploy / post-deploy sobre staging y producción.</li>
               <li>Detección rápida de regresiones: cabeceras rotas, certificados por vencer o puertos nuevos.</li>
@@ -2664,27 +2668,27 @@ main {
 
           <article class="audit-plan-card">
             <div class="audit-plan-top">
-              <span class="audit-plan-tier">ABONO MENSUAL · PYMES, E-COMMERCE &amp; ESTUDIOS</span>
+              <span class="audit-plan-tier">ABONO MENSUAL · PYMES, STARTUPS &amp; ESTUDIOS</span>
               <span class="audit-plan-sla">Primera semana de cada mes</span>
             </div>
-            <h4>Monitoreo Mensual + Re-test &amp; Evolución CVSS</h4>
-            <p class="audit-plan-price">USD 120 – 280 <span>/ mes (packs mayoristas para agencias)</span></p>
+            <h4>Monitoreo Mensual + CI/CD SCA &amp; Re-test</h4>
+            <p class="audit-plan-price">Desde USD 180 <span>/ mes (packs para agencias)</span></p>
             <ul class="audit-plan-list">
-              <li>1 auditoría mensual completa (Web + TLS/SSL + DNS/Email + Puertos/Servicios).</li>
-              <li>Reporte PDF mensual con marca blanca o branding + evolución del riesgo CVSS.</li>
-              <li><strong>1 re-test mensual incluido</strong> tras aplicar remediaciones.</li>
+              <li>Auditoría mensual completa de superficie (GENDO) + código, dependencias SCA y secretos (Vulpy v2.1).</li>
+              <li>Reporte ejecutivo mensual marca blanca (PDF) con evolución de Score y riesgo CVSS.</li>
+              <li><strong>1 re-test mensual incluido</strong> tras aplicar remediaciones o mergear PRs.</li>
               <li>Alerta prioritaria ante cualquier hallazgo <code>HIGH</code> o <code>CRITICAL</code>.</li>
             </ul>
             <div class="audit-plan-cta">
               <a
-                href="https://wa.me/5493547604733?text=Hola%20Miguel%2C%20me%20interesa%20el%20Abono%20Mensual%20de%20Auditor%C3%ADas%20GENDO."
+                href="https://wa.me/5493547604733?text=Hola%20Miguel%2C%20me%20interesa%20el%20Abono%20Mensual%20de%20Auditor%C3%ADas%20GENDO%20%2B%20Vulpy."
                 target="_blank"
                 rel="noopener noreferrer"
                 class="btn btn-primary"
               >
                 Consultar Abono Mensual ↗
               </a>
-              <a href="mailto:migueltejada.86.arg@gmail.com?subject=Consulta%20Abono%20Mensual%20GENDO" class="btn btn-ghost">
+              <a href="mailto:migueltejada.86.arg@gmail.com?subject=Consulta%20Abono%20Mensual%20GENDO%20%2B%20Vulpy" class="btn btn-ghost">
                 Email
               </a>
             </div>
@@ -2696,7 +2700,7 @@ main {
           <div class="audit-step">
             <span class="audit-step-num">PASO 01</span>
             <h4>Autorización &amp; Propiedad</h4>
-            <p>Firmamos alcance no destructivo (RoE) y validamos el dominio vía DNS TXT o <code>.well-known</code>.</p>
+            <p>Firmamos alcance no destructivo (RoE / NDA) y validamos el dominio vía DNS TXT o <code>.well-known</code>.</p>
           </div>
           <div class="audit-step">
             <span class="audit-step-num">PASO 02</span>
@@ -2706,12 +2710,12 @@ main {
           <div class="audit-step">
             <span class="audit-step-num">PASO 03</span>
             <h4>Validación Manual</h4>
-            <p>Filtro falsos positivos, priorizo por impacto real (CVSS / OWASP) y adapto fixes a tu stack.</p>
+            <p>Filtro falsos positivos, priorizo por impacto real (CVSS / OWASP ASVS) y verifico parches en sandbox.</p>
           </div>
           <div class="audit-step">
             <span class="audit-step-num">PASO 04</span>
             <h4>PDF Ejecutivo &amp; Re-test</h4>
-            <p>Recibís el informe PDF listo para tu equipo o cliente final, con re-test incluido en Estándar/Premium.</p>
+            <p>Recibís el informe PDF listo para tu equipo o cliente final, PRs verificados y re-test incluido en Estándar/Premium.</p>
           </div>
         </div>
 
@@ -2719,7 +2723,11 @@ main {
         <div class="audit-commercial-meta">
           <p>
             <strong>Contratación &amp; Cobro:</strong> Argentina (Transferencia CBU/Alias, Mercado Pago / Suscripciones, Factura C) ·
-            Exterior (Fiverr, Upwork, Payoneer, Wise o USDC).
+            Exterior (Payoneer, Wise, transferencia SWIFT / Factura E, USDC o escrow vía Upwork/Fiverr).
+          </p>
+          <p>
+            <strong>Modalidad &amp; Confidencialidad:</strong> Puntuales: 50% al inicio + 50% contra entrega · Abonos por adelantado ·
+            <strong>NDA incluido</strong> y eliminación de copias locales del código dentro de los 7 días posteriores a la entrega.
           </p>
           <p>
             <strong>Solo activos autorizados:</strong> todas las auditorías son defensivas, no destructivas y bajo permiso escrito.
@@ -2979,7 +2987,7 @@ main {
     cyber: {
       tag: 'PILAR 02 · CIBERSEGURIDAD & APPSEC',
       color: 'var(--accent-cyber)',
-      text: 'AppSec aplicado en producción (CSRF, XSS, SQLi, sesiones/roles en warning.com.ar), Vulpy (SAST multi-agente con Semgrep + GPT-4 + pytest), auditoría web de El Gringo 3.0 y HTB.',
+      text: 'AppSec aplicado en producción (warning.com.ar), auditorías con GENDO v0.3 + Vulpy v2.1 (SAST/SCA/Secrets/ASVS 4.0 + Auto-Fix PRs verificados), auditoría web de El Gringo 3.0 y HTB.',
       linkText: 'Ver proyectos de Ciberseguridad →',
       filter: 'cyber',
     },
