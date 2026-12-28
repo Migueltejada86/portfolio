@@ -1,0 +1,1271 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CI/CD Security Gate Express con Vulpy v2.0 | Miguel Tejada</title>
+  <meta name="description" content="Instalá un Security Gate automático en GitHub Actions o GitLab CI en 48 hs con Vulpy v2.0: bloqueá secretos filtrados, CVEs y vulnerabilidades OWASP ASVS 4.0 en cada Pull Request. Desde USD 150.">
+  <meta name="theme-color" content="#020306">
+  <meta property="og:title" content="CI/CD Security Gate Express con Vulpy v2.0 — Miguel Tejada">
+  <meta property="og:description" content="Frená credenciales filtradas, CVEs y vulnerabilidades en cada Pull Request en 48 hs. GitHub Actions / GitLab CI · SARIF · SBOM CycloneDX · OWASP ASVS 4.0.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://migueltejada.dev/seguridad/cicd-gate.html">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #020306;
+      --bg-alt: rgba(7, 10, 18, 0.72);
+      --surface: rgba(11, 14, 24, 0.84);
+      --surface-hover: rgba(18, 24, 40, 0.92);
+      --ink: #f5f7fc;
+      --ink-muted: #a6b2c7;
+      --ink-dim: #738099;
+      --line: rgba(245, 247, 252, 0.11);
+      --line-strong: rgba(0, 229, 255, 0.28);
+      --accent-cyber: #00ff9d;
+      --accent-software: #00e5ff;
+      --accent-danger: #ff4d6d;
+      --accent-warn: #ffb703;
+      --brand-gradient: linear-gradient(90deg, #00ff9d 0%, #00e5ff 48%, #6688ff 100%);
+      --font-display: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+      --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 18px;
+      --max-width: 1120px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg);
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.65;
+      color: var(--ink);
+      background:
+        radial-gradient(ellipse 75% 42% at 50% -8%, rgba(0, 255, 157, 0.11), transparent 64%),
+        radial-gradient(ellipse 55% 36% at 88% 12%, rgba(0, 229, 255, 0.08), transparent 62%),
+        var(--bg);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 100;
+      opacity: 0.028;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    a { color: inherit; text-decoration: none; }
+    h1, h2, h3, h4 { font-family: var(--font-display); margin: 0; color: var(--ink); }
+    p { margin: 0; }
+    code {
+      font-family: var(--font-mono);
+      font-size: 0.86em;
+      color: var(--accent-software);
+      background: rgba(0, 229, 255, 0.07);
+      padding: 0.12rem 0.36rem;
+      border-radius: 5px;
+    }
+
+    .container {
+      width: min(100% - 2.5rem, var(--max-width));
+      margin-inline: auto;
+    }
+
+    /* Sticky Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(2, 3, 6, 0.84);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .header-inner {
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      min-width: 0;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: var(--font-display);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      font-size: 0.96rem;
+      white-space: nowrap;
+    }
+
+    .brand-mark {
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      background: var(--brand-gradient);
+      box-shadow: 0 0 12px rgba(0, 229, 255, 0.55);
+    }
+
+    .brand-tld {
+      font-family: var(--font-mono);
+      font-weight: 500;
+      font-size: 0.84rem;
+      color: var(--accent-software);
+      margin-left: -0.35rem;
+    }
+
+    .back-link {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--accent-cyber);
+      transition: opacity 0.18s ease;
+      white-space: nowrap;
+    }
+
+    .back-link .back-short { display: none; }
+    .back-link:hover { text-decoration: underline; }
+
+    .header-nav {
+      display: flex;
+      align-items: center;
+      gap: 1.35rem;
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+    }
+
+    .header-nav a:hover { color: var(--ink); }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 0.72rem 1.25rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.92rem;
+      font-weight: 600;
+      border: 1px solid var(--line);
+      cursor: pointer;
+      transition: transform 0.18s ease, background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+      white-space: nowrap;
+    }
+
+    .btn:hover { transform: translateY(-1px); }
+
+    .btn-primary {
+      background: var(--accent-cyber);
+      color: #03120c;
+      border-color: transparent;
+    }
+
+    .btn-primary:hover { background: #33ffb0; }
+
+    .btn-secondary {
+      background: rgba(0, 229, 255, 0.11);
+      color: var(--ink);
+      border-color: rgba(0, 229, 255, 0.34);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(0, 229, 255, 0.18);
+      border-color: var(--accent-software);
+    }
+
+    .btn-ghost {
+      background: rgba(11, 14, 24, 0.75);
+      color: var(--ink);
+      border-color: var(--line);
+    }
+
+    .btn-ghost:hover {
+      border-color: rgba(0, 255, 157, 0.45);
+      background: var(--surface-hover);
+    }
+
+    .btn-sm {
+      padding: 0.48rem 0.92rem;
+      font-size: 0.83rem;
+    }
+
+    /* Sections */
+    .section {
+      padding: 4.5rem 0;
+    }
+
+    .section-alt {
+      background: var(--bg-alt);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .section-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent-cyber);
+      margin-bottom: 0.65rem;
+    }
+
+    .section-title {
+      font-size: clamp(1.65rem, 3vw, 2.35rem);
+      letter-spacing: -0.025em;
+      line-height: 1.18;
+      margin-bottom: 0.75rem;
+    }
+
+    .section-sub {
+      color: var(--ink-muted);
+      font-size: 1.02rem;
+      max-width: 68ch;
+      margin-bottom: 2.25rem;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 4.5rem 0 4rem;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.92fr);
+      gap: 2.25rem;
+      align-items: center;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.15rem, 4.3vw, 3.35rem);
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      margin-bottom: 1.1rem;
+    }
+
+    .hero-lead {
+      font-size: 1.08rem;
+      color: var(--ink-muted);
+      max-width: 58ch;
+      margin-bottom: 1.65rem;
+    }
+
+    .hero-lead strong { color: var(--ink); }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .hero-proof {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem 1.25rem;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--ink-dim);
+    }
+
+    .hero-proof span strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    /* PR Gate Terminal Preview */
+    .gate-preview {
+      background: rgba(9, 12, 22, 0.92);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      backdrop-filter: blur(14px);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+
+    .gate-preview-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem 0.85rem;
+      padding: 0.75rem 1.05rem;
+      border-bottom: 1px solid var(--line);
+      background: rgba(15, 20, 34, 0.9);
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--ink-muted);
+    }
+
+    .gate-status-chip {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 0.22rem 0.6rem;
+      border-radius: 999px;
+      background: rgba(255, 77, 109, 0.16);
+      color: #ff8fa3;
+      border: 1px solid rgba(255, 77, 109, 0.35);
+      white-space: nowrap;
+    }
+
+    .gate-preview-body {
+      padding: 1.15rem 1.2rem 1.25rem;
+      display: grid;
+      gap: 0.9rem;
+    }
+
+    .gate-metrics-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.65rem;
+    }
+
+    .gate-metric {
+      background: rgba(2, 3, 6, 0.55);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      padding: 0.65rem 0.7rem;
+    }
+
+    .gate-metric .val {
+      font-family: var(--font-display);
+      font-size: 1.22rem;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.15;
+    }
+
+    .gate-metric .lbl {
+      font-family: var(--font-mono);
+      font-size: 0.69rem;
+      color: var(--ink-dim);
+      text-transform: uppercase;
+      margin-top: 0.15rem;
+    }
+
+    .gate-log {
+      margin: 0;
+      padding: 0.85rem 0.95rem;
+      background: rgba(2, 4, 10, 0.85);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      font-family: var(--font-mono);
+      font-size: 0.71rem;
+      line-height: 1.65;
+      color: #d6e2f5;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      overflow-x: hidden;
+    }
+
+    .log-crit { color: #ff6b81; font-weight: 600; }
+    .log-high { color: #ff9f43; font-weight: 600; }
+    .log-ok { color: var(--accent-cyber); font-weight: 600; }
+    .log-dim { color: var(--ink-dim); }
+
+    .gate-preview-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--ink-dim);
+    }
+
+    /* Feature Grid: Qué bloquea el Gate */
+    .layers-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.15rem;
+    }
+
+    .layer-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 1.45rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      backdrop-filter: blur(10px);
+      transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .layer-card:hover {
+      transform: translateY(-2px);
+      background: var(--surface-hover);
+      border-color: rgba(0, 255, 157, 0.28);
+    }
+
+    .layer-card.is-wide {
+      grid-column: span 2;
+    }
+
+    .layer-num {
+      font-family: var(--font-mono);
+      font-size: 0.73rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent-cyber);
+    }
+
+    .layer-card h3 {
+      font-size: 1.12rem;
+      letter-spacing: -0.015em;
+    }
+
+    .layer-card p {
+      font-size: 0.93rem;
+      color: var(--ink-muted);
+      line-height: 1.58;
+    }
+
+    .layer-meta {
+      margin-top: auto;
+      padding-top: 0.45rem;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--accent-software);
+    }
+
+    /* 48h Installation Flow */
+    .flow-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1.1rem;
+    }
+
+    .flow-step {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 1.35rem 1.3rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .flow-time {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--accent-software);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .flow-step h3 {
+      font-size: 1.04rem;
+      letter-spacing: -0.01em;
+    }
+
+    .flow-step p {
+      font-size: 0.89rem;
+      color: var(--ink-muted);
+      line-height: 1.55;
+    }
+
+    /* Sample Report Spotlight */
+    .sample-box {
+      background: rgba(11, 16, 28, 0.88);
+      border: 1px solid rgba(0, 255, 157, 0.28);
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.9fr);
+      gap: 1.75rem;
+      align-items: center;
+      backdrop-filter: blur(12px);
+    }
+
+    .sample-box h3 {
+      font-size: 1.45rem;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.65rem;
+    }
+
+    .sample-box p {
+      color: var(--ink-muted);
+      font-size: 0.96rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .sample-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .sample-stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.75rem;
+    }
+
+    .sample-stat {
+      background: rgba(2, 3, 6, 0.6);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 0.95rem 1rem;
+    }
+
+    .sample-stat strong {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      color: var(--ink);
+      line-height: 1.15;
+    }
+
+    .sample-stat span {
+      font-family: var(--font-mono);
+      font-size: 0.73rem;
+      color: var(--ink-muted);
+    }
+
+    /* Pricing Plans */
+    .plans-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.25rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .plan-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 1.7rem 1.55rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.95rem;
+      backdrop-filter: blur(12px);
+      transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .plan-card:hover {
+      transform: translateY(-2px);
+      background: var(--surface-hover);
+      border-color: rgba(245, 247, 252, 0.22);
+    }
+
+    .plan-card.is-featured {
+      border-color: rgba(0, 255, 157, 0.42);
+      background: rgba(12, 21, 30, 0.9);
+    }
+
+    .plan-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .plan-tier {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent-cyber);
+    }
+
+    .plan-sla {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--ink-dim);
+    }
+
+    .plan-card h3 {
+      font-size: 1.22rem;
+      line-height: 1.25;
+    }
+
+    .plan-price {
+      font-family: var(--font-display);
+      font-size: 1.85rem;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+    }
+
+    .plan-price span {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 400;
+      color: var(--ink-muted);
+    }
+
+    .plan-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.52rem;
+      color: var(--ink-muted);
+      font-size: 0.91rem;
+    }
+
+    .plan-list li {
+      position: relative;
+      padding-left: 1.15rem;
+    }
+
+    .plan-list li::before {
+      content: '—';
+      position: absolute;
+      left: 0;
+      color: var(--accent-cyber);
+      font-family: var(--font-mono);
+    }
+
+    .plan-list strong { color: var(--ink); }
+
+    .plan-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-top: auto;
+      padding-top: 0.65rem;
+    }
+
+    .plan-cta .btn {
+      font-size: 0.86rem;
+      padding: 0.64rem 1rem;
+    }
+
+    .commercial-meta {
+      display: grid;
+      gap: 0.5rem;
+      padding: 1.2rem 1.4rem;
+      background: rgba(11, 14, 24, 0.78);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+    }
+
+    .commercial-meta strong { color: var(--ink); }
+
+    /* FAQ */
+    .faq-list {
+      display: grid;
+      gap: 0.85rem;
+      max-width: 820px;
+    }
+
+    .faq-item {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 1.1rem 1.3rem;
+    }
+
+    .faq-item[open] {
+      border-color: rgba(0, 229, 255, 0.32);
+    }
+
+    .faq-item summary {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 1.02rem;
+      color: var(--ink);
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .faq-item summary::-webkit-details-marker { display: none; }
+
+    .faq-item summary::after {
+      content: '+';
+      font-family: var(--font-mono);
+      color: var(--accent-cyber);
+      font-size: 1.15rem;
+      flex-shrink: 0;
+    }
+
+    .faq-item[open] summary::after { content: '−'; }
+
+    .faq-item p {
+      margin-top: 0.75rem;
+      color: var(--ink-muted);
+      font-size: 0.94rem;
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: 1px solid var(--line);
+      padding: 2.5rem 0 3.2rem;
+      background: rgba(2, 3, 6, 0.92);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1.25rem;
+    }
+
+    .footer-meta {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--ink-dim);
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    @media (max-width: 960px) {
+      .hero-grid,
+      .sample-box {
+        grid-template-columns: 1fr;
+      }
+
+      .layers-grid,
+      .plans-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .layer-card.is-wide { grid-column: span 2; }
+
+      .flow-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .header-nav { display: none; }
+    }
+
+    @media (max-width: 680px) {
+      .layers-grid,
+      .plans-grid,
+      .flow-grid,
+      .sample-stats {
+        grid-template-columns: 1fr;
+      }
+
+      .layer-card.is-wide { grid-column: span 1; }
+      .hero { padding: 3rem 0 2.75rem; }
+      .section { padding: 3.25rem 0; }
+      .sample-box { padding: 1.4rem; }
+      .header-left { width: 100%; justify-content: space-between; gap: 0.75rem; }
+      .back-link { font-size: 0.76rem; }
+      .back-link .back-full { display: none; }
+      .back-link .back-short { display: inline; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .btn, .layer-card, .plan-card { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="header-left">
+        <a href="../index.html#auditorias" class="brand" aria-label="Miguel Tejada — Volver a Auditorías">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <span>MIGUEL TEJADA</span>
+          <span class="brand-tld">.dev</span>
+        </a>
+        <a href="../index.html#auditorias" class="back-link"><span class="back-full">← migueltejada.dev#auditorias</span><span class="back-short">← #auditorias</span></a>
+      </div>
+
+      <nav class="header-nav" aria-label="Secciones de esta página">
+        <a href="#que-bloquea">Qué bloquea</a>
+        <a href="#proceso-48h">Instalación 48 hs</a>
+        <a href="#muestra-real">Muestra real</a>
+        <a href="#planes">Planes</a>
+        <a href="#faq">FAQ</a>
+        <a
+          href="https://wa.me/5493547604733?text=Hola%20Miguel%2C%20quiero%20instalar%20el%20CI%2FCD%20Security%20Gate%20Express%20con%20Vulpy%20v2.0."
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-primary btn-sm"
+        >
+          Reservar en 48 hs ↗
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero" id="inicio">
+      <div class="container hero-grid">
+        <div>
+          <p class="section-kicker">PRODUCTO APPSEC · GITHUB ACTIONS &amp; GITLAB CI · 48 HS</p>
+          <h1>CI/CD Security Gate Express con Vulpy v2.0</h1>
+          <p class="hero-lead">
+            Para startups, agencias dev y equipos <strong>Python / JS</strong> que quieren frenar
+            <strong>credenciales filtradas, CVEs críticos y vulnerabilidades OWASP</strong> en cada Pull Request en
+            <strong>48 horas hábiles</strong> — a <strong>costo operativo $0/mes</strong> y sin licencias enterprise.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#planes" class="btn btn-primary" id="btn-hero-planes">Ver planes (desde USD 150) ↓</a>
+            <a
+              href="../assets/vulpy-cicd-sample-report.html"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-secondary"
+              id="btn-hero-sample"
+            >
+              Ver reporte real de muestra ↗
+            </a>
+            <a
+              href="https://wa.me/5493547604733?text=Hola%20Miguel%2C%20quiero%20consultar%20por%20CI%2FCD%20Security%20Gate%20Express%20con%20Vulpy%20v2.0."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-ghost"
+            >
+              Consultar por WhatsApp ↗
+            </a>
+          </div>
+
+          <div class="hero-proof">
+            <span><strong>Entrega:</strong> 48 hs hábiles</span>
+            <span><strong>Privacidad:</strong> modo <code>--no-llm</code> offline</span>
+            <span><strong>Estándares:</strong> OWASP ASVS 4.0 · SARIF · CycloneDX</span>
+          </div>
+        </div>
+
+        <aside class="gate-preview" aria-label="Vista previa de comentario automático en Pull Request">
+          <div class="gate-preview-bar">
+            <span>PR #42 · vulpy-security-gate.yml</span>
+            <span class="gate-status-chip">GATE: FAIL (--fail-on HIGH)</span>
+          </div>
+          <div class="gate-preview-body">
+            <div class="gate-metrics-row">
+              <div class="gate-metric">
+                <div class="val" style="color:#ff6b81">F · 8/100</div>
+                <div class="lbl">Security Score</div>
+              </div>
+              <div class="gate-metric">
+                <div class="val">6</div>
+                <div class="lbl">Hallazgos</div>
+              </div>
+              <div class="gate-metric">
+                <div class="val" style="color:#00ff9d">4 / 6</div>
+                <div class="lbl">Fixes Verificados</div>
+              </div>
+            </div>
+
+            <pre class="gate-log"><span class="log-crit">[CRIT]</span> CWE-89  SQL Injection     app.py:19  ASVS V5.3.4
+<span class="log-high">[HIGH]</span> CWE-798 Hardcoded Secret  app.py:10  <span class="log-ok">**REDACTED**</span>
+<span class="log-high">[HIGH]</span> CWE-78  Cmd Injection     app.py:14  <span class="log-ok">FIX VERIFIED ✓</span>
+<span class="log-high">[HIGH]</span> CWE-502 Insecure yaml     app.py:23  <span class="log-ok">FIX VERIFIED ✓</span>
+<span class="log-dim">────────────────────────────────────────────────────────</span>
+<span class="log-ok">✓</span> SARIF 2.1.0 → GitHub Code Scanning
+<span class="log-ok">✓</span> SBOM CycloneDX 1.5 → vulpy-sbom.cdx.json (5 libs)</pre>
+
+            <div class="gate-preview-foot">
+              <span>Un único comentario sticky por PR · cero spam</span>
+              <a href="../assets/vulpy-cicd-sample-report.html" target="_blank" rel="noopener noreferrer" style="color:var(--accent-cyber)">
+                Abrir reporte completo ↗
+              </a>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Qué bloquea el Gate -->
+    <section class="section section-alt" id="que-bloquea">
+      <div class="container">
+        <p class="section-kicker">01 / QUÉ BLOQUEA EL GATE EN CADA PULL REQUEST</p>
+        <h2 class="section-title">5 capas deterministas antes de mergear a producción.</h2>
+        <p class="section-sub">
+          Impulsado por motor propio (<strong>Vulpy v2.0</strong>, Python puro, licencia MIT): corre en el propio runner de tu
+          repositorio sin enviar código a terceros ni generar falsas promesas.
+        </p>
+
+        <div class="layers-grid">
+          <article class="layer-card">
+            <span class="layer-num">CAPA 01 · SECRETS SCANNER</span>
+            <h3>Credenciales filtradas con redacción automática</h3>
+            <p>
+              Detecta claves AWS, GitHub, Groq, OpenAI, claves privadas y tokens hardcodeados antes de que entren al historial.
+              Enmascara automáticamente el valor (<code>****REDACTED****</code>) para no exponer jamás el secreto en comentarios ni logs.
+            </p>
+            <span class="layer-meta">CWE-798 · Redacción en diffs y reportes</span>
+          </article>
+
+          <article class="layer-card">
+            <span class="layer-num">CAPA 02 · SAST (SEMGREP + AST)</span>
+            <h3>Vulnerabilidades críticas en Python &amp; JS/TS</h3>
+            <p>
+              Combina <strong>Semgrep</strong> (<code>p/security-audit</code> + reglas locales) con fallback AST determinista para frenar
+              SQL Injection, Command Injection (<code>shell=True</code>, <code>os.system</code>), deserialización insegura y cripto débil.
+            </p>
+            <span class="layer-meta">Parches sugeridos verificados en sandbox</span>
+          </article>
+
+          <article class="layer-card">
+            <span class="layer-num">CAPA 03 · SCA &amp; SBOM CYCLONEDX</span>
+            <h3>CVEs reales en dependencias + inventario SBOM</h3>
+            <p>
+              Audita tus dependencias con <code>pip-audit</code> contra vulnerabilidades conocidas (CVEs reales) y exporta en cada
+              ejecución un artefacto estándar <strong>SBOM CycloneDX 1.5</strong> (<code>vulpy-sbom.cdx.json</code>) listo para auditorías.
+            </p>
+            <span class="layer-meta">pip-audit · CycloneDX 1.5 (Python + npm)</span>
+          </article>
+
+          <article class="layer-card">
+            <span class="layer-num">CAPA 04 · OWASP ASVS 4.0</span>
+            <h3>Mapeo determinista OWASP Top 10 &amp; ASVS</h3>
+            <p>
+              Cada hallazgo se cruza de forma exacta contra la matriz <strong>OWASP Top 10 (2021)</strong> y controles
+              <strong>OWASP ASVS 4.0</strong> (L1/L2/L3), con Score 0–100 (Nota A–F) y estimación de horas de remediación.
+            </p>
+            <span class="layer-meta">Reporte HTML Ejecutivo listo para imprimir a PDF</span>
+          </article>
+
+          <article class="layer-card is-wide">
+            <span class="layer-num">CAPA 05 · SARIF &amp; PR SECURITY GATE CONFIGURABLE</span>
+            <h3>Integración nativa en GitHub Code Scanning, GitLab CI y control de merge</h3>
+            <p>
+              Sube alertas en formato <strong>SARIF 2.1.0</strong> a la pestaña <em>Security → Code scanning</em> de GitHub, publica un
+              único comentario actualizado por Pull Request y permite ajustar <code>--fail-on CRITICAL/HIGH/MEDIUM</code> o activar modo
+              <code>advisory</code> (solo aviso) desde variables del repositorio sin tocar YAML.
+            </p>
+            <span class="layer-meta">GitHub Actions · GitLab CI · Modo --no-llm ($0) o LLM opcional</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Flujo de instalación en 48 hs -->
+    <section class="section" id="proceso-48h">
+      <div class="container">
+        <p class="section-kicker">02 / FLUJO DE INSTALACIÓN EN 48 HS</p>
+        <h2 class="section-title">De repositorio desprotegido a Security Gate verificado en 4 pasos.</h2>
+        <p class="section-sub">
+          Sin reuniones interminables ni migraciones traumáticas. Si el repositorio ya tiene deuda técnica vieja,
+          arrancamos en modo <em>advisory</em> o <code>--fail-on CRITICAL</code> para no frenar tus releases.
+        </p>
+
+        <div class="flow-grid">
+          <article class="flow-step">
+            <span class="flow-time">HORAS 0–4 · PASO 01</span>
+            <h3>Kickoff, NDA &amp; Accesos</h3>
+            <p>
+              Firmamos alcance no destructivo / NDA, confirmamos stack (Python/JS), plataforma (GitHub/GitLab) y nivel de bloqueo inicial.
+            </p>
+          </article>
+
+          <article class="flow-step">
+            <span class="flow-time">HORAS 4–16 · PASO 02</span>
+            <h3>Baseline &amp; Calibración</h3>
+            <p>
+              Ejecuto el escaneo inicial, reviso falsos positivos manualmente, genero el SBOM CycloneDX y armo el reporte ejecutivo baseline.
+            </p>
+          </article>
+
+          <article class="flow-step">
+            <span class="flow-time">HORAS 16–32 · PASO 03</span>
+            <h3>Setup CI/CD + SARIF</h3>
+            <p>
+              Instalo el workflow <code>vulpy-security-gate.yml</code> (o <code>.gitlab-ci.vulpy.yml</code>), variables, comentarios en PR, SARIF y Branch Protection.
+            </p>
+          </article>
+
+          <article class="flow-step">
+            <span class="flow-time">HORAS 32–48 · PASO 04</span>
+            <h3>Prueba Red/Green &amp; Handoff</h3>
+            <p>
+              Validamos un PR vulnerable (FAIL bloqueado) y su fix (PASS verde), entregamos <code>HANDOFF_GUIDE.md</code> y revocamos accesos temporales.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Muestra real verificable -->
+    <section class="section section-alt" id="muestra-real">
+      <div class="container">
+        <div class="sample-box">
+          <div>
+            <p class="section-kicker">03 / MUESTRA REAL VERIFICABLE</p>
+            <h3>Mirá exactamente qué recibe tu equipo y tus clientes.</h3>
+            <p>
+              Este reporte fue generado en vivo con <code>vulpy scan --no-llm --fail-on HIGH</code> sobre un repositorio de
+              prueba con vulnerabilidades reales. Incluye matriz <strong>OWASP Top 10 / ASVS 4.0</strong>, secreto redactado,
+              <strong>parches verificados en sandbox</strong> e inventario <strong>SBOM CycloneDX</strong>.
+            </p>
+            <div class="sample-actions">
+              <a
+                href="../assets/vulpy-cicd-sample-report.html"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-primary"
+                id="btn-open-sample-report"
+              >
+                Abrir reporte real de muestra (HTML/PDF) ↗
+              </a>
+              <a
+                href="https://github.com/Migueltejada86/vulpy-ai-sec/tree/main/client-kit"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-ghost"
+              >
+                Ver Client Kit en GitHub ↗
+              </a>
+            </div>
+          </div>
+
+          <div class="sample-stats">
+            <div class="sample-stat">
+              <strong style="color:#ff6b81">GATE: FAIL</strong>
+              <span>Exit code 1 · bloquea merge</span>
+            </div>
+            <div class="sample-stat">
+              <strong style="color:#00ff9d">4 Verified</strong>
+              <span>Parches validados en sandbox</span>
+            </div>
+            <div class="sample-stat">
+              <strong>5 libs SBOM</strong>
+              <span>CycloneDX 1.5 + PURL</span>
+            </div>
+            <div class="sample-stat">
+              <strong style="color:#00e5ff">0 leaks</strong>
+              <span>Secretos redactados en diffs</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tabla de Planes -->
+    <section class="section" id="planes">
+      <div class="container">
+        <p class="section-kicker">04 / PLANES TRANSPARENTES</p>
+        <h2 class="section-title">Elegí el alcance para tu startup o agencia.</h2>
+        <p class="section-sub">
+          Precio cerrado, entrega rápida y código abierto en tu propio repositorio (cero lock-in).
+          Para el resto de auditorías de superficie/pentesting con GENDO, podés volver a
+          <a href="../index.html#auditorias" style="color:var(--accent-cyber);text-decoration:underline">migueltejada.dev#auditorias</a>.
+        </p>
+
+        <div class="plans-grid">
+          <!-- Plan 1: Express -->
+          <article class="plan-card" id="plan-express">
+            <div class="plan-top">
+              <span class="plan-tier">EXPRESS</span>
+              <span class="plan-sla">Entrega 48 hs hábiles</span>
+            </div>
+            <h3>Security Gate para 1 Repositorio</h3>
+            <p class="plan-price">USD 150 <span>/ pago único · 1 repo</span></p>
+            <ul class="plan-list">
+              <li>Setup completo en <strong>GitHub Actions</strong> o <strong>GitLab CI</strong> (Python o JS/TS).</li>
+              <li><strong>Secrets Scanner</strong> redactado + <strong>SAST</strong> + <strong>SCA</strong> + artefacto <strong>SBOM CycloneDX</strong>.</li>
+              <li>Comentario sticky automático en cada PR y gate configurable (<code>--fail-on</code> / modo <em>advisory</em>).</li>
+              <li>Prueba <strong>Red/Green PR</strong>, reporte ejecutivo baseline (HTML/PDF) y <code>HANDOFF_GUIDE.md</code>.</li>
+            </ul>
+            <div class="plan-cta">
+              <a
+                href="https://wa.me/5493547604733?text=Hola%20Miguel%2C%20quiero%20contratar%20el%20plan%20Express%20(USD%20150)%20de%20CI%2FCD%20Security%20Gate%20con%20Vulpy%20v2.0."
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-primary"
+                id="cta-wa-express"
+              >
+                Pedir por WhatsApp ↗
+              </a>
+              <a
+                href="mailto:migueltejada.86.arg@gmail.com?subject=Consulta%20CI%2FCD%20Security%20Gate%20Express%20(USD%20150)"
+                class="btn btn-ghost"
+                id="cta-email-express"
+              >
+                Email
+              </a>
+            </div>
+          </article>
+
+          <!-- Plan 2: Team / Agency -->
+          <article class="plan-card is-featured" id="plan-team">
+            <div class="plan-top">
+              <span class="plan-tier">TEAM / AGENCY · RECOMENDADO</span>
+              <span class="plan-sla">Entrega 72 hs hábiles</span>
+            </div>
+            <h3>Multi-Repo + SARIF + SBOM + ASVS 4.0</h3>
+            <p class="plan-price">USD 290 <span>/ pago único · hasta 3 repos</span></p>
+            <ul class="plan-list">
+              <li>Todo lo de <strong>Express</strong> replicado y calibrado en <strong>hasta 3 repositorios</strong>.</li>
+              <li>Integración <strong>SARIF 2.1.0</strong> en GitHub Code Scanning (<em>Security tab</em>) + artefacto <strong>SBOM CycloneDX 1.5</strong>.</li>
+              <li>Matriz de cumplimiento <strong>OWASP Top 10 + ASVS 4.0</strong> y calibración manual anti falsos positivos.</li>
+              <li>Reporte ejecutivo baseline por repo + <strong>sesión de handoff de 30 min</strong> con tu equipo dev.</li>
+            </ul>
+            <div class="plan-cta">
+              <a
+                href="https://wa.me/5493547604733?text=Hola%20Miguel%2C%20quiero%20contratar%20el%20plan%20Team%2FAgency%20(USD%20290)%20de%20CI%2FCD%20Security%20Gate%20con%20Vulpy%20v2.0."
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-primary"
+                id="cta-wa-team"
+              >
+                Pedir por WhatsApp ↗
+              </a>
+              <a
+                href="mailto:migueltejada.86.arg@gmail.com?subject=Consulta%20CI%2FCD%20Security%20Gate%20Team%2FAgency%20(USD%20290)"
+                class="btn btn-ghost"
+                id="cta-email-team"
+              >
+                Email
+              </a>
+            </div>
+          </article>
+
+          <!-- Plan 3: Abono Mensual -->
+          <article class="plan-card" id="plan-abono">
+            <div class="plan-top">
+              <span class="plan-tier">ABONO MENSUAL · MANTENIMIENTO</span>
+              <span class="plan-sla">Sin permanencia mínima</span>
+            </div>
+            <h3>Mantenimiento de Reglas, CVEs &amp; Reportes</h3>
+            <p class="plan-price">USD 90–140 <span>/ mes (1–5 repos)</span></p>
+            <ul class="plan-list">
+              <li>Actualización continua de reglas <strong>Semgrep / Vulpy</strong> y workflows CI/CD ante cambios del stack.</li>
+              <li>Afinado de <strong>falsos positivos</strong> y reglas personalizadas para patrones críticos de tu negocio.</li>
+              <li>Triaje mensual de nuevos <strong>CVEs y SBOM</strong> + alerta prioritaria ante hallazgos <code>CRITICAL</code>.</li>
+              <li><strong>Reporte ejecutivo mensual</strong> HTML/PDF listo para compartir con clientes o inversores.</li>
+            </ul>
+            <div class="plan-cta">
+              <a
+                href="https://wa.me/5493547604733?text=Hola%20Miguel%2C%20me%20interesa%20el%20Abono%20Mensual%20de%20Mantenimiento%20de%20Reglas%20(USD%2090-140%2Fmes)%20para%20Vulpy%20CI%2FCD%20Gate."
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-primary"
+                id="cta-wa-abono"
+              >
+                Consultar por WhatsApp ↗
+              </a>
+              <a
+                href="mailto:migueltejada.86.arg@gmail.com?subject=Consulta%20Abono%20Mensual%20Vulpy%20CI%2FCD%20Gate"
+                class="btn btn-ghost"
+                id="cta-email-abono"
+              >
+                Email
+              </a>
+            </div>
+          </article>
+        </div>
+
+        <div class="commercial-meta">
+          <p>
+            <strong>Medios de pago:</strong> Argentina (Transferencia CBU/Alias, Mercado Pago, Factura C) · Exterior (Wise, Payoneer, SWIFT / Factura E, USDC o escrow vía Upwork/Fiverr).
+          </p>
+          <p>
+            <strong>Forma de contratación &amp; NDA:</strong> Setup Express/Team: 50% al iniciar + 50% tras la prueba Red/Green aprobada.
+            <strong>NDA incluido</strong>, acceso temporal de mínimo privilegio y eliminación total de copias locales al finalizar.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section section-alt" id="faq">
+      <div class="container">
+        <p class="section-kicker">05 / PREGUNTAS FRECUENTES</p>
+        <h2 class="section-title">Respuestas rápidas para CTOs y Tech Leads.</h2>
+
+        <div class="faq-list" style="margin-top:1.75rem">
+          <details class="faq-item" open>
+            <summary>¿Mi código fuente se envía a OpenAI, Groq o algún servidor externo?</summary>
+            <p>
+              No. Por defecto el Security Gate corre en modo determinista <code>--no-llm</code> 100% dentro de tu runner de
+              GitHub Actions o GitLab CI, a costo operativo $0. Si más adelante querés sumar explicaciones enriquecidas por IA,
+              podés conectar tu propia API key de forma opcional.
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary>Si el repo ya tiene deuda técnica vieja, ¿nos va a bloquear todos los PRs el día 1?</summary>
+            <p>
+              No. Durante la calibración definimos el rollout sin fricción: podemos iniciar 5–7 días en modo
+              <code>VULPY_ADVISORY_ONLY=true</code> (comenta y reporta sin frenar el merge) o en <code>--fail-on CRITICAL</code>,
+              y pasar a <code>--fail-on HIGH</code> una vez saneados los hallazgos bloqueantes del baseline.
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary>¿Funciona en repositorios privados con GitHub Free o en GitLab?</summary>
+            <p>
+              Sí. El comentario automático en PR, el bloqueo del gate, el reporte HTML/PDF y el artefacto SBOM CycloneDX funcionan
+              al 100% en cuentas gratuitas de GitHub y GitLab. La pestaña <em>GitHub Code Scanning (SARIF)</em> se habilita
+              automáticamente en repos públicos y en planes con Advanced Security sin romper el pipeline en los demás casos.
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary>¿Qué incluye la prueba Red/Green antes de cerrar la entrega?</summary>
+            <p>
+              Abrimos un PR controlado con una vulnerabilidad de prueba y un secreto ficticio para comprobar que el gate devuelve
+              <code>FAIL</code>, redacta el secreto y frena el merge; luego aplicamos la corrección para verificar que actualiza el
+              mismo comentario a <code>PASS</code>. Recién ahí damos por completada la instalación.
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary>¿Quedamos atados a alguna suscripción o licencia después de las 48 hs?</summary>
+            <p>
+              Cero lock-in. El workflow queda en tu repositorio y Vulpy es open-source bajo licencia MIT. El Abono Mensual
+              (USD 90–140/mes) es 100% opcional si preferís delegar la actualización de reglas, falsos positivos y reportes mensuales.
+            </p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <a href="../index.html#auditorias" class="back-link">← Volver a migueltejada.dev#auditorias</a>
+        <p class="footer-meta" style="margin-top:0.4rem">
+          Miguel Ángel Tejada · AppSec &amp; Software Engineering · migueltejada.86.arg@gmail.com
+        </p>
+      </div>
+      <div class="footer-links">
+        <a href="../assets/vulpy-cicd-sample-report.html" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm">Reporte de muestra ↗</a>
+        <a href="https://wa.me/5493547604733?text=Hola%20Miguel%2C%20quiero%20consultar%20por%20CI%2FCD%20Security%20Gate%20Express%20con%20Vulpy%20v2.0." target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">WhatsApp ↗</a>
+        <a href="mailto:migueltejada.86.arg@gmail.com?subject=Consulta%20CI%2FCD%20Security%20Gate%20Express" class="btn btn-ghost btn-sm">Email</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

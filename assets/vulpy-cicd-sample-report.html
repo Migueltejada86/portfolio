@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Miguel Tejada AppSec — Security Audit Report (CI/CD Security Gate Express (Demo))</title>
+  <style>
+    :root { --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --muted: #475569; --border: #e2e8f0; }
+    * { box-sizing: border-box; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); margin: 0; padding: 32px; line-height: 1.5; }
+    .container { max-width: 980px; margin: 0 auto; }
+    header { display: flex; justify-content: space-between; align-items: center; gap: 16px; background: linear-gradient(135deg, #0f172a, #1e293b); color: #fff; padding: 26px 30px; border-radius: 14px; margin-bottom: 22px; }
+    header .brand { font-size: 12px; text-transform: uppercase; letter-spacing: .12em; color: #38bdf8; font-weight: 700; margin-bottom: 6px; }
+    header h1 { margin: 0 0 6px 0; font-size: 22px; }
+    header .sub { color: #cbd5e1; font-size: 13px; }
+    .header-right { display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
+    .grade-box { background: #dc2626; color: #fff; width: 64px; height: 64px; border-radius: 12px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+    .grade-box .g { font-size: 28px; font-weight: 800; line-height: 1; }
+    .grade-box .s { font-size: 11px; opacity: .9; }
+    .gate { background: #dc2626; color: #fff; font-weight: 700; padding: 10px 16px; border-radius: 10px; font-size: 14px; }
+    .kpis { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; margin-bottom: 22px; }
+    .kpi { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 12px; text-align: center; }
+    .kpi .num { font-size: 22px; font-weight: 800; }
+    .kpi .lbl { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; margin-top: 2px; }
+    .panel { margin-bottom: 24px; page-break-inside: avoid; }
+    h2 { font-size: 17px; margin: 0 0 12px 0; }
+    .finding { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 18px 20px; margin-bottom: 16px; page-break-inside: avoid; }
+    .finding-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .finding-head h3 { margin: 0; font-size: 16px; }
+    .badge { color: #fff; padding: 3px 10px; border-radius: 999px; font-size: 11px; font-weight: 700; display: inline-block; }
+    .badge.verified { background: #15803d; margin-left: 8px; }
+    .meta { display: flex; flex-wrap: wrap; gap: 12px; font-size: 12px; color: var(--muted); margin: 10px 0; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; background: #f8fafc; padding: 12px; border-radius: 8px; margin: 10px 0; }
+    .grid-2 p { margin: 4px 0 0 0; font-size: 13px; }
+    .code-block { margin-top: 10px; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+    .code-title { background: #f1f5f9; padding: 6px 12px; font-size: 12px; font-weight: 600; }
+    pre { margin: 0; padding: 12px; background: #0f172a; color: #e2e8f0; overflow-x: auto; font-size: 12px; }
+    table { width: 100%; border-collapse: collapse; background: var(--card); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; font-size: 13px; }
+    th, td { text-align: left; padding: 8px 12px; border-bottom: 1px solid var(--border); }
+    th { background: #f1f5f9; }
+    .empty { background: #f0fdf4; border: 1px solid #bbf7d0; color: #166534; padding: 20px; border-radius: 10px; font-weight: 600; }
+    footer { text-align: center; color: var(--muted); font-size: 12px; margin-top: 32px; padding-top: 16px; border-top: 1px solid var(--border); }
+    @media print { body { background: #fff; padding: 0; } header, .grade-box, .gate, .badge { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <div class="brand">Miguel Tejada AppSec · Confidential Security Audit</div>
+        <h1>Application Security &amp; Compliance Report</h1>
+        <div class="sub">Client: <strong>CI/CD Security Gate Express (Demo)</strong> · Auditor: <strong>Miguel Ángel Tejada</strong> · Target: <code>examples/vulnerable_app</code> · 2026-12-28</div>
+      </div>
+      <div class="header-right">
+        <div class="grade-box"><div class="g">F</div><div class="s">8/100</div></div>
+        <div class="gate">GATE: FAIL</div>
+      </div>
+    </header>
+
+    <div class="kpis">
+      <div class="kpi"><div class="num">6</div><div class="lbl">Findings</div></div>
+      <div class="kpi"><div class="num" style="color:#dc2626">1</div><div class="lbl">Critical</div></div>
+      <div class="kpi"><div class="num" style="color:#ea580c">4</div><div class="lbl">High</div></div>
+      <div class="kpi"><div class="num" style="color:#15803d">4</div><div class="lbl">Verified Fixes</div></div>
+      <div class="kpi"><div class="num">8.8h</div><div class="lbl">Est. Effort</div></div>
+      <div class="kpi"><div class="num" style="color:#0284c7">-4.2h</div><div class="lbl">Saved Auto-Fix</div></div>
+    </div>
+
+    
+    <section class="panel">
+      <h2>OWASP Top 10 &amp; ASVS 4.0 Compliance Summary</h2>
+      <table>
+        <thead><tr><th>OWASP Category</th><th>Max Severity</th><th>Findings</th><th>ASVS 4.0 Controls</th></tr></thead>
+        <tbody><tr><td>A03:2021-Injection</td><td><span class='badge' style='background:#dc2626'>CRITICAL</span></td><td><strong>3</strong></td><td><code>V12.3.5, V5.3.4, V5.3.5, V5.3.8</code></td></tr><tr><td>A07:2021-Identification and Authentication Failures</td><td><span class='badge' style='background:#ea580c'>HIGH</span></td><td><strong>1</strong></td><td><code>V2.10.4, V3.5.2, V6.4.1</code></td></tr><tr><td>A08:2021-Software and Data Integrity Failures</td><td><span class='badge' style='background:#ea580c'>HIGH</span></td><td><strong>1</strong></td><td><code>V1.5.2, V5.5.1, V5.5.3</code></td></tr><tr><td>A02:2021-Cryptographic Failures</td><td><span class='badge' style='background:#ca8a04'>MEDIUM</span></td><td><strong>1</strong></td><td><code>—</code></td></tr></tbody>
+      </table>
+    </section>
+    
+
+    <section class="panel">
+      <h2>Detailed Technical Findings (6)</h2>
+      
+            <article class="finding">
+              <div class="finding-head">
+                <h3>1. Potential SQL Injection</h3>
+                <span class="badge" style="background:#dc2626">CRITICAL</span>
+              </div>
+              <div class="meta">
+                <span><strong>Location:</strong> <code>app.py:19</code></span>
+                <span><strong>Category:</strong> SAST</span>
+                <span><strong>CWE:</strong> CWE-89</span>
+                <span><strong>OWASP:</strong> A03:2021-Injection</span>
+                <span><strong>ASVS 4.0:</strong> V5.3.4 (L1/L2/L3), V5.3.5 (L1/L2/L3)</span>
+              </div>
+              <p>Inyección SQL (SQL Injection) por concatenación o interpolación de cadenas.</p>
+              
+            <div class="grid-2">
+              <div><strong>Exploit Scenario:</strong><p>Un atacante puede manipular la consulta SQL para leer, modificar o borrar toda la base de datos o evadir autenticación.</p></div>
+              <div><strong>Business Impact:</strong><p>Exfiltración masiva de datos sensibles, corrupción de la base de datos e incumplimiento regulatorio.</p></div>
+            </div>
+            <p><strong>Remediation Rule:</strong> Usa siempre consultas parametrizadas (placeholders ? o %s) o el ORM con bindings seguros.</p>
+            
+              
+            </article>
+            
+
+            <article class="finding">
+              <div class="finding-head">
+                <h3>2. Hardcoded Password or API Secret</h3>
+                <span class="badge" style="background:#ea580c">HIGH</span>
+              </div>
+              <div class="meta">
+                <span><strong>Location:</strong> <code>app.py:10</code></span>
+                <span><strong>Category:</strong> SECRET</span>
+                <span><strong>CWE:</strong> CWE-798</span>
+                <span><strong>OWASP:</strong> A07:2021-Identification and Authentication Failures</span>
+                <span><strong>ASVS 4.0:</strong> V2.10.4 (L2/L3), V3.5.2 (L2/L3), V6.4.1 (L2/L3)</span>
+              </div>
+              <p>Credencial o secreto hardcodeado en el código fuente.</p>
+              
+            <div class="grid-2">
+              <div><strong>Exploit Scenario:</strong><p>Cualquiera con acceso al repositorio, logs o historial de Git puede extraer la clave y acceder a los servicios asociados.</p></div>
+              <div><strong>Business Impact:</strong><p>Acceso no autorizado a infraestructura, fuga de datos y cargos financieros inesperados.</p></div>
+            </div>
+            <p><strong>Remediation Rule:</strong> Rota la credencial de inmediato y cárgala mediante variables de entorno o un gestor de secretos.</p>
+            
+              
+            <div class="code-block">
+              <div class="code-title">Suggested Patch <span class="badge verified">VERIFIED IN SANDBOX</span></div>
+              <pre>--- a/app.py
++++ b/app.py
+@@ -7,7 +7,7 @@
+ import yaml
+ 
+ # Intentional test fixture secret (non-real value)
+-API_SECRET_KEY = &quot;****REDACTED****&quot;
++API_SECRET_KEY = os.environ.get(&quot;API_SECRET_KEY&quot;, &quot;&quot;)
+ 
+ 
+ def run_ping(host: str) -&gt; None:</pre>
+            </div>
+            
+            </article>
+            
+
+            <article class="finding">
+              <div class="finding-head">
+                <h3>3. Command Injection via subprocess(shell=True)</h3>
+                <span class="badge" style="background:#ea580c">HIGH</span>
+              </div>
+              <div class="meta">
+                <span><strong>Location:</strong> <code>app.py:14</code></span>
+                <span><strong>Category:</strong> SAST</span>
+                <span><strong>CWE:</strong> CWE-78</span>
+                <span><strong>OWASP:</strong> A03:2021-Injection</span>
+                <span><strong>ASVS 4.0:</strong> V5.3.8 (L1/L2/L3), V12.3.5 (L1/L2/L3)</span>
+              </div>
+              <p>Inyección de comandos del sistema operativo (OS Command Injection).</p>
+              
+            <div class="grid-2">
+              <div><strong>Exploit Scenario:</strong><p>Un atacante que controle parte del argumento puede encadenar comandos (; &amp;&amp; | $()) y ejecutar código arbitrario en el servidor.</p></div>
+              <div><strong>Business Impact:</strong><p>Compromiso total del host/contenedor, robo de credenciales y movimiento lateral.</p></div>
+            </div>
+            <p><strong>Remediation Rule:</strong> Usa listas de argumentos con subprocess.run([...], shell=False) y valida cualquier entrada contra una allowlist.</p>
+            
+              
+            <div class="code-block">
+              <div class="code-title">Suggested Patch <span class="badge verified">VERIFIED IN SANDBOX</span></div>
+              <pre>--- a/app.py
++++ b/app.py
+@@ -11,7 +11,7 @@
+ 
+ 
+ def run_ping(host: str) -&gt; None:
+-    subprocess.run(f&quot;ping -c 1 {host}&quot;, shell=True)
++    subprocess.run(f&quot;ping -c 1 {host}&quot;, shell=False)
+ 
+ 
+ def get_user(conn: sqlite3.Connection, username: str):</pre>
+            </div>
+            
+            </article>
+            
+
+            <article class="finding">
+              <div class="finding-head">
+                <h3>4. Insecure YAML Deserialization</h3>
+                <span class="badge" style="background:#ea580c">HIGH</span>
+              </div>
+              <div class="meta">
+                <span><strong>Location:</strong> <code>app.py:23</code></span>
+                <span><strong>Category:</strong> SAST</span>
+                <span><strong>CWE:</strong> CWE-502</span>
+                <span><strong>OWASP:</strong> A08:2021-Software and Data Integrity Failures</span>
+                <span><strong>ASVS 4.0:</strong> V1.5.2 (L2/L3), V5.5.1 (L1/L2/L3), V5.5.3 (L1/L2/L3)</span>
+              </div>
+              <p>Deserialización insegura (pickle / yaml.load sin SafeLoader).</p>
+              
+            <div class="grid-2">
+              <div><strong>Exploit Scenario:</strong><p>Al deserializar un payload malicioso se instancian objetos arbitrarios que ejecutan código del sistema.</p></div>
+              <div><strong>Business Impact:</strong><p>Ejecución remota de código (RCE) en el servidor.</p></div>
+            </div>
+            <p><strong>Remediation Rule:</strong> Usa JSON para intercambio de datos y yaml.safe_load() para YAML; evita pickle con datos no confiables.</p>
+            
+              
+            <div class="code-block">
+              <div class="code-title">Suggested Patch <span class="badge verified">VERIFIED IN SANDBOX</span></div>
+              <pre>--- a/app.py
++++ b/app.py
+@@ -20,7 +20,7 @@
+ 
+ 
+ def parse_config(raw_yaml: str):
+-    return yaml.load(raw_yaml)
++    return yaml.safe_load(raw_yaml)
+ 
+ 
+ def legacy_hash(password: str) -&gt; str:</pre>
+            </div>
+            
+            </article>
+            
+
+            <article class="finding">
+              <div class="finding-head">
+                <h3>5. Command Injection via os.system/os.popen</h3>
+                <span class="badge" style="background:#ea580c">HIGH</span>
+              </div>
+              <div class="meta">
+                <span><strong>Location:</strong> <code>app.py:31</code></span>
+                <span><strong>Category:</strong> SAST</span>
+                <span><strong>CWE:</strong> CWE-78</span>
+                <span><strong>OWASP:</strong> A03:2021-Injection</span>
+                <span><strong>ASVS 4.0:</strong> V5.3.8 (L1/L2/L3), V12.3.5 (L1/L2/L3)</span>
+              </div>
+              <p>Inyección de comandos del sistema operativo (OS Command Injection).</p>
+              
+            <div class="grid-2">
+              <div><strong>Exploit Scenario:</strong><p>Un atacante que controle parte del argumento puede encadenar comandos (; &amp;&amp; | $()) y ejecutar código arbitrario en el servidor.</p></div>
+              <div><strong>Business Impact:</strong><p>Compromiso total del host/contenedor, robo de credenciales y movimiento lateral.</p></div>
+            </div>
+            <p><strong>Remediation Rule:</strong> Usa listas de argumentos con subprocess.run([...], shell=False) y valida cualquier entrada contra una allowlist.</p>
+            
+              
+            </article>
+            
+
+            <article class="finding">
+              <div class="finding-head">
+                <h3>6. Weak Cryptographic Hash</h3>
+                <span class="badge" style="background:#ca8a04">MEDIUM</span>
+              </div>
+              <div class="meta">
+                <span><strong>Location:</strong> <code>app.py:27</code></span>
+                <span><strong>Category:</strong> SAST</span>
+                <span><strong>CWE:</strong> CWE-328</span>
+                <span><strong>OWASP:</strong> A02:2021-Cryptographic Failures</span>
+                <span><strong>ASVS 4.0:</strong> N/A</span>
+              </div>
+              <p>Uso de algoritmo de hash criptográfico débil (MD5/SHA-1).</p>
+              
+            <div class="grid-2">
+              <div><strong>Exploit Scenario:</strong><p>MD5 y SHA-1 son vulnerables a colisiones y ataques de fuerza bruta acelerados por GPU.</p></div>
+              <div><strong>Business Impact:</strong><p>Compromiso de integridad o recuperación rápida de contraseñas filtradas.</p></div>
+            </div>
+            <p><strong>Remediation Rule:</strong> Usa SHA-256/SHA-3 para integridad y Argon2id o bcrypt para contraseñas.</p>
+            
+              
+            <div class="code-block">
+              <div class="code-title">Suggested Patch <span class="badge verified">VERIFIED IN SANDBOX</span></div>
+              <pre>--- a/app.py
++++ b/app.py
+@@ -24,7 +24,7 @@
+ 
+ 
+ def legacy_hash(password: str) -&gt; str:
+-    return hashlib.md5(password.encode(&quot;utf-8&quot;)).hexdigest()
++    return hashlib.sha256(password.encode(&quot;utf-8&quot;)).hexdigest()
+ 
+ 
+ def cleanup(path: str) -&gt; None:</pre>
+            </div>
+            
+            </article>
+            
+    </section>
+
+    
+        <section class="panel">
+          <h2>Software Bill of Materials (SBOM — 5 components)</h2>
+          <table>
+            <thead><tr><th>Package</th><th>Version</th><th>PURL</th></tr></thead>
+            <tbody><tr><td>flask</td><td><code>3.0.3</code></td><td><code>pkg:pypi/flask@3.0.3</code></td></tr>
+<tr><td>pyyaml</td><td><code>6.0.2</code></td><td><code>pkg:pypi/pyyaml@6.0.2</code></td></tr>
+<tr><td>requests</td><td><code>2.32.3</code></td><td><code>pkg:pypi/requests@2.32.3</code></td></tr>
+<tr><td>pydantic</td><td><code>2.9.2</code></td><td><code>pkg:pypi/pydantic@2.9.2</code></td></tr>
+<tr><td>python-dotenv</td><td><code>1.0.1</code></td><td><code>pkg:pypi/python-dotenv@1.0.1</code></td></tr></tbody>
+          </table>
+        </section>
+        
+
+    <footer>Miguel Tejada AppSec · Vulpy v2.1.0 · migueltejada.86.arg@gmail.com · https://migueltejada.dev · OWASP Top 10 (2021) &amp; ASVS 4.0 Mapped</footer>
+  </div>
+</body>
+</html>

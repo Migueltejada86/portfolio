@@ -1404,6 +1404,44 @@ main {
   padding-top: 0.5rem;
 }
 
+.audit-product-callout {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+  padding: 1.25rem 1.5rem;
+  margin-bottom: 2.5rem;
+  background: linear-gradient(135deg, rgba(11, 20, 28, 0.9), rgba(11, 14, 24, 0.86));
+  border: 1px solid rgba(0, 255, 157, 0.32);
+  border-radius: var(--radius-lg);
+  backdrop-filter: blur(12px);
+}
+
+.audit-product-callout-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  max-width: 66ch;
+}
+
+.audit-product-callout-copy h3 {
+  font-size: 1.15rem;
+  letter-spacing: -0.015em;
+}
+
+.audit-product-callout-copy p {
+  font-size: 0.92rem;
+  color: var(--ink-muted);
+}
+
+.audit-product-callout-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  align-items: center;
+}
+
 .audit-pricing-header {
   display: flex;
   align-items: flex-end;
@@ -2515,6 +2553,25 @@ main {
             </div>
           </article>
         </div>
+
+        <!-- Producto Express destacado: CI/CD Security Gate -->
+        <aside class="audit-product-callout" aria-label="Producto Express: CI/CD Security Gate con Vulpy v2.0">
+          <div class="audit-product-callout-copy">
+            <span class="audit-engine-tag">PRODUCTO EXPRESS · 48 HS · DESDE USD 150</span>
+            <h3>CI/CD Security Gate Express con Vulpy v2.0</h3>
+            <p>
+              Frená credenciales filtradas, CVEs y vulnerabilidades OWASP ASVS 4.0 en cada Pull Request (GitHub Actions / GitLab CI) con SARIF y SBOM CycloneDX a costo operativo $0.
+            </p>
+          </div>
+          <div class="audit-product-callout-actions">
+            <a href="seguridad/cicd-gate.html" class="btn btn-primary" id="btn-cicd-gate-product">
+              Ver producto y planes →
+            </a>
+            <a href="assets/vulpy-cicd-sample-report.html" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">
+              Muestra real ↗
+            </a>
+          </div>
+        </aside>
 
         <!-- Planes y Abonos -->
         <div class="audit-pricing-header">
