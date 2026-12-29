@@ -1,0 +1,1477 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pack de Remediación &amp; Hardening Llave en Mano | Miguel Tejada</title>
+  <meta name="description" content="Del reporte PDF a producción segura en 48–72 hs: aplicamos headers OWASP, TLS 1.3, HSTS, SPF/DKIM/DMARC/CAA, Cloudflare WAF y hardening Ubuntu VPS (SSH, UFW, Fail2ban) con backup previo, rollback y re-test GENDO. Desde USD 120.">
+  <meta name="theme-color" content="#020306">
+  <meta property="og:title" content="Pack de Remediación &amp; Hardening Llave en Mano — Miguel Tejada">
+  <meta property="og:description" content="Del reporte PDF a producción segura en 48–72 hs. Aplicamos las correcciones reales en tu VPS, web o e-commerce sin romper nada, con backup, rollback y Certificado Antes vs. Después verificado por GENDO.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://migueltejada.dev/seguridad/hardening.html">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #020306;
+      --bg-alt: rgba(7, 10, 18, 0.72);
+      --surface: rgba(11, 14, 24, 0.84);
+      --surface-hover: rgba(18, 24, 40, 0.92);
+      --ink: #f5f7fc;
+      --ink-muted: #a6b2c7;
+      --ink-dim: #738099;
+      --line: rgba(245, 247, 252, 0.11);
+      --line-strong: rgba(0, 229, 255, 0.28);
+      --accent-cyber: #00ff9d;
+      --accent-software: #00e5ff;
+      --accent-danger: #ff4d6d;
+      --accent-warn: #ffb703;
+      --brand-gradient: linear-gradient(90deg, #00ff9d 0%, #00e5ff 48%, #6688ff 100%);
+      --font-display: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+      --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 18px;
+      --max-width: 1120px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg);
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.65;
+      color: var(--ink);
+      background:
+        radial-gradient(ellipse 75% 42% at 50% -8%, rgba(0, 255, 157, 0.11), transparent 64%),
+        radial-gradient(ellipse 55% 36% at 88% 12%, rgba(0, 229, 255, 0.08), transparent 62%),
+        var(--bg);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 100;
+      opacity: 0.028;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    a { color: inherit; text-decoration: none; }
+    h1, h2, h3, h4 { font-family: var(--font-display); margin: 0; color: var(--ink); }
+    p { margin: 0; }
+    code {
+      font-family: var(--font-mono);
+      font-size: 0.86em;
+      color: var(--accent-software);
+      background: rgba(0, 229, 255, 0.07);
+      padding: 0.12rem 0.36rem;
+      border-radius: 5px;
+      white-space: nowrap;
+    }
+
+    .container {
+      width: min(100% - 2.5rem, var(--max-width));
+      margin-inline: auto;
+    }
+
+    /* Sticky Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(2, 3, 6, 0.84);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .header-inner {
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      min-width: 0;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: var(--font-display);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      font-size: 0.96rem;
+      white-space: nowrap;
+    }
+
+    .brand-mark {
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      background: var(--brand-gradient);
+      box-shadow: 0 0 12px rgba(0, 229, 255, 0.55);
+    }
+
+    .brand-tld {
+      font-family: var(--font-mono);
+      font-weight: 500;
+      font-size: 0.84rem;
+      color: var(--accent-software);
+      margin-left: -0.35rem;
+    }
+
+    .back-link {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--accent-cyber);
+      transition: opacity 0.18s ease;
+      white-space: nowrap;
+    }
+
+    .back-link .back-short { display: none; }
+    .back-link:hover { text-decoration: underline; }
+
+    .header-nav {
+      display: flex;
+      align-items: center;
+      gap: 1.05rem;
+      font-size: 0.86rem;
+      color: var(--ink-muted);
+    }
+
+    .header-nav a { white-space: nowrap; }
+    .header-nav a:hover { color: var(--ink); }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      max-width: 100%;
+      padding: 0.72rem 1.25rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.92rem;
+      font-weight: 600;
+      border: 1px solid var(--line);
+      cursor: pointer;
+      transition: transform 0.18s ease, background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+      white-space: nowrap;
+      text-align: center;
+    }
+
+    .btn:hover { transform: translateY(-1px); }
+
+    .btn-primary {
+      background: var(--accent-cyber);
+      color: #03120c;
+      border-color: transparent;
+    }
+
+    .btn-primary:hover { background: #33ffb0; }
+
+    .btn-secondary {
+      background: rgba(0, 229, 255, 0.11);
+      color: var(--ink);
+      border-color: rgba(0, 229, 255, 0.34);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(0, 229, 255, 0.18);
+      border-color: var(--accent-software);
+    }
+
+    .btn-ghost {
+      background: rgba(11, 14, 24, 0.75);
+      color: var(--ink);
+      border-color: var(--line);
+    }
+
+    .btn-ghost:hover {
+      border-color: rgba(0, 255, 157, 0.45);
+      background: var(--surface-hover);
+    }
+
+    .btn-sm {
+      padding: 0.48rem 0.92rem;
+      font-size: 0.83rem;
+    }
+
+    /* Sections */
+    .section {
+      padding: 4.5rem 0;
+    }
+
+    .section-alt {
+      background: var(--bg-alt);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .section-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent-cyber);
+      margin-bottom: 0.65rem;
+    }
+
+    .section-title {
+      font-size: clamp(1.65rem, 3vw, 2.35rem);
+      letter-spacing: -0.025em;
+      line-height: 1.18;
+      margin-bottom: 0.75rem;
+    }
+
+    .section-sub {
+      color: var(--ink-muted);
+      font-size: 1.02rem;
+      max-width: 68ch;
+      margin-bottom: 2.25rem;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 4.5rem 0 4rem;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.95fr);
+      gap: 2.25rem;
+      align-items: center;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.1rem, 4.2vw, 3.25rem);
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      margin-bottom: 1.1rem;
+    }
+
+    .hero-lead {
+      font-size: 1.08rem;
+      color: var(--ink-muted);
+      max-width: 58ch;
+      margin-bottom: 1.65rem;
+    }
+
+    .hero-lead strong { color: var(--ink); }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .hero-proof {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem 1.25rem;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--ink-dim);
+    }
+
+    .hero-proof span strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    /* Hero Before/After Live Console Preview */
+    .hardening-preview {
+      background: rgba(9, 12, 22, 0.92);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      backdrop-filter: blur(14px);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+
+    .preview-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem 0.85rem;
+      padding: 0.75rem 1.05rem;
+      border-bottom: 1px solid var(--line);
+      background: rgba(15, 20, 34, 0.9);
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--ink-muted);
+    }
+
+    .status-chip {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 0.22rem 0.6rem;
+      border-radius: 999px;
+      background: rgba(0, 255, 157, 0.14);
+      color: var(--accent-cyber);
+      border: 1px solid rgba(0, 255, 157, 0.35);
+      white-space: nowrap;
+    }
+
+    .preview-body {
+      padding: 1.15rem 1.2rem 1.25rem;
+      display: grid;
+      gap: 0.9rem;
+    }
+
+    .score-compare {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 0.65rem;
+      align-items: center;
+    }
+
+    .score-card {
+      background: rgba(2, 3, 6, 0.55);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      padding: 0.7rem 0.8rem;
+    }
+
+    .score-card.is-after {
+      border-color: rgba(0, 255, 157, 0.32);
+      background: rgba(0, 255, 157, 0.05);
+    }
+
+    .score-card .val {
+      font-family: var(--font-display);
+      font-size: 1.24rem;
+      font-weight: 700;
+      line-height: 1.15;
+    }
+
+    .score-card .lbl {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--ink-dim);
+      text-transform: uppercase;
+      margin-top: 0.2rem;
+    }
+
+    .score-arrow {
+      font-family: var(--font-mono);
+      font-size: 1.1rem;
+      color: var(--accent-cyber);
+      font-weight: 700;
+    }
+
+    .console-log {
+      margin: 0;
+      padding: 0.85rem 0.95rem;
+      background: rgba(2, 4, 10, 0.85);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      line-height: 1.68;
+      color: #d6e2f5;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+
+    .log-bad { color: #ff6b81; font-weight: 600; }
+    .log-ok { color: var(--accent-cyber); font-weight: 600; }
+    .log-soft { color: var(--accent-software); }
+    .log-dim { color: var(--ink-dim); }
+
+    .preview-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--ink-dim);
+    }
+
+    /* Before vs After Comparison Cards */
+    .ba-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.25rem;
+    }
+
+    .ba-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 1.45rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+      backdrop-filter: blur(10px);
+      transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .ba-card:hover {
+      transform: translateY(-2px);
+      background: var(--surface-hover);
+      border-color: rgba(0, 229, 255, 0.26);
+    }
+
+    .ba-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .ba-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.73rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent-software);
+    }
+
+    .ba-card h3 {
+      font-size: 1.18rem;
+      letter-spacing: -0.015em;
+    }
+
+    .ba-rows {
+      display: grid;
+      gap: 0.65rem;
+    }
+
+    .ba-row {
+      border-radius: var(--radius-sm);
+      padding: 0.8rem 0.95rem;
+      border: 1px solid var(--line);
+      font-size: 0.89rem;
+      line-height: 1.5;
+    }
+
+    .ba-row.is-before {
+      background: rgba(255, 77, 109, 0.06);
+      border-color: rgba(255, 77, 109, 0.22);
+      color: #f3c1cb;
+    }
+
+    .ba-row.is-after {
+      background: rgba(0, 255, 157, 0.06);
+      border-color: rgba(0, 255, 157, 0.25);
+      color: #d6fce9;
+    }
+
+    .ba-tag {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 0.3rem;
+    }
+
+    .ba-row.is-before .ba-tag { color: #ff8fa3; }
+    .ba-row.is-after .ba-tag { color: var(--accent-cyber); }
+
+    /* What is included / Layers */
+    .layers-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.15rem;
+    }
+
+    .layer-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 1.45rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      backdrop-filter: blur(10px);
+      transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .layer-card:hover {
+      transform: translateY(-2px);
+      background: var(--surface-hover);
+      border-color: rgba(0, 255, 157, 0.28);
+    }
+
+    .layer-card.is-wide {
+      grid-column: span 2;
+    }
+
+    .layer-num {
+      font-family: var(--font-mono);
+      font-size: 0.73rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent-cyber);
+    }
+
+    .layer-card h3 {
+      font-size: 1.12rem;
+      letter-spacing: -0.015em;
+    }
+
+    .layer-card p {
+      font-size: 0.93rem;
+      color: var(--ink-muted);
+      line-height: 1.58;
+    }
+
+    .layer-meta {
+      margin-top: auto;
+      padding-top: 0.45rem;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--accent-software);
+    }
+
+    /* Safety Guarantee / 4-step Flow */
+    .flow-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1.1rem;
+    }
+
+    .flow-step {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 1.35rem 1.3rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .flow-time {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--accent-cyber);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .flow-step h3 {
+      font-size: 1.04rem;
+      letter-spacing: -0.01em;
+    }
+
+    .flow-step p {
+      font-size: 0.89rem;
+      color: var(--ink-muted);
+      line-height: 1.55;
+    }
+
+    .safety-banner {
+      margin-top: 1.5rem;
+      padding: 1.15rem 1.4rem;
+      border-radius: var(--radius-md);
+      background: rgba(0, 255, 157, 0.06);
+      border: 1px solid rgba(0, 255, 157, 0.25);
+      font-size: 0.92rem;
+      color: var(--ink-muted);
+    }
+
+    .safety-banner strong { color: var(--ink); }
+
+    /* Sample Report Spotlight */
+    .sample-box {
+      background: rgba(11, 16, 28, 0.88);
+      border: 1px solid rgba(0, 255, 157, 0.28);
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.9fr);
+      gap: 1.75rem;
+      align-items: center;
+      backdrop-filter: blur(12px);
+    }
+
+    .sample-box h3 {
+      font-size: 1.45rem;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.65rem;
+    }
+
+    .sample-box p {
+      color: var(--ink-muted);
+      font-size: 0.96rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .sample-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .sample-stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.75rem;
+    }
+
+    .sample-stat {
+      background: rgba(2, 3, 6, 0.6);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 0.95rem 1rem;
+    }
+
+    .sample-stat strong {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      color: var(--ink);
+      line-height: 1.15;
+    }
+
+    .sample-stat span {
+      font-family: var(--font-mono);
+      font-size: 0.73rem;
+      color: var(--ink-muted);
+    }
+
+    /* Pricing Plans */
+    .plans-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.25rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .plan-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 1.7rem 1.55rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.95rem;
+      backdrop-filter: blur(12px);
+      transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .plan-card:hover {
+      transform: translateY(-2px);
+      background: var(--surface-hover);
+      border-color: rgba(245, 247, 252, 0.22);
+    }
+
+    .plan-card.is-featured {
+      border-color: rgba(0, 255, 157, 0.42);
+      background: rgba(12, 21, 30, 0.9);
+    }
+
+    .plan-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .plan-tier {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent-cyber);
+    }
+
+    .plan-sla {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--ink-dim);
+    }
+
+    .plan-card h3 {
+      font-size: 1.22rem;
+      line-height: 1.25;
+    }
+
+    .plan-price {
+      font-family: var(--font-display);
+      font-size: 1.85rem;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+      line-height: 1.2;
+    }
+
+    .plan-price span {
+      display: block;
+      margin-top: 0.2rem;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 400;
+      color: var(--ink-muted);
+    }
+
+    .plan-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.52rem;
+      color: var(--ink-muted);
+      font-size: 0.91rem;
+    }
+
+    .plan-list li {
+      position: relative;
+      padding-left: 1.15rem;
+    }
+
+    .plan-list li::before {
+      content: '—';
+      position: absolute;
+      left: 0;
+      color: var(--accent-cyber);
+      font-family: var(--font-mono);
+    }
+
+    .plan-list strong { color: var(--ink); }
+
+    .plan-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-top: auto;
+      padding-top: 0.65rem;
+    }
+
+    .plan-cta .btn {
+      font-size: 0.86rem;
+      padding: 0.64rem 1rem;
+    }
+
+    .commercial-meta {
+      display: grid;
+      gap: 0.5rem;
+      padding: 1.2rem 1.4rem;
+      background: rgba(11, 14, 24, 0.78);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+    }
+
+    .commercial-meta strong { color: var(--ink); }
+
+    /* FAQ */
+    .faq-list {
+      display: grid;
+      gap: 0.85rem;
+      max-width: 820px;
+    }
+
+    .faq-item {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 1.1rem 1.3rem;
+    }
+
+    .faq-item[open] {
+      border-color: rgba(0, 229, 255, 0.32);
+    }
+
+    .faq-item summary {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 1.02rem;
+      color: var(--ink);
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .faq-item summary::-webkit-details-marker { display: none; }
+
+    .faq-item summary::after {
+      content: '+';
+      font-family: var(--font-mono);
+      color: var(--accent-cyber);
+      font-size: 1.15rem;
+      flex-shrink: 0;
+    }
+
+    .faq-item[open] summary::after { content: '−'; }
+
+    .faq-item p {
+      margin-top: 0.75rem;
+      color: var(--ink-muted);
+      font-size: 0.94rem;
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: 1px solid var(--line);
+      padding: 2.5rem 0 3.2rem;
+      background: rgba(2, 3, 6, 0.92);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1.25rem;
+    }
+
+    .footer-meta {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--ink-dim);
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    @media (max-width: 960px) {
+      .hero-grid,
+      .sample-box,
+      .ba-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .layers-grid,
+      .plans-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .layer-card.is-wide { grid-column: span 2; }
+
+      .flow-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .header-nav { display: none; }
+    }
+
+    @media (max-width: 680px) {
+      .layers-grid,
+      .plans-grid,
+      .flow-grid,
+      .sample-stats {
+        grid-template-columns: 1fr;
+      }
+
+      .layer-card.is-wide { grid-column: span 1; }
+      .hero { padding: 3rem 0 2.75rem; }
+      .section { padding: 3.25rem 0; }
+      .sample-box { padding: 1.4rem; }
+      .btn { white-space: normal; }
+      .header-left { width: 100%; justify-content: space-between; gap: 0.75rem; }
+      .back-link { font-size: 0.76rem; }
+      .back-link .back-full { display: none; }
+      .back-link .back-short { display: inline; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .btn, .ba-card, .layer-card, .plan-card { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="header-left">
+        <a href="../index.html#auditorias" class="brand" aria-label="Miguel Tejada — Volver a Auditorías">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <span>MIGUEL TEJADA</span>
+          <span class="brand-tld">.dev</span>
+        </a>
+        <a href="../index.html#auditorias" class="back-link"><span class="back-full">← migueltejada.dev#auditorias</span><span class="back-short">← #auditorias</span></a>
+      </div>
+
+      <nav class="header-nav" aria-label="Secciones de esta página">
+        <a href="#antes-despues">Antes vs. Después</a>
+        <a href="#que-incluye">Qué incluye</a>
+        <a href="#garantia">Garantía</a>
+        <a href="#muestra">Muestra</a>
+        <a href="#planes">Planes</a>
+        <a
+          href="https://wa.me/5493547604733?text=Hola%20Miguel%2C%20quiero%20consultar%20por%20el%20Pack%20de%20Remediaci%C3%B3n%20%26%20Hardening%20Llave%20en%20Mano."
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-primary btn-sm"
+        >
+          Coordinar ↗
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero" id="inicio">
+      <div class="container hero-grid">
+        <div>
+          <p class="section-kicker">PACK DE REMEDIACIÓN &amp; HARDENING LLAVE EN MANO · 48–72 HS</p>
+          <h1>Del reporte PDF a producción segura en 48–72 hs.</h1>
+          <p class="hero-lead">
+            ¿Recibiste una auditoría <strong>GENDO</strong> o tenés un <strong>VPS, web o e-commerce en producción</strong>
+            con hallazgos abiertos? Aplico las <strong>correcciones reales sin romper nada</strong> — con backup previo obligatorio,
+            plan de rollback y <strong>Certificado Antes vs. Después</strong> verificado.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#planes" class="btn btn-primary" id="btn-hero-planes">Ver packs (desde USD 120) ↓</a>
+            <a
+              href="../assets/hardening-before-after-sample.html"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-secondary"
+              id="btn-hero-sample"
+            >
+              Ver muestra Antes vs. Después ↗
+            </a>
+            <a
+              href="https://wa.me/5493547604733?text=Hola%20Miguel%2C%20quiero%20consultar%20por%20el%20Pack%20de%20Remediaci%C3%B3n%20%26%20Hardening%20Llave%20en%20Mano."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-ghost"
+            >
+              Consultar por WhatsApp ↗
+            </a>
+          </div>
+
+          <div class="hero-proof">
+            <span><strong>Entrega:</strong> 48–72 hs hábiles</span>
+            <span><strong>Downtime objetivo:</strong> 0 min (dry-run + rollback)</span>
+            <span><strong>Validación:</strong> Re-test GENDO incluido</span>
+          </div>
+        </div>
+
+        <aside class="hardening-preview" aria-label="Resumen visual de evolución Antes vs. Después con GENDO">
+          <div class="preview-bar">
+            <span>GENDO RE-TEST · post-2026-041</span>
+            <span class="status-chip">VERIFIED PASS · 0 HIGH</span>
+          </div>
+          <div class="preview-body">
+            <div class="score-compare">
+              <div class="score-card">
+                <div class="val" style="color:#ff6b81">D · 38/100</div>
+                <div class="lbl">Antes (Baseline)</div>
+              </div>
+              <div class="score-arrow" aria-hidden="true">→</div>
+              <div class="score-card is-after">
+                <div class="val" style="color:#00ff9d">A+ · 96/100</div>
+                <div class="lbl">Después (Hardened)</div>
+              </div>
+            </div>
+
+            <pre class="console-log"><span class="log-bad">[-]</span> Headers OWASP: 0/7  → <span class="log-ok">[✓]</span> 7/7 (CSP, HSTS, XFO, nosniff)
+<span class="log-bad">[-]</span> TLS 1.0 + Flexible  → <span class="log-ok">[✓]</span> TLS 1.3 + Full (Strict)
+<span class="log-bad">[-]</span> SPF +all / No DMARC → <span class="log-ok">[✓]</span> SPF -all · DKIM · DMARC · CAA
+<span class="log-bad">[-]</span> Root SSH / DB 5432  → <span class="log-ok">[✓]</span> Key-only · UFW · Fail2ban
+<span class="log-dim">────────────────────────────────────────────────────────</span>
+<span class="log-soft">✓</span> Backup Snapshot #88412 + rollback.sh verificado
+<span class="log-ok">✓</span> Smoke tests (checkout, login, webhooks, mail): OK</pre>
+
+            <div class="preview-foot">
+              <span>Nginx · Cloudflare · Ubuntu VPS · Django / WP</span>
+              <a href="../assets/hardening-before-after-sample.html" target="_blank" rel="noopener noreferrer" style="color:var(--accent-cyber)">
+                Abrir certificado completo ↗
+              </a>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Comparativa visual Antes vs. Después -->
+    <section class="section section-alt" id="antes-despues">
+      <div class="container">
+        <p class="section-kicker">01 / COMPARATIVA VISUAL ANTES VS. DESPUÉS</p>
+        <h2 class="section-title">Qué cambia realmente en tu infraestructura en producción.</h2>
+        <p class="section-sub">
+          Nada de consejos genéricos ni PDFs que nadie tiene tiempo de implementar. Endurezco los 4 frentes donde nacen la
+          mayoría de los incidentes web, de correo y de servidores VPS.
+        </p>
+
+        <div class="ba-grid">
+          <article class="ba-card">
+            <div class="ba-head">
+              <span class="ba-kicker">FRENTE 01 · WEB &amp; COOKIES</span>
+              <code>Nginx / Apache / App</code>
+            </div>
+            <h3>Headers HTTP OWASP &amp; Cookies Seguras</h3>
+            <div class="ba-rows">
+              <div class="ba-row is-before">
+                <span class="ba-tag">ANTES (EXPUESTO)</span><br>
+                Sin CSP, sin <code>X-Frame-Options</code> ni <code>nosniff</code>; banners <code>Server: nginx/1.18</code> visibles;
+                cookies de sesión sin <code>HttpOnly</code>, <code>Secure</code> ni <code>SameSite</code>; archivos <code>/.env</code> o backups accesibles.
+              </div>
+              <div class="ba-row is-after">
+                <span class="ba-tag">DESPUÉS (ENDURECIDO)</span><br>
+                7/7 cabeceras OWASP con flag <code>always</code>, CSP calibrada sin romper pasarelas ni analytics, <code>server_tokens off</code>,
+                cookies endurecidas, bloqueo de dotfiles y rate-limiting en <code>/login</code> y <code>/admin</code>.
+              </div>
+            </div>
+          </article>
+
+          <article class="ba-card">
+            <div class="ba-head">
+              <span class="ba-kicker">FRENTE 02 · CIFRADO &amp; BORDE</span>
+              <code>TLS 1.3 · HSTS · Cloudflare</code>
+            </div>
+            <h3>TLS Moderno, HSTS &amp; WAF Cloudflare</h3>
+            <div class="ba-rows">
+              <div class="ba-row is-before">
+                <span class="ba-tag">ANTES (EXPUESTO)</span><br>
+                Protocolos TLS 1.0/1.1 heredados, Cloudflare en modo <em>Flexible</em> (tráfico sin cifrar al origen), sin HSTS
+                y panel <code>/admin</code> o <code>/wp-login.php</code> abierto a bots de fuerza bruta.
+              </div>
+              <div class="ba-row is-after">
+                <span class="ba-tag">DESPUÉS (ENDURECIDO)</span><br>
+                TLS 1.2/1.3 exclusivo, Cloudflare <strong>Full (Strict)</strong> con Origin CA, HSTS progresivo a 1 año,
+                reglas WAF + protección de <code>/admin</code> (Managed Challenge o Zero Trust OTP) y origen cerrado a IPs de Cloudflare.
+              </div>
+            </div>
+          </article>
+
+          <article class="ba-card">
+            <div class="ba-head">
+              <span class="ba-kicker">FRENTE 03 · EMAIL &amp; DNS</span>
+              <code>SPF · DKIM · DMARC · CAA</code>
+            </div>
+            <h3>Anti-Spoofing de Correo &amp; Emisión TLS</h3>
+            <div class="ba-rows">
+              <div class="ba-row is-before">
+                <span class="ba-tag">ANTES (EXPUESTO)</span><br>
+                Sin SPF o con <code>+all</code>, sin firma DKIM verificada, sin registro <code>_dmarc</code> ni <code>CAA</code>:
+                cualquiera puede suplantar tu dominio para phishing y tus correos legítimos caen en Spam.
+              </div>
+              <div class="ba-row is-after">
+                <span class="ba-tag">DESPUÉS (ENDURECIDO)</span><br>
+                Registro único SPF limpio (<code>-all</code>), DKIM 2048-bit activo, DMARC progresivo
+                (<code>p=none</code> → <code>quarantine</code> → <code>reject</code>) sin perder emails legítimos y <code>CAA</code> verificado vía <code>dig</code>.
+              </div>
+            </div>
+          </article>
+
+          <article class="ba-card">
+            <div class="ba-head">
+              <span class="ba-kicker">FRENTE 04 · SERVIDOR LINUX</span>
+              <code>Ubuntu · SSH · UFW · Fail2ban</code>
+            </div>
+            <h3>SSH, Firewall UFW, Fail2ban &amp; Backups</h3>
+            <div class="ba-rows">
+              <div class="ba-row is-before">
+                <span class="ba-tag">ANTES (EXPUESTO)</span><br>
+                Login SSH como <code>root</code> con contraseña, firewall inactivo, bases de datos (<code>5432</code>/<code>3306</code>/<code>6379</code>)
+                escuchando en <code>0.0.0.0</code>, <code>.env</code> con permisos laxos y sin backups probados.
+              </div>
+              <div class="ba-row is-after">
+                <span class="ba-tag">DESPUÉS (ENDURECIDO)</span><br>
+                SSH solo por clave pública (<code>PermitRootLogin no</code>), UFW <em>deny incoming</em>, Fail2ban activo,
+                <code>unattended-upgrades</code>, <code>.env</code> <code>600</code>, DB aislada en <code>127.0.0.1</code> y backups automáticos con prueba de restore.
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Qué incluye cada capa -->
+    <section class="section" id="que-incluye">
+      <div class="container">
+        <p class="section-kicker">02 / QUÉ INCLUYE EL KIT APLICADO</p>
+        <h2 class="section-title">Hardening real con configuraciones limpias, auditables y tuyas.</h2>
+        <p class="section-sub">
+          Todo queda documentado en tu propia infraestructura (cero agentes propietarios ni suscripciones obligatorias).
+          Basado en patrones productivos reales como el endurecimiento <em>fail-closed</em> de <code>tienda-base</code>.
+        </p>
+
+        <div class="layers-grid">
+          <article class="layer-card">
+            <span class="layer-num">CAPA 01 · NGINX / APACHE</span>
+            <h3>Snippet OWASP, Cookies &amp; Rate-Limit</h3>
+            <p>
+              Configuración limpia en <code>snippets/</code> validada con <code>nginx -t</code>: CSP segura, HSTS,
+              <code>X-Frame-Options</code>, <code>nosniff</code>, <code>Permissions-Policy</code>, cookies <code>HttpOnly/Secure/SameSite</code>,
+              bloqueo de <code>.env</code>/<code>.git</code> y limitación de requests.
+            </p>
+            <span class="layer-meta">Validación previa con nginx -t · 0 downtime</span>
+          </article>
+
+          <article class="layer-card">
+            <span class="layer-num">CAPA 02 · EMAIL &amp; DNS</span>
+            <h3>SPF, DKIM, DMARC Progresivo &amp; CAA</h3>
+            <p>
+              Inventario completo de remitentes (Google Workspace, M365, Zoho, Resend, SendGrid, SMTP) para publicar registros
+              verificados con <code>dig</code> y escalar DMARC sin mandar facturas ni notificaciones a spam.
+            </p>
+            <span class="layer-meta">p=none → p=quarantine → p=reject</span>
+          </article>
+
+          <article class="layer-card">
+            <span class="layer-num">CAPA 03 · CLOUDFLARE EDGE</span>
+            <h3>SSL Strict, WAF &amp; Blindaje de <code>/admin</code></h3>
+            <p>
+              Paso seguro a <code>Full (Strict)</code>, reglas WAF anti-escaneo, Bot Fight Mode calibrado para no romper webhooks
+              (Mercado Pago / Stripe), protección de <code>/admin</code> o <code>/wp-login.php</code> y cierre del origen.
+            </p>
+            <span class="layer-meta">Free / Pro · Zero Trust Access opcional</span>
+          </article>
+
+          <article class="layer-card">
+            <span class="layer-num">CAPA 04 · UBUNTU VPS &amp; APP</span>
+            <h3>SSH, UFW, Fail2ban &amp; Fail-Closed AppSec</h3>
+            <p>
+              Ejecución guiada desde <code>--dry-run</code>: SSH solo por clave, UFW mínimo privilegio, Fail2ban, parches
+              automáticos sin reinicios sorpresivos, permisos <code>600</code> en <code>.env</code>, Django <code>check --deploy</code>
+              y backups con prueba real de restore.
+            </p>
+            <span class="layer-meta">Ubuntu 22.04 / 24.04 · Django / WP / Node</span>
+          </article>
+
+          <article class="layer-card is-wide">
+            <span class="layer-num">CAPA 05 · RE-TEST CERTIFICADO GENDO</span>
+            <h3>Validación post-fix + Certificado Ejecutivo Antes vs. Después</h3>
+            <p>
+              Al cerrar la ventana de mantenimiento corro pruebas funcionales (home, login, formularios, checkout, webhooks y correo)
+              más un <strong>re-test completo con GENDO</strong> para confirmar en vivo el cierre de hallazgos. Recibís un
+              <strong>Certificado Antes vs. Después (HTML/PDF)</strong> con evidencias reales de <code>curl</code> y <code>dig</code> listo para compartir con clientes, socios o auditorías.
+            </p>
+            <span class="layer-meta">Evidencia verificable · Cierre con revocación de accesos</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Garantía de trabajo seguro -->
+    <section class="section section-alt" id="garantia">
+      <div class="container">
+        <p class="section-kicker">03 / GARANTÍA DE TRABAJO SEGURO</p>
+        <h2 class="section-title">Cómo aplicamos cambios en producción sin romper nada.</h2>
+        <p class="section-sub">
+          El mayor miedo al endurecer un servidor en producción es tirar la web, bloquear un webhook de pagos o quedarse afuera del SSH.
+          Nuestro protocolo elimina la improvisación paso a paso.
+        </p>
+
+        <div class="flow-grid">
+          <article class="flow-step">
+            <span class="flow-time">PASO 01 · PRE-FLIGHT</span>
+            <h3>Autorización &amp; Backup Obligatorio</h3>
+            <p>
+              Confirmamos alcance escrito (RoE), registramos un <strong>snapshot completo del VPS</strong> y respaldamos DB,
+              configs Nginx/SSH y zona DNS antes de tocar una sola línea.
+            </p>
+          </article>
+
+          <article class="flow-step">
+            <span class="flow-time">PASO 02 · SIMULACIÓN</span>
+            <h3>Dry-Run &amp; Validación Sintáctica</h3>
+            <p>
+              Corremos primero <code>--dry-run</code>, validamos <code>nginx -t</code> y <code>sshd -t</code>, verificamos
+              <code>authorized_keys</code> en una segunda sesión SSH y calibramos CSP/DMARC de forma gradual.
+            </p>
+          </article>
+
+          <article class="flow-step">
+            <span class="flow-time">PASO 03 · VENTANA SEGURA</span>
+            <h3>Ejecución con Rollback &lt;5 min</h3>
+            <p>
+              Aplicamos los cambios en ventana acordada de bajo tráfico generando automáticamente un script
+              <code>rollback.sh</code> para revertir al instante ante cualquier imprevisto.
+            </p>
+          </article>
+
+          <article class="flow-step">
+            <span class="flow-time">PASO 04 · CIERRE</span>
+            <h3>Smoke Tests, Re-test &amp; Revocación</h3>
+            <p>
+              Probamos flujos críticos (login, checkout, webhooks, emails), ejecutamos el re-test <strong>GENDO</strong>,
+              entregamos el certificado y revocamos todos los accesos temporales.
+            </p>
+          </article>
+        </div>
+
+        <div class="safety-banner">
+          <strong>Compromiso Cero Sorpresas:</strong> nunca desactivamos contraseñas SSH sin comprobar login con tu clave en una
+          terminal nueva, nunca habilitamos UFW sin permitir antes el puerto SSH activo y nunca pasamos DMARC a <code>p=reject</code>
+          sin inventariar tus remitentes legítimos.
+        </div>
+      </div>
+    </section>
+
+    <!-- Muestra Antes vs. Después -->
+    <section class="section" id="muestra">
+      <div class="container">
+        <div class="sample-box">
+          <div>
+            <p class="section-kicker">04 / MUESTRA REAL DEL ENTREGABLE</p>
+            <h3>Mirá el Certificado "Antes vs. Después" que recibís al finalizar.</h3>
+            <p>
+              Este reporte muestra una remediación completa sobre un e-commerce en Ubuntu + Nginx + Django + Cloudflare:
+              evolución de calificación <strong>D (38/100) → A+ (96/100)</strong>, matriz de controles, salidas reales de
+              <code>curl -sI</code> y <code>dig</code>, checkpoint de backup/rollback y validación post-fix <strong>GENDO</strong>.
+            </p>
+            <div class="sample-actions">
+              <a
+                href="../assets/hardening-before-after-sample.html"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-primary"
+                id="btn-open-hardening-sample"
+              >
+                Abrir muestra Antes vs. Después (HTML/PDF) ↗
+              </a>
+              <a href="../casos/gendo.html" class="btn btn-ghost">
+                Ver motor GENDO ↗
+              </a>
+            </div>
+          </div>
+
+          <div class="sample-stats">
+            <div class="sample-stat">
+              <strong style="color:#00ff9d">D → A+</strong>
+              <span>+58 pts de postura verificada</span>
+            </div>
+            <div class="sample-stat">
+              <strong style="color:#00ff9d">8 → 0</strong>
+              <span>Hallazgos HIGH &amp; MEDIUM</span>
+            </div>
+            <div class="sample-stat">
+              <strong style="color:#00e5ff">7 / 7</strong>
+              <span>Headers OWASP + Cookies</span>
+            </div>
+            <div class="sample-stat">
+              <strong>0 min</strong>
+              <span>Downtime · Rollback &lt;5 min</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Planes -->
+    <section class="section section-alt" id="planes">
+      <div class="container">
+        <p class="section-kicker">05 / PACKS CERRADOS</p>
+        <h2 class="section-title">Elegí el alcance exacto para tu sitio o VPS.</h2>
+        <p class="section-sub">
+          Precio fijo, entrega en 48–72 hs hábiles y respaldo garantizado. Si todavía no tenés diagnóstico previo,
+          podés ver los planes de auditoría inicial en
+          <a href="../index.html#auditorias" style="color:var(--accent-cyber);text-decoration:underline">migueltejada.dev#auditorias</a>.
+        </p>
+
+        <div class="plans-grid">
+          <!-- Pack 1 -->
+          <article class="plan-card" id="pack-web-email">
+            <div class="plan-top">
+              <span class="plan-tier">PACK 01 · WEB &amp; EMAIL</span>
+              <span class="plan-sla">Entrega 24–48 hs</span>
+            </div>
+            <h3>Web &amp; Email Hardening</h3>
+            <p class="plan-price">USD 120 <span>/ pago único · 1 dominio</span></p>
+            <ul class="plan-list">
+              <li><strong>Headers HTTP OWASP</strong> en Nginx/Apache/Cloudflare (CSP segura, HSTS, XFO, nosniff, Permissions-Policy) y ocultamiento de versión.</li>
+              <li><strong>Cookies seguras</strong> (<code>HttpOnly</code>, <code>Secure</code>, <code>SameSite</code>) + TLS 1.2/1.3 y SSL <code>Full (Strict)</code>.</li>
+              <li><strong>Anti-spoofing de correo:</strong> <code>SPF</code> limpio, <code>DKIM</code>, <code>DMARC</code> progresivo y <code>CAA</code> verificados con <code>dig</code>.</li>
+              <li>Reglas básicas WAF / bloqueo de <code>.env</code>, <code>.git</code> y protección de <code>/admin</code> o <code>/wp-login.php</code> + <strong>Certificado Antes vs. Después</strong>.</li>
+            </ul>
+            <div class="plan-cta">
+              <a
+                href="https://wa.me/5493547604733?text=Hola%20Miguel%2C%20quiero%20contratar%20el%20Pack%20Web%20%26%20Email%20Hardening%20(USD%20120)."
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-primary"
+                id="cta-wa-web-email"
+              >
+                Pedir por WhatsApp ↗
+              </a>
+              <a
+                href="mailto:migueltejada.86.arg@gmail.com?subject=Consulta%20Pack%20Web%20%26%20Email%20Hardening%20(USD%20120)"
+                class="btn btn-ghost"
+                id="cta-email-web-email"
+              >
+                Email
+              </a>
+            </div>
+          </article>
+
+          <!-- Pack 2 -->
+          <article class="plan-card is-featured" id="pack-vps-full">
+            <div class="plan-top">
+              <span class="plan-tier">PACK 02 · RECOMENDADO</span>
+              <span class="plan-sla">Entrega 48–72 hs</span>
+            </div>
+            <h3>VPS + Web + Email Full Hardening</h3>
+            <p class="plan-price">USD 220–250 <span>/ pago único · 1 VPS + dominio</span></p>
+            <ul class="plan-list">
+              <li><strong>Todo lo del Pack Web &amp; Email</strong> (Headers OWASP, TLS 1.3, Cloudflare WAF, SPF/DKIM/DMARC/CAA).</li>
+              <li><strong>Hardening Ubuntu VPS:</strong> SSH solo por clave sin root, firewall <strong>UFW</strong> mínimo privilegio, <strong>Fail2ban</strong> y <code>unattended-upgrades</code>.</li>
+              <li>Permisos estrictos (<code>.env</code> <code>600</code>, DB en <code>127.0.0.1</code>), hardening app <em>fail-closed</em> (Django/WordPress/Node) y <strong>backups con prueba de restore</strong>.</li>
+              <li><strong>Re-test GENDO incluido</strong> + <strong>Certificado Antes vs. Después</strong> + script <code>rollback.sh</code> verificado.</li>
+            </ul>
+            <div class="plan-cta">
+              <a
+                href="https://wa.me/5493547604733?text=Hola%20Miguel%2C%20quiero%20contratar%20el%20Pack%20VPS%20%2B%20Web%20%2B%20Email%20Full%20Hardening%20(USD%20220-250)."
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-primary"
+                id="cta-wa-vps-full"
+              >
+                Pedir por WhatsApp ↗
+              </a>
+              <a
+                href="mailto:migueltejada.86.arg@gmail.com?subject=Consulta%20Pack%20VPS%20%2B%20Web%20%2B%20Email%20Full%20Hardening%20(USD%20220-250)"
+                class="btn btn-ghost"
+                id="cta-email-vps-full"
+              >
+                Email
+              </a>
+            </div>
+          </article>
+
+          <!-- Pack 3 -->
+          <article class="plan-card" id="pack-gendo-upsell">
+            <div class="plan-top">
+              <span class="plan-tier">UPSELL CLIENTES GENDO · ~20% OFF</span>
+              <span class="plan-sla">Entrega 48–72 hs</span>
+            </div>
+            <h3>Remediación + Re-test Certificado GENDO</h3>
+            <p class="plan-price">USD 95–185 <span>/ con auditoría GENDO previa</span></p>
+            <ul class="plan-list">
+              <li>Precio preferencial exclusivo para clientes que ya hicieron <strong>Auditoría Básica o Estándar GENDO</strong> (<code>USD 95</code> Web/Email · <code>USD 185</code> Full VPS).</li>
+              <li>Remediación directa de los hallazgos priorizados en tu reporte PDF GENDO sin repetir relevamiento.</li>
+              <li>Corrida completa de <strong>re-test GENDO post-fix</strong> y emisión del <strong>Certificado Antes vs. Después (HTML/PDF)</strong>.</li>
+              <li><strong>7 días de soporte post-implementación</strong> (incluye ajuste fino de CSP y promoción de DMARC a <code>quarantine</code>/<code>reject</code>).</li>
+            </ul>
+            <div class="plan-cta">
+              <a
+                href="https://wa.me/5493547604733?text=Hola%20Miguel%2C%20ya%20tengo%20auditor%C3%ADa%20GENDO%20y%20quiero%20sumar%20el%20Pack%20de%20Remediaci%C3%B3n%20%2B%20Re-test%20Certificado."
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-primary"
+                id="cta-wa-upsell"
+              >
+                Aplicar descuento ↗
+              </a>
+              <a
+                href="mailto:migueltejada.86.arg@gmail.com?subject=Consulta%20Upsell%20Remediaci%C3%B3n%20%2B%20Re-test%20GENDO"
+                class="btn btn-ghost"
+                id="cta-email-upsell"
+              >
+                Email
+              </a>
+            </div>
+          </article>
+        </div>
+
+        <div class="commercial-meta">
+          <p>
+            <strong>Medios de pago:</strong> Argentina (Transferencia CBU/Alias, Mercado Pago, Factura C) · Exterior (Wise, Payoneer, SWIFT / Factura E, USDC o escrow vía Upwork/Fiverr).
+          </p>
+          <p>
+            <strong>Contratación &amp; Alcance Seguro:</strong> 50% al confirmar ventana y backup previo + 50% al entregar el Certificado Antes vs. Después en verde.
+            <strong>Autorización escrita (RoE) y NDA incluidos</strong>, accesos temporales de mínimo privilegio y revocación total al cierre.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section" id="faq">
+      <div class="container">
+        <p class="section-kicker">06 / PREGUNTAS FRECUENTES</p>
+        <h2 class="section-title">Dudas habituales antes de tocar un servidor en producción.</h2>
+
+        <div class="faq-list" style="margin-top:1.75rem">
+          <details class="faq-item" open>
+            <summary>¿Hay riesgo de que se caiga mi tienda, checkout o correos durante el hardening?</summary>
+            <p>
+              El proceso está diseñado específicamente para evitarlo: confirmamos backup/snapshot previo, validamos sintaxis antes de
+              recargar (<code>nginx -t</code>, <code>sshd -t</code>, <code>--dry-run</code>), aplicamos DMARC y CSP de forma progresiva
+              para respetar tus remitentes y pasarelas (Mercado Pago, Stripe, Google Fonts/Analytics), y conservamos un script de rollback
+              inmediato (&lt;5 min).
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary>¿Qué pasa si mi sitio está en hosting compartido o WordPress gestionado y no tengo VPS?</summary>
+            <p>
+              En ese caso corresponde el <strong>Pack 1 — Web &amp; Email Hardening (USD 120)</strong>. Endurecemos todo desde
+              <strong>Cloudflare</strong> (SSL Strict, HSTS, WAF, Response Headers, protección de <code>/wp-login.php</code>) y tu panel
+              DNS (<code>SPF</code>, <code>DKIM</code>, <code>DMARC</code>, <code>CAA</code>) sin necesidad de acceso root al servidor.
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary>¿Necesito haber hecho una auditoría GENDO antes para contratar el Pack?</summary>
+            <p>
+              No es obligatorio. Podés contratar directamente el Pack 1 (USD 120) o el Pack 2 (USD 220–250) para cualquier sitio o VPS
+              en producción. Si ya hiciste una auditoría GENDO conmigo, accedés al <strong>Pack 3 con ~20% de descuento</strong>.
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary>¿Cómo manejan mis credenciales y accesos durante el trabajo?</summary>
+            <p>
+              Trabajamos bajo autorización escrita (RoE) y NDA usando acceso temporal de mínimo privilegio (clave SSH temporal o usuario
+              delegado en Cloudflare/DNS). Al cerrar las pruebas funcionales y entregar el Certificado Antes vs. Después, te guío para
+              revocar todos los accesos temporales.
+            </p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <a href="../index.html#auditorias" class="back-link">← Volver a migueltejada.dev#auditorias</a>
+        <p class="footer-meta" style="margin-top:0.4rem">
+          Miguel Ángel Tejada · AppSec &amp; Software Engineering · migueltejada.86.arg@gmail.com
+        </p>
+      </div>
+      <div class="footer-links">
+        <a href="../assets/hardening-before-after-sample.html" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm">Muestra Antes vs. Después ↗</a>
+        <a href="https://wa.me/5493547604733?text=Hola%20Miguel%2C%20quiero%20consultar%20por%20el%20Pack%20de%20Remediaci%C3%B3n%20%26%20Hardening%20Llave%20en%20Mano." target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">WhatsApp ↗</a>
+        <a href="mailto:migueltejada.86.arg@gmail.com?subject=Consulta%20Pack%20de%20Remediaci%C3%B3n%20%26%20Hardening" class="btn btn-ghost btn-sm">Email</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

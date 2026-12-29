@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Certificado de Remediación &amp; Hardening — Antes vs. Después (Muestra GENDO) | Miguel Tejada</title>
+  <meta name="description" content="Muestra real del Certificado de Remediación y Hardening Antes vs. Después con verificación post-fix GENDO: HTTP Headers, TLS 1.3, HSTS, SPF/DKIM/DMARC/CAA, SSH, UFW y Fail2ban." />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --dim: #64748b;
+      --border: #e2e8f0;
+      --ok: #15803d;
+      --ok-bg: #f0fdf4;
+      --ok-border: #bbf7d0;
+      --bad: #dc2626;
+      --bad-bg: #fef2f2;
+      --bad-border: #fecaca;
+      --warn: #b45309;
+      --warn-bg: #fffbeb;
+      --brand: #0ea5e9;
+      --cyber: #10b981;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      margin: 0;
+      padding: 28px 20px 44px;
+      line-height: 1.55;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .topbar a {
+      color: #0369a1;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .topbar a:hover { text-decoration: underline; }
+
+    .print-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .print-btn:hover { background: #f1f5f9; }
+
+    header.cert-header {
+      background: linear-gradient(135deg, #0b1120 0%, #162238 100%);
+      color: #ffffff;
+      padding: 28px 30px;
+      border-radius: 14px;
+      margin-bottom: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .cert-brand {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: #34d399;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    header.cert-header h1 {
+      margin: 0 0 6px;
+      font-size: 23px;
+      letter-spacing: -0.02em;
+    }
+
+    .cert-sub {
+      color: #cbd5e1;
+      font-size: 13px;
+    }
+
+    .cert-sub code {
+      background: rgba(255, 255, 255, 0.12);
+      color: #7dd3fc;
+      padding: 2px 6px;
+      border-radius: 5px;
+      font-size: 12px;
+    }
+
+    .grade-transition {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .grade-pill {
+      width: 72px;
+      height: 68px;
+      border-radius: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .grade-pill.before {
+      background: rgba(220, 38, 38, 0.22);
+      border: 1px solid rgba(248, 113, 113, 0.55);
+      color: #fecaca;
+    }
+
+    .grade-pill.after {
+      background: #15803d;
+      border: 1px solid #4ade80;
+      color: #ffffff;
+      box-shadow: 0 6px 20px rgba(21, 128, 61, 0.35);
+    }
+
+    .grade-pill .g {
+      font-size: 24px;
+      font-weight: 800;
+      line-height: 1.05;
+    }
+
+    .grade-pill .s {
+      font-size: 11px;
+      opacity: 0.92;
+    }
+
+    .grade-arrow {
+      font-size: 20px;
+      font-weight: 700;
+      color: #34d399;
+    }
+
+    .verified-stamp {
+      background: rgba(16, 185, 129, 0.16);
+      border: 1px solid rgba(52, 211, 153, 0.48);
+      color: #a7f3d0;
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      line-height: 1.35;
+    }
+
+    /* Meta strip */
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .meta-item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 14px;
+    }
+
+    .meta-item .lbl {
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--dim);
+      font-weight: 700;
+    }
+
+    .meta-item .val {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+      margin-top: 3px;
+      word-break: break-word;
+    }
+
+    /* KPIs */
+    .kpis {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    .kpi {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 13px 10px;
+      text-align: center;
+    }
+
+    .kpi .num {
+      font-size: 21px;
+      font-weight: 800;
+      line-height: 1.15;
+    }
+
+    .kpi .lbl {
+      font-size: 11px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-top: 4px;
+    }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px 22px;
+      margin-bottom: 20px;
+      page-break-inside: avoid;
+    }
+
+    .panel h2 {
+      margin: 0 0 6px;
+      font-size: 17px;
+      letter-spacing: -0.01em;
+    }
+
+    .panel-sub {
+      margin: 0 0 14px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 10px 11px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th {
+      background: #f1f5f9;
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #334155;
+    }
+
+    tr:last-child td { border-bottom: 0; }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .badge-fail {
+      background: var(--bad-bg);
+      color: var(--bad);
+      border: 1px solid var(--bad-border);
+    }
+
+    .badge-warn {
+      background: var(--warn-bg);
+      color: var(--warn);
+      border: 1px solid #fde68a;
+    }
+
+    .badge-pass {
+      background: var(--ok-bg);
+      color: var(--ok);
+      border: 1px solid var(--ok-border);
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12px;
+      background: #f1f5f9;
+      padding: 1px 5px;
+      border-radius: 4px;
+      color: #0f172a;
+    }
+
+    /* Evidence side-by-side */
+    .diff-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 12px;
+    }
+
+    .diff-box {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .diff-head {
+      padding: 8px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .diff-head.before {
+      background: var(--bad-bg);
+      color: #991b1b;
+      border-bottom: 1px solid var(--bad-border);
+    }
+
+    .diff-head.after {
+      background: var(--ok-bg);
+      color: #166534;
+      border-bottom: 1px solid var(--ok-border);
+    }
+
+    pre {
+      margin: 0;
+      padding: 12px 14px;
+      flex: 1;
+      background: #0f172a;
+      color: #e2e8f0;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 11.5px;
+      line-height: 1.55;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .hl-bad { color: #fca5a5; }
+    .hl-ok { color: #6ee7b7; }
+    .hl-dim { color: #94a3b8; }
+
+    /* Safety & Signoff */
+    .safety-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .safety-card {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 13px;
+    }
+
+    .safety-card strong {
+      display: block;
+      margin-bottom: 4px;
+      color: var(--ink);
+    }
+
+    .safety-card span {
+      color: var(--muted);
+    }
+
+    footer {
+      text-align: center;
+      color: var(--dim);
+      font-size: 12px;
+      margin-top: 26px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    footer a {
+      color: #0369a1;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    @media (max-width: 820px) {
+      .meta-grid, .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .diff-grid, .safety-grid { grid-template-columns: 1fr; }
+    }
+
+    @media print {
+      body { background: #fff; padding: 0; }
+      .topbar { display: none; }
+      header.cert-header, .grade-pill, .badge, pre {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="topbar">
+      <span>← <a href="../seguridad/hardening.html">Volver al Pack de Remediación &amp; Hardening</a> · <a href="../index.html#auditorias">migueltejada.dev</a></span>
+      <button type="button" class="print-btn" onclick="window.print()">Imprimir / Guardar PDF</button>
+    </div>
+
+    <header class="cert-header">
+      <div>
+        <div class="cert-brand">Miguel Tejada AppSec · Certificado de Remediación &amp; Hardening (Muestra)</div>
+        <h1>Informe Antes vs. Después — Verificación Post-Fix GENDO</h1>
+        <div class="cert-sub">
+          Cliente muestra: <strong>Tienda Norte E-Commerce (Demo Anonimizada)</strong> · Dominio: <code>tiendanorte-demo.com</code> · Stack: <code>Ubuntu 24.04 · Nginx · Django · Cloudflare</code>
+        </div>
+      </div>
+
+      <div class="grade-transition" aria-label="Evolución de calificación de D a A+">
+        <div class="grade-pill before">
+          <div class="g">D</div>
+          <div class="s">38/100</div>
+        </div>
+        <div class="grade-arrow" aria-hidden="true">→</div>
+        <div class="grade-pill after">
+          <div class="g">A+</div>
+          <div class="s">96/100</div>
+        </div>
+        <div class="verified-stamp">
+          GENDO RE-TEST<br />VERIFIED PASS
+        </div>
+      </div>
+    </header>
+
+    <section class="meta-grid" aria-label="Metadatos de autorización y seguridad operativa">
+      <div class="meta-item">
+        <div class="lbl">Pack Ejecutado</div>
+        <div class="val">VPS + Web + Email Full Hardening + Re-test GENDO</div>
+      </div>
+      <div class="meta-item">
+        <div class="lbl">Ventana &amp; Downtime</div>
+        <div class="val">2026-12-28 22:00–23:10 UTC-3 · 0 min downtime</div>
+      </div>
+      <div class="meta-item">
+        <div class="lbl">Misiones GENDO</div>
+        <div class="val"><code>pre-2026-041</code> → <code>post-2026-041</code></div>
+      </div>
+      <div class="meta-item">
+        <div class="lbl">Backup &amp; Rollback</div>
+        <div class="val">Snapshot #88412 + <code>rollback.sh</code> validado</div>
+      </div>
+    </section>
+
+    <section class="kpis" aria-label="Indicadores de remediación">
+      <div class="kpi">
+        <div class="num" style="color:#15803d">+58 pts</div>
+        <div class="lbl">Mejora Score</div>
+      </div>
+      <div class="kpi">
+        <div class="num" style="color:#15803d">3 → 0</div>
+        <div class="lbl">Hallazgos HIGH</div>
+      </div>
+      <div class="kpi">
+        <div class="num" style="color:#15803d">5 → 0</div>
+        <div class="lbl">Hallazgos MEDIUM</div>
+      </div>
+      <div class="kpi">
+        <div class="num" style="color:#0369a1">7 / 7</div>
+        <div class="lbl">Headers OWASP</div>
+      </div>
+      <div class="kpi">
+        <div class="num" style="color:#15803d">0 min</div>
+        <div class="lbl">Downtime Real</div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>1. Matriz Comparativa — Antes vs. Después (Verificada por GENDO)</h2>
+      <p class="panel-sub">Cada hallazgo detectado en la corrida baseline de GENDO fue remediado en ventana acordada y re-evaluado en producción.</p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Capa / Control</th>
+            <th>Antes (Baseline GENDO)</th>
+            <th>Remediación Aplicada</th>
+            <th>Después (Re-test)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>HTTP Security Headers</strong></td>
+            <td><span class="badge badge-fail">FAIL</span> Sin CSP, HSTS, X-Frame-Options, nosniff ni Permissions-Policy.</td>
+            <td>Despliegue de <code>gendo-security-headers.conf</code> en Nginx (<code>always</code>) + CSP calibrada sin romper pasarela de pagos.</td>
+            <td><span class="badge badge-pass">PASS</span> 7/7 cabeceras OWASP activas en 200/3xx/4xx.</td>
+          </tr>
+          <tr>
+            <td><strong>Cookies &amp; Banners</strong></td>
+            <td><span class="badge badge-warn">MEDIUM</span> <code>sessionid</code> sin <code>Secure</code>/<code>SameSite</code>; <code>Server: nginx/1.18.0</code> expuesto.</td>
+            <td>Django fail-closed (<code>SESSION_COOKIE_SECURE</code>, <code>CSRF_COOKIE_HTTPONLY</code>) + <code>server_tokens off</code> y <code>proxy_cookie_flags</code>.</td>
+            <td><span class="badge badge-pass">PASS</span> Cookies endurecidas y versión de servidor oculta.</td>
+          </tr>
+          <tr>
+            <td><strong>TLS / SSL &amp; Cloudflare</strong></td>
+            <td><span class="badge badge-fail">HIGH</span> TLS 1.0/1.1 habilitado, Cloudflare en modo <em>Flexible</em> sin HSTS.</td>
+            <td>Certificado Origin CA + modo <strong>Full (Strict)</strong>, mínimo TLS 1.2 + TLS 1.3 + HSTS <code>max-age=31536000</code>.</td>
+            <td><span class="badge badge-pass">PASS</span> Cifrado extremo a extremo TLS 1.3 + HSTS activo.</td>
+          </tr>
+          <tr>
+            <td><strong>Email Anti-Spoofing (SPF / DKIM / DMARC / CAA)</strong></td>
+            <td><span class="badge badge-fail">HIGH</span> SPF con <code>+all</code>, sin DMARC ni CAA (suplantación posible).</td>
+            <td>SPF restringido a Google Workspace + Resend (<code>-all</code>), DKIM 2048-bit, DMARC progresivo (<code>p=quarantine</code> → <code>p=reject</code>) y <code>CAA</code>.</td>
+            <td><span class="badge badge-pass">PASS</span> SPF/DKIM/DMARC/CAA validados vía <code>dig</code> y GENDO.</td>
+          </tr>
+          <tr>
+            <td><strong>Protección <code>/admin</code> &amp; Archivos Sensibles</strong></td>
+            <td><span class="badge badge-fail">HIGH</span> <code>/.env.bak</code> accesible (HTTP 200) y <code>/admin</code> sin rate-limit.</td>
+            <td>Eliminación de backup en webroot + bloqueo de dotfiles en Nginx + WAF Rate Limit + Cloudflare Zero Trust OTP en <code>/admin</code>.</td>
+            <td><span class="badge badge-pass">PASS</span> 403/404 en archivos ocultos y 429 ante fuerza bruta.</td>
+          </tr>
+          <tr>
+            <td><strong>Ubuntu VPS (SSH, UFW, Fail2ban, DB)</strong></td>
+            <td><span class="badge badge-fail">HIGH</span> <code>PermitRootLogin yes</code>, UFW inactivo, PostgreSQL <code>5432</code> en <code>0.0.0.0</code>.</td>
+            <td>Script <code>ubuntu-vps-hardening.sh</code> (<code>--dry-run</code> → <code>--apply</code>): SSH solo clave, UFW deny incoming (<code>22/80/443</code>), Fail2ban, <code>unattended-upgrades</code>, PostgreSQL en <code>127.0.0.1</code> y backups diarios con restore test.</td>
+            <td><span class="badge badge-pass">PASS</span> Superficie mínima verificada con <code>nmap</code> y <code>--audit</code>.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="panel">
+      <h2>2. Evidencia Técnica Real — Cabeceras HTTP (<code>curl -sI</code>)</h2>
+      <p class="panel-sub">Comparación exacta de la respuesta HTTP antes de iniciar la ventana y después del re-test GENDO.</p>
+
+      <div class="diff-grid">
+        <div class="diff-box">
+          <div class="diff-head before"><span>ANTES · Baseline GENDO</span><span>Grade D · 38/100</span></div>
+<pre>HTTP/1.1 200 OK
+<span class="hl-bad">Server: nginx/1.18.0 (Ubuntu)</span>
+<span class="hl-bad">X-Powered-By: Gunicorn/20.1.0</span>
+Content-Type: text/html; charset=utf-8
+<span class="hl-bad">Set-Cookie: sessionid=8a91f...; Path=/</span>
+<span class="hl-dim"># Missing: Strict-Transport-Security</span>
+<span class="hl-dim"># Missing: Content-Security-Policy</span>
+<span class="hl-dim"># Missing: X-Frame-Options</span>
+<span class="hl-dim"># Missing: X-Content-Type-Options</span>
+<span class="hl-dim"># Missing: Referrer-Policy / Permissions-Policy</span></pre>
+        </div>
+
+        <div class="diff-box">
+          <div class="diff-head after"><span>DESPUÉS · Post-Fix Verificado</span><span>Grade A+ · 96/100</span></div>
+<pre>HTTP/2 200
+<span class="hl-ok">server: nginx</span>
+<span class="hl-ok">strict-transport-security: max-age=31536000; includeSubDomains; preload</span>
+<span class="hl-ok">content-security-policy: default-src 'self'; frame-ancestors 'none'; object-src 'none'; upgrade-insecure-requests</span>
+<span class="hl-ok">x-frame-options: DENY</span>
+<span class="hl-ok">x-content-type-options: nosniff</span>
+<span class="hl-ok">referrer-policy: strict-origin-when-cross-origin</span>
+<span class="hl-ok">permissions-policy: geolocation=(), microphone=(), camera=(), payment=()</span>
+<span class="hl-ok">set-cookie: sessionid=**REDACTED**; Path=/; HttpOnly; Secure; SameSite=Lax</span></pre>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>3. Evidencia DNS / Email Anti-Spoofing (<code>dig @1.1.1.1 +short</code>) &amp; Puertos VPS</h2>
+      <div class="diff-grid">
+        <div class="diff-box">
+          <div class="diff-head before"><span>ANTES · DNS &amp; Superficie VPS</span><span>Expuesto</span></div>
+<pre><span class="hl-dim">$ dig +short TXT tiendanorte-demo.com</span>
+<span class="hl-bad">"v=spf1 include:_spf.google.com +all"</span>
+
+<span class="hl-dim">$ dig +short TXT _dmarc.tiendanorte-demo.com</span>
+<span class="hl-bad">(sin registro DMARC)</span>
+
+<span class="hl-dim">$ dig +short CAA tiendanorte-demo.com</span>
+<span class="hl-bad">(sin registro CAA)</span>
+
+<span class="hl-dim">$ nmap -Pn tiendanorte-demo.com (origen)</span>
+22/tcp   open  ssh <span class="hl-bad">(root + password auth)</span>
+80/tcp   open  http
+443/tcp  open  https <span class="hl-bad">(TLS 1.0/1.1)</span>
+<span class="hl-bad">5432/tcp open  postgresql (expuesto a Internet)</span></pre>
+        </div>
+
+        <div class="diff-box">
+          <div class="diff-head after"><span>DESPUÉS · DNS &amp; VPS Endurecido</span><span>Blindado</span></div>
+<pre><span class="hl-dim">$ dig +short TXT tiendanorte-demo.com</span>
+<span class="hl-ok">"v=spf1 include:_spf.google.com include:amazonses.com -all"</span>
+
+<span class="hl-dim">$ dig +short TXT _dmarc.tiendanorte-demo.com</span>
+<span class="hl-ok">"v=DMARC1; p=quarantine; sp=quarantine; rua=mailto:dmarc@tiendanorte-demo.com; pct=100"</span>
+
+<span class="hl-dim">$ dig +short CAA tiendanorte-demo.com</span>
+<span class="hl-ok">0 issue "letsencrypt.org"</span>
+<span class="hl-ok">0 issue "pki.goog"</span>
+
+<span class="hl-dim">$ nmap -Pn tiendanorte-demo.com (origen)</span>
+22/tcp   open  ssh <span class="hl-ok">(key-only · AllowUsers · Fail2ban)</span>
+80/tcp   open  http <span class="hl-ok">(301 → HTTPS · solo IPs Cloudflare)</span>
+443/tcp  open  https <span class="hl-ok">(TLS 1.2/1.3 · Origin CA)</span>
+<span class="hl-ok">5432/tcp filtered (solo 127.0.0.1 · UFW deny incoming)</span></pre>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>4. Garantía Operativa, Smoke Tests &amp; Revocación de Accesos</h2>
+      <div class="safety-grid">
+        <div class="safety-card">
+          <strong>Backup previo &amp; Rollback &lt;5 min</strong>
+          <span>Snapshot VPS <code>#88412</code> + backup de configs y script <code>/var/backups/gendo-hardening-20261228/rollback.sh</code> validado antes de aplicar cambios.</span>
+        </div>
+        <div class="safety-card">
+          <strong>Smoke Tests Funcionales (0 regresiones)</strong>
+          <span>Verificados en producción: Home, catálogo, login administrativo, checkout Mercado Pago, webhooks, y envío de emails con <code>SPF/DKIM/DMARC: PASS</code>.</span>
+        </div>
+        <div class="safety-card">
+          <strong>Plan Progresivo DMARC (Día 14)</strong>
+          <span>DMARC operativo en <code>p=quarantine</code> con monitoreo <code>rua</code>; promoción a <code>p=reject</code> programada sin impacto en facturación ni notificaciones.</span>
+        </div>
+        <div class="safety-card">
+          <strong>Cierre Seguro &amp; Higiene de Credenciales</strong>
+          <span>Usuario SSH temporal y acceso delegado de Cloudflare revocados al finalizar el re-test GENDO. Sin lock-in ni agentes residentes propietarios.</span>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <strong>Miguel Ángel Tejada</strong> — AppSec &amp; Software Engineering ·
+      <a href="../seguridad/hardening.html">Pack de Remediación &amp; Hardening Llave en Mano</a> ·
+      <a href="https://migueltejada.dev">migueltejada.dev</a> · migueltejada.86.arg@gmail.com
+    </footer>
+  </div>
+</body>
+</html>
