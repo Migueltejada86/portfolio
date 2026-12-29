@@ -15,14 +15,20 @@ Sitio web y portfolio unificado de **Miguel Ángel Tejada** (Alta Gracia, Córdo
 
 ```text
 portfolio/
-├── index.html                    # Sitio estático autocontenido (incluye #auditorias y #packs-especializados)
-├── seguridad/                    # Subpáginas dedicadas de Packs Especializados
-│   └── cicd-gate.html            # Pack 01: CI/CD Security Gate Express (Vulpy v2.2)
+├── index.html                              # Sitio estático autocontenido (incluye #auditorias y #packs-especializados)
+├── seguridad/                              # Subpáginas dedicadas de los 4 Packs Especializados
+│   ├── cicd-gate.html                      # Pack 01: CI/CD Security Gate Express (Vulpy v2.2)
+│   ├── hardening.html                      # Pack 02: Remediación & Hardening Llave en Mano
+│   ├── ai-security.html                    # Pack 03: AI Security & Guardrails Audit (OWASP LLM / ATLAS)
+│   └── pymes-antiphishing.html             # Pack 04: Blindaje & Taller Anti-Phishing PyMEs (Córdoba)
 ├── assets/
-│   ├── gendo-sample-report.pdf   # Reporte PTES PDF real de muestra generado por GENDO v0.3
-│   └── vulpy-sample-report.html  # Reporte ejecutivo HTML/PDF de muestra generado por Vulpy v2.2
-├── favicon.svg                   # Ícono SVG de respaldo
-├── casos/                        # Casos de estudio detallados (vulpy.html, gendo.html, ultron.html)
+│   ├── gendo-sample-report.pdf             # Reporte PTES PDF real de muestra generado por GENDO v0.3
+│   ├── vulpy-sample-report.html            # Reporte ejecutivo HTML/PDF de muestra generado por Vulpy v2.2
+│   ├── hardening-before-after-sample.html  # Certificado de muestra "Antes vs. Después" (Hardening)
+│   ├── ai-security-sample-report.html      # Reporte ejecutivo de muestra AI Security (OWASP LLM / ATLAS)
+│   └── pyme-semaforo-sample.html           # Informe Semáforo PyME de muestra (1 página en español llano)
+├── favicon.svg                             # Ícono SVG de respaldo
+├── casos/                                  # Casos de estudio detallados (vulpy.html, gendo.html, ultron.html)
 └── README.md
 ```
 
