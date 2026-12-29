@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Vulpy v2.1 — Caso de estudio | Miguel Tejada</title>
-    <meta name="description" content="Vulpy v2.1: pipeline AppSec modular en Python puro con SAST, SCA real, Secrets redactados, SBOM CycloneDX, mapeo OWASP ASVS 4.0 y Auto-Fix PRs verificados en sandbox.">
+    <title>Vulpy v2.2 — Caso de estudio | Miguel Tejada</title>
+    <meta name="description" content="Vulpy v2.2: pipeline AppSec modular en Python puro con SAST, SCA real, Secrets redactados, SBOM CycloneDX, mapeo OWASP ASVS 4.0 y Auto-Fix PRs verificados en sandbox.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
@@ -82,7 +82,7 @@
     </nav>
 
     <main class="wrap">
-        <p class="kicker">Caso de estudio · Pipeline AppSec v2.1 Operativo</p>
+        <p class="kicker">Caso de estudio · Pipeline AppSec v2.2 Operativo</p>
         <h1>Vulpy AI-Sec</h1>
         <p class="lead">Pipeline modular en Python puro que automatiza SAST, SCA, detección de secretos, SBOM, mapeo OWASP ASVS 4.0, parches verificados en sandbox y Security Gate en CI/CD.</p>
 
@@ -91,21 +91,21 @@
             Los equipos pequeños, startups y software factories pierden horas revisando alertas ruidosas de scanners estáticos sin contexto de negocio, sin saber qué controles OWASP/ASVS incumplen ni tener parches confiables listos para mergear. El resultado: deuda de seguridad acumulada o bloqueos justo antes de salir a producción o auditar con un cliente.
         </p>
 
-        <h2>Arquitectura y Solución (v2.1 Operativa)</h2>
+        <h2>Arquitectura y Solución (v2.2 Operativa)</h2>
         <p>
             Reconstruido en <strong>Python puro</strong> (sin frameworks pesados ni conflictos de dependencias), Vulpy ejecuta motores deterministas primero y enriquece con IA (Groq, OpenAI, Gemini, Ollama o modo 100% offline con caché SHA-256):
         </p>
         <ul>
-            <li><strong>Scanners reales:</strong> <code>Semgrep</code> (<code>p/security-audit</code> + reglas locales + fallback AST), <code>pip-audit</code> para CVEs reales en dependencias, inventario <strong>SBOM CycloneDX</strong> y scanner de secretos con <strong>redacción automática</strong> incluso en líneas de contexto de diffs.</li>
+            <li><strong>Scanners reales:</strong> <code>Semgrep</code> (<code>p/security-audit</code> + reglas locales + fallback AST), <code>pip-audit</code> + <code>npm audit</code> para CVEs reales en Python y Node.js/TS, inventario <strong>SBOM multi-ecosistema</strong> (CycloneDX + <code>package.json</code>) y scanner de secretos con <strong>redacción automática</strong> y filtrado inteligente de fixtures en <code>tests/</code>.</li>
             <li><strong>Mapeo determinista OWASP Top 10 (2021) + ASVS 4.0:</strong> cruza cada CWE contra la tabla oficial de controles ASVS (L1/L2/L3) sin alucinaciones.</li>
-            <li><strong>6 Agentes especializados:</strong> Triage/deduplicación, Explainer (ES/EN), Patcher, Tester <code>pytest</code> dinámico por vulnerabilidad, <strong>Sandbox Verifier</strong> (valida sintaxis AST y re-escanea antes de aprobar el fix) y Red Team / Security Gate con Score 0–100 (Nota A–F).</li>
+            <li><strong>6 Agentes especializados:</strong> Triage con deduplicación multilínea (±3 líneas), Explainer (ES/EN), Patcher, Tester <code>pytest</code> dinámico por vulnerabilidad, <strong>Sandbox Verifier</strong> (valida sintaxis AST y re-escanea antes de aprobar el fix) y Red Team / Security Gate con Score 0–100 (Nota A–F) y esfuerzo SCA agrupado por paquete raíz.</li>
             <li><strong>Auto-Fix PRs &amp; 4 Reportes:</strong> comando <code>vulpy fix --apply --create-pr</code> para abrir PRs solo con parches verificados, y salida en <strong>Markdown</strong> (PR), <strong>HTML Ejecutivo marca blanca</strong> (listo para imprimir a PDF), <strong>SARIF 2.1.0</strong> (GitHub Code Scanning) y <strong>JSON</strong>.</li>
         </ul>
 
         <div class="tags">
             <span>Python 3.12</span>
             <span>Semgrep + AST</span>
-            <span>pip-audit / SBOM</span>
+            <span>pip-audit + npm audit</span>
             <span>OWASP ASVS 4.0</span>
             <span>Sandbox Auto-Fix</span>
             <span>GitHub Actions / SARIF</span>
@@ -113,16 +113,16 @@
             <span>HTML / PDF Audit</span>
         </div>
 
-        <h2>Validación en CI/CD</h2>
+        <h2>Validación en CI/CD y 10 Pruebas Reales</h2>
         <ul>
-            <li>Suite automatizada de <strong>18 tests <code>pytest</code></strong> corriendo en GitHub Actions en ~1 minuto.</li>
+            <li>Suite automatizada de <strong>22 tests <code>pytest</code></strong> corriendo en GitHub Actions en ~1 minuto.</li>
             <li>Auto-escaneo continuo sobre su propio código (<code>vulpy scan vulpy --fail-on LOW</code> → <strong>0 hallazgos / PASS</strong>) más prueba negativa controlada sobre código vulnerable.</li>
-            <li>Usado como motor SAST/SCA junto a <strong>GENDO</strong> en auditorías reales para startups, agencias y equipos de producto.</li>
+            <li>Validado con <strong>10 pruebas reales documentadas</strong> sobre backends Python/FastAPI, apps RAG/Multi-Agente IA y proyectos TypeScript/React.</li>
         </ul>
 
         <div class="cta-box">
             <a href="../assets/vulpy-sample-report.html" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Ver reporte de muestra (HTML/PDF) ↗</a>
-            <a href="https://wa.me/5493547604733?text=Hola%20Miguel%2C%20quiero%20cotizar%20una%20Auditor%C3%ADa%20de%20C%C3%B3digo%20con%20Vulpy%20v2.1." target="_blank" rel="noopener noreferrer" class="btn btn-ghost">Pedir auditoría por WhatsApp ↗</a>
+            <a href="https://wa.me/5493547604733?text=Hola%20Miguel%2C%20quiero%20cotizar%20una%20Auditor%C3%ADa%20de%20C%C3%B3digo%20con%20Vulpy%20v2.2." target="_blank" rel="noopener noreferrer" class="btn btn-ghost">Pedir auditoría por WhatsApp ↗</a>
             <a href="https://github.com/Migueltejada86/vulpy-ai-sec" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">Repositorio en GitHub ↗</a>
             <a href="../index.html#auditorias" class="btn btn-ghost">Ver planes</a>
         </div>
