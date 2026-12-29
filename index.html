@@ -1301,66 +1301,53 @@ main {
 }
 
 /* ===== Auditorías de Seguridad & Hacking Ético (#auditorias) ===== */
-.audit-domains-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1.15rem;
-  margin-bottom: 2.5rem;
+.audit-scope-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin-bottom: 1.85rem;
 }
 
-.audit-domain-card {
+.audit-scope-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.48rem 0.9rem;
   background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: var(--radius-md);
-  padding: 1.35rem 1.4rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.55rem;
+  border-radius: 999px;
+  font-size: 0.84rem;
+  color: var(--ink-muted);
   backdrop-filter: blur(10px);
-  transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
 }
 
-.audit-domain-card:hover {
-  transform: translateY(-2px);
-  background: var(--surface-hover);
-  border-color: rgba(0, 255, 157, 0.28);
+.audit-scope-pill strong {
+  color: var(--ink);
+  font-weight: 500;
 }
 
-.audit-domain-kicker {
+.audit-scope-idx {
   font-family: var(--font-mono);
   font-size: 0.72rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
   color: var(--accent-cyber);
-}
-
-.audit-domain-card h3 {
-  font-size: 1.08rem;
-  line-height: 1.3;
-  letter-spacing: -0.01em;
-}
-
-.audit-domain-card p {
-  font-size: 0.92rem;
-  color: var(--ink-muted);
-  line-height: 1.55;
+  letter-spacing: 0.04em;
 }
 
 .audit-engines-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.25rem;
-  margin-bottom: 2.75rem;
+  gap: 1.15rem;
+  margin-bottom: 2.35rem;
 }
 
 .audit-engine-card {
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--radius-lg);
-  padding: 1.6rem 1.7rem;
+  padding: 1.45rem 1.55rem;
   display: flex;
   flex-direction: column;
-  gap: 0.85rem;
+  gap: 0.75rem;
   backdrop-filter: blur(12px);
 }
 
@@ -1387,59 +1374,21 @@ main {
 }
 
 .audit-engine-card h3 {
-  font-size: 1.28rem;
+  font-size: 1.22rem;
   letter-spacing: -0.015em;
 }
 
 .audit-engine-card p {
   color: var(--ink-muted);
-  font-size: 0.95rem;
+  font-size: 0.93rem;
 }
 
 .audit-engine-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.75rem;
-  margin-top: auto;
-  padding-top: 0.5rem;
-}
-
-.audit-product-callout {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1.25rem;
-  flex-wrap: wrap;
-  padding: 1.25rem 1.5rem;
-  margin-bottom: 2.5rem;
-  background: linear-gradient(135deg, rgba(11, 20, 28, 0.9), rgba(11, 14, 24, 0.86));
-  border: 1px solid rgba(0, 255, 157, 0.32);
-  border-radius: var(--radius-lg);
-  backdrop-filter: blur(12px);
-}
-
-.audit-product-callout-copy {
-  display: flex;
-  flex-direction: column;
-  gap: 0.35rem;
-  max-width: 66ch;
-}
-
-.audit-product-callout-copy h3 {
-  font-size: 1.15rem;
-  letter-spacing: -0.015em;
-}
-
-.audit-product-callout-copy p {
-  font-size: 0.92rem;
-  color: var(--ink-muted);
-}
-
-.audit-product-callout-actions {
-  display: flex;
-  flex-wrap: wrap;
   gap: 0.65rem;
-  align-items: center;
+  margin-top: auto;
+  padding-top: 0.4rem;
 }
 
 .audit-pricing-header {
@@ -1448,17 +1397,17 @@ main {
   justify-content: space-between;
   gap: 1.25rem;
   flex-wrap: wrap;
-  margin-bottom: 1.5rem;
+  margin-bottom: 1.35rem;
 }
 
 .audit-pricing-header h3 {
-  font-size: 1.45rem;
+  font-size: 1.42rem;
   letter-spacing: -0.02em;
 }
 
 .audit-pricing-header p {
   color: var(--ink-muted);
-  font-size: 0.94rem;
+  font-size: 0.93rem;
   margin-top: 0.25rem;
 }
 
@@ -1493,7 +1442,7 @@ main {
 .audit-plans-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1.25rem;
+  gap: 1.2rem;
   margin-bottom: 2.5rem;
 }
 
@@ -1509,10 +1458,10 @@ main {
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--radius-lg);
-  padding: 1.65rem 1.55rem;
+  padding: 1.55rem 1.5rem;
   display: flex;
   flex-direction: column;
-  gap: 0.95rem;
+  gap: 0.9rem;
   backdrop-filter: blur(12px);
   transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
 }
@@ -1551,7 +1500,7 @@ main {
 
 .audit-plan-card h4 {
   font-family: var(--font-display);
-  font-size: 1.18rem;
+  font-size: 1.16rem;
   margin: 0;
   color: var(--ink);
   line-height: 1.25;
@@ -1559,7 +1508,7 @@ main {
 
 .audit-plan-price {
   font-family: var(--font-display);
-  font-size: 1.7rem;
+  font-size: 1.65rem;
   font-weight: 700;
   letter-spacing: -0.02em;
   color: var(--ink);
@@ -1578,9 +1527,9 @@ main {
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
+  gap: 0.48rem;
   color: var(--ink-muted);
-  font-size: 0.91rem;
+  font-size: 0.9rem;
 }
 
 .audit-plan-list li {
@@ -1601,12 +1550,140 @@ main {
   flex-wrap: wrap;
   gap: 0.6rem;
   margin-top: auto;
-  padding-top: 0.65rem;
+  padding-top: 0.6rem;
 }
 
 .audit-plan-cta .btn {
   font-size: 0.86rem;
   padding: 0.62rem 1rem;
+}
+
+/* Packs Especializados (grilla 2x2 para las 4 soluciones llave en mano) */
+.audit-packs-block {
+  margin-bottom: 2.35rem;
+}
+
+.audit-packs-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.15rem;
+}
+
+.audit-packs-head h3 {
+  font-size: 1.28rem;
+  letter-spacing: -0.015em;
+}
+
+.audit-packs-head p {
+  color: var(--ink-muted);
+  font-size: 0.91rem;
+  margin-top: 0.2rem;
+}
+
+.audit-packs-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.audit-pack-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  padding: 1.25rem 1.35rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  backdrop-filter: blur(12px);
+  transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.audit-pack-card:hover {
+  transform: translateY(-2px);
+  background: var(--surface-hover);
+  border-color: rgba(0, 255, 157, 0.3);
+}
+
+.audit-pack-card.is-live {
+  border-color: rgba(0, 255, 157, 0.28);
+  background: linear-gradient(135deg, rgba(11, 20, 28, 0.88), rgba(11, 14, 24, 0.84));
+}
+
+.audit-pack-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.audit-pack-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--accent-cyber);
+}
+
+.audit-pack-badge {
+  font-family: var(--font-mono);
+  font-size: 0.69rem;
+  letter-spacing: 0.04em;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  color: var(--ink-dim);
+}
+
+.audit-pack-badge.is-live {
+  border-color: rgba(0, 255, 157, 0.38);
+  color: var(--accent-cyber);
+  background: rgba(0, 255, 157, 0.08);
+}
+
+.audit-pack-card h4 {
+  font-family: var(--font-display);
+  font-size: 1.08rem;
+  margin: 0;
+  color: var(--ink);
+  line-height: 1.3;
+}
+
+.audit-pack-card p {
+  font-size: 0.89rem;
+  color: var(--ink-muted);
+  line-height: 1.5;
+}
+
+.audit-pack-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-top: auto;
+  padding-top: 0.55rem;
+  border-top: 1px solid rgba(245, 247, 252, 0.07);
+}
+
+.audit-pack-price {
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.audit-pack-price span {
+  font-weight: 400;
+  color: var(--ink-dim);
+}
+
+.audit-pack-foot .btn {
+  font-size: 0.82rem;
+  padding: 0.48rem 0.9rem;
 }
 
 .audit-process-strip {
@@ -1620,7 +1697,7 @@ main {
   background: rgba(11, 14, 24, 0.66);
   border: 1px solid var(--line);
   border-radius: var(--radius-md);
-  padding: 1.15rem 1.2rem;
+  padding: 1.1rem 1.15rem;
 }
 
 .audit-step-num {
@@ -1633,13 +1710,13 @@ main {
 
 .audit-step h4 {
   font-family: var(--font-display);
-  font-size: 0.98rem;
+  font-size: 0.96rem;
   margin: 0 0 0.35rem;
   color: var(--ink);
 }
 
 .audit-step p {
-  font-size: 0.86rem;
+  font-size: 0.85rem;
   color: var(--ink-muted);
   line-height: 1.5;
 }
@@ -1663,7 +1740,6 @@ main {
 }
 
 @media (max-width: 980px) {
-  .audit-domains-grid,
   .audit-plans-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -1674,10 +1750,10 @@ main {
 }
 
 @media (max-width: 760px) {
-  .audit-domains-grid,
   .audit-engines-grid,
   .audit-plans-grid,
   .audit-plans-grid.is-two-col,
+  .audit-packs-grid,
   .audit-process-strip {
     grid-template-columns: 1fr;
   }
@@ -1690,8 +1766,8 @@ main {
 
   .btn,
   .project-card,
-  .audit-domain-card,
   .audit-plan-card,
+  .audit-pack-card,
   .rail-arrow {
     transition: none;
   }
@@ -2450,61 +2526,14 @@ main {
           </p>
         </div>
 
-        <!-- 6 Verticales de Hacking Ético -->
-        <div class="audit-domains-grid">
-          <article class="audit-domain-card">
-            <span class="audit-domain-kicker">01 · WEB &amp; SUPERFICIE</span>
-            <h3>Webapps, E-commerce &amp; DNS/TLS</h3>
-            <p>
-              OWASP Top 10/ASVS, cabeceras HTTP, cookies de sesión, CORS, certificados TLS/SSL, HSTS,
-              registros DNS/Email (SPF, DMARC, CAA), rutas sensibles expuestas y servicios abiertos (Nmap / Nuclei).
-            </p>
-          </article>
-
-          <article class="audit-domain-card">
-            <span class="audit-domain-kicker">02 · CÓDIGO, SCA &amp; AUTO-FIX (VULPY)</span>
-            <h3>Revisión Segura de Código, Dependencias &amp; PRs</h3>
-            <p>
-              Pipeline <strong>Vulpy v2.2</strong>: SAST (Semgrep + AST), SCA real (<code>pip-audit</code>), Secrets
-              redactados, SBOM CycloneDX, mapeo OWASP ASVS 4.0 y <strong>PRs con parches verificados en sandbox</strong>.
-            </p>
-          </article>
-
-          <article class="audit-domain-card">
-            <span class="audit-domain-kicker">03 · APIS &amp; CLOUD</span>
-            <h3>APIs REST/GraphQL &amp; Entornos Cloud</h3>
-            <p>
-              Control de autenticación y autorización (OWASP API Top 10), exposición de Swagger/OpenAPI,
-              permisos IAM, STS y buckets S3 mal configurados (probado en labs LocalStack y producción autorizada).
-            </p>
-          </article>
-
-          <article class="audit-domain-card">
-            <span class="audit-domain-kicker">04 · LLMS &amp; AGENTES IA</span>
-            <h3>Seguridad de LLMs, RAG &amp; Agentes</h3>
-            <p>
-              Evaluación alineada a OWASP LLM Top 10 y MITRE ATLAS: APIs Ollama/inferencia expuestas sin auth,
-              prompt injection, fugas de contexto, límites de herramientas (tool permissions) y guardrails.
-            </p>
-          </article>
-
-          <article class="audit-domain-card">
-            <span class="audit-domain-kicker">05 · APPS MOBILE</span>
-            <h3>Análisis Estático Mobile (APK / IPA)</h3>
-            <p>
-              Revisión asistida con MobSF sobre permisos excesivos, secretos hardcodeados, endpoints sin cifrar,
-              almacenamiento inseguro y postura de servicios backend móviles.
-            </p>
-          </article>
-
-          <article class="audit-domain-card">
-            <span class="audit-domain-kicker">06 · BLUE / PURPLE TEAM</span>
-            <h3>Reglas de Detección &amp; Hardening</h3>
-            <p>
-              Además del diagnóstico ofensivo controlado, entrego reglas defensivas <strong>Sigma</strong> y
-              <strong>Suricata</strong> mapeadas a MITRE ATT&amp;CK y D3FEND, más guía de hardening para Nginx, Apache y Cloudflare.
-            </p>
-          </article>
+        <!-- Cobertura compacta (6 frentes sin ruido visual) -->
+        <div class="audit-scope-strip" aria-label="Frentes cubiertos en auditorías de seguridad">
+          <span class="audit-scope-pill"><span class="audit-scope-idx">01</span> <strong>Web, E-commerce &amp; DNS/TLS</strong> · OWASP · SPF/DMARC</span>
+          <span class="audit-scope-pill"><span class="audit-scope-idx">02</span> <strong>Código, SCA &amp; Auto-Fix</strong> · Vulpy v2.2 · ASVS 4.0</span>
+          <span class="audit-scope-pill"><span class="audit-scope-idx">03</span> <strong>APIs REST/GraphQL &amp; Cloud</strong> · IAM · S3</span>
+          <span class="audit-scope-pill"><span class="audit-scope-idx">04</span> <strong>LLMs, RAG &amp; Agentes IA</strong> · OWASP LLM · ATLAS</span>
+          <span class="audit-scope-pill"><span class="audit-scope-idx">05</span> <strong>Apps Mobile</strong> · APK/IPA · MobSF</span>
+          <span class="audit-scope-pill"><span class="audit-scope-idx">06</span> <strong>Blue / Purple Team</strong> · Sigma · Suricata · Hardening</span>
         </div>
 
         <!-- Motores propios: GENDO + Vulpy -->
@@ -2538,9 +2567,9 @@ main {
             </div>
             <h3>Vulpy — Auditoría de Código &amp; CI/CD Gate</h3>
             <p>
-              Pipeline modular en Python puro (Semgrep + AST, <code>pip-audit</code>, Secrets redactados, SBOM CycloneDX,
-              mapeo <strong>OWASP ASVS 4.0</strong> y <code>vulpy fix --create-pr</code> verificado en sandbox) con reportes
-              ejecutivos marca blanca y salida <strong>SARIF</strong> para GitHub Code Scanning.
+              Pipeline modular en Python puro (Semgrep + AST, <code>pip-audit</code> + <code>npm audit</code>, Secrets redactados,
+              SBOM CycloneDX, mapeo <strong>OWASP ASVS 4.0</strong> y <code>vulpy fix --create-pr</code> verificado en sandbox) con
+              reportes ejecutivos marca blanca y salida <strong>SARIF</strong> para GitHub Code Scanning.
             </p>
             <div class="audit-engine-actions">
               <a href="assets/vulpy-sample-report.html" target="_blank" rel="noopener noreferrer" class="btn btn-primary" id="btn-vulpy-sample">
@@ -2553,25 +2582,6 @@ main {
             </div>
           </article>
         </div>
-
-        <!-- Producto Express destacado: CI/CD Security Gate -->
-        <aside class="audit-product-callout" aria-label="Producto Express: CI/CD Security Gate con Vulpy v2.0">
-          <div class="audit-product-callout-copy">
-            <span class="audit-engine-tag">PRODUCTO EXPRESS · 48 HS · DESDE USD 150</span>
-            <h3>CI/CD Security Gate Express con Vulpy v2.0</h3>
-            <p>
-              Frená credenciales filtradas, CVEs y vulnerabilidades OWASP ASVS 4.0 en cada Pull Request (GitHub Actions / GitLab CI) con SARIF y SBOM CycloneDX a costo operativo $0.
-            </p>
-          </div>
-          <div class="audit-product-callout-actions">
-            <a href="seguridad/cicd-gate.html" class="btn btn-primary" id="btn-cicd-gate-product">
-              Ver producto y planes →
-            </a>
-            <a href="assets/vulpy-cicd-sample-report.html" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">
-              Muestra real ↗
-            </a>
-          </div>
-        </aside>
 
         <!-- Planes y Abonos -->
         <div class="audit-pricing-header">
@@ -2750,6 +2760,108 @@ main {
               </a>
             </div>
           </article>
+        </div>
+
+        <!-- Packs Especializados (grilla 2x2 para los 4 productos llave en mano) -->
+        <div class="audit-packs-block" id="packs-especializados">
+          <div class="audit-packs-head">
+            <div>
+              <h3>Packs Especializados — Soluciones llave en mano</h3>
+              <p>Alcances cerrados para necesidades puntuales: DevSecOps, remediación en producción, seguridad de IA y PyMEs locales.</p>
+            </div>
+          </div>
+
+          <div class="audit-packs-grid">
+            <!-- Pack 01: CI/CD Security Gate Express (activo) -->
+            <article class="audit-pack-card is-live" id="pack-cicd">
+              <div class="audit-pack-top">
+                <span class="audit-pack-kicker">PACK 01 · DEVSECOPS · 48 HS</span>
+                <span class="audit-pack-badge is-live">Página activa</span>
+              </div>
+              <h4>CI/CD Security Gate Express (Vulpy v2.2)</h4>
+              <p>
+                Frená secretos filtrados, CVEs (Python + npm) y fallas OWASP ASVS 4.0 en cada Pull Request (GitHub Actions / GitLab CI) con SARIF y SBOM CycloneDX a costo operativo $0.
+              </p>
+              <div class="audit-pack-foot">
+                <span class="audit-pack-price">Desde USD 150 <span>/ repo</span></span>
+                <a href="seguridad/cicd-gate.html" class="btn btn-primary" id="btn-cicd-gate-product">
+                  Ver pack y planes →
+                </a>
+              </div>
+            </article>
+
+            <!-- Pack 02: Remediación & Hardening (Prompt 2: activar clase is-live y href="seguridad/hardening.html") -->
+            <article class="audit-pack-card" id="pack-hardening">
+              <div class="audit-pack-top">
+                <span class="audit-pack-kicker">PACK 02 · REMEDIACIÓN · 48–72 HS</span>
+                <span class="audit-pack-badge">Disponible a pedido</span>
+              </div>
+              <h4>Remediación &amp; Hardening Llave en Mano</h4>
+              <p>
+                Aplicación directa de fixes sobre tu VPS Ubuntu, Nginx/Cloudflare, cabeceras TLS/HSTS y correo anti-spoofing (SPF, DKIM, DMARC) con backup previo y verificación GENDO.
+              </p>
+              <div class="audit-pack-foot">
+                <span class="audit-pack-price">Desde USD 120 <span>/ sitio o VPS</span></span>
+                <a
+                  href="https://wa.me/5493547604733?text=Hola%20Miguel%2C%20quiero%20consultar%20por%20el%20Pack%20de%20Remediaci%C3%B3n%20%26%20Hardening%20Llave%20en%20Mano."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn-ghost"
+                  id="btn-hardening-product"
+                >
+                  Consultar pack ↗
+                </a>
+              </div>
+            </article>
+
+            <!-- Pack 03: AI Security & Guardrails (Prompt 3: activar clase is-live y href="seguridad/ai-security.html") -->
+            <article class="audit-pack-card" id="pack-ai-security">
+              <div class="audit-pack-top">
+                <span class="audit-pack-kicker">PACK 03 · OWASP LLM &amp; ATLAS</span>
+                <span class="audit-pack-badge">Disponible a pedido</span>
+              </div>
+              <h4>AI Security &amp; Guardrails Audit</h4>
+              <p>
+                Pruebas controladas y diseño de guardrails para chatbots WhatsApp/Web, RAG multi-tenant, workflows n8n, agentes con tools y endpoints Ollama/LLM en producción.
+              </p>
+              <div class="audit-pack-foot">
+                <span class="audit-pack-price">Desde USD 250 <span>/ agente o flujo</span></span>
+                <a
+                  href="https://wa.me/5493547604733?text=Hola%20Miguel%2C%20quiero%20consultar%20por%20el%20Pack%20AI%20Security%20%26%20Guardrails%20Audit."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn-ghost"
+                  id="btn-ai-security-product"
+                >
+                  Consultar pack ↗
+                </a>
+              </div>
+            </article>
+
+            <!-- Pack 04: PyMEs & Estudios Córdoba (Prompt 4: activar clase is-live y href="seguridad/pymes-antiphishing.html") -->
+            <article class="audit-pack-card" id="pack-pymes">
+              <div class="audit-pack-top">
+                <span class="audit-pack-kicker">PACK 04 · CÓRDOBA &amp; PYMES</span>
+                <span class="audit-pack-badge">Presencial / Remoto</span>
+              </div>
+              <h4>Blindaje &amp; Taller Anti-Phishing PyMEs</h4>
+              <p>
+                Para estudios contables, jurídicos y clínicas: revisión de PCs Windows, 2FA en WhatsApp/Gmail, backups 3-2-1, SPF/DMARC y taller práctico de 90 min anti-estafas para tu equipo.
+              </p>
+              <div class="audit-pack-foot">
+                <span class="audit-pack-price">A medida <span>(ARS / USD)</span></span>
+                <a
+                  href="https://wa.me/5493547604733?text=Hola%20Miguel%2C%20quiero%20consultar%20por%20el%20Pack%20de%20Blindaje%20y%20Taller%20Anti-Phishing%20para%20PyMEs%20y%20Estudios."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn-ghost"
+                  id="btn-pymes-product"
+                >
+                  Consultar pack ↗
+                </a>
+              </div>
+            </article>
+          </div>
         </div>
 
         <!-- Flujo Autorizado en 4 pasos -->

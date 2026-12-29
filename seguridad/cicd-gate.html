@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>CI/CD Security Gate Express con Vulpy v2.0 | Miguel Tejada</title>
-  <meta name="description" content="Instalá un Security Gate automático en GitHub Actions o GitLab CI en 48 hs con Vulpy v2.0: bloqueá secretos filtrados, CVEs y vulnerabilidades OWASP ASVS 4.0 en cada Pull Request. Desde USD 150.">
+  <title>CI/CD Security Gate Express con Vulpy v2.2 | Miguel Tejada</title>
+  <meta name="description" content="Instalá un Security Gate automático en GitHub Actions o GitLab CI en 48 hs con Vulpy v2.2: bloqueá secretos filtrados, CVEs (Python + Node/npm) y vulnerabilidades OWASP ASVS 4.0 en cada Pull Request. Desde USD 150.">
   <meta name="theme-color" content="#020306">
-  <meta property="og:title" content="CI/CD Security Gate Express con Vulpy v2.0 — Miguel Tejada">
+  <meta property="og:title" content="CI/CD Security Gate Express con Vulpy v2.2 — Miguel Tejada">
   <meta property="og:description" content="Frená credenciales filtradas, CVEs y vulnerabilidades en cada Pull Request en 48 hs. GitHub Actions / GitLab CI · SARIF · SBOM CycloneDX · OWASP ASVS 4.0.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://migueltejada.dev/seguridad/cicd-gate.html">
@@ -812,7 +812,7 @@
         <a href="#planes">Planes</a>
         <a href="#faq">FAQ</a>
         <a
-          href="https://wa.me/5493547604733?text=Hola%20Miguel%2C%20quiero%20instalar%20el%20CI%2FCD%20Security%20Gate%20Express%20con%20Vulpy%20v2.0."
+          href="https://wa.me/5493547604733?text=Hola%20Miguel%2C%20quiero%20instalar%20el%20CI%2FCD%20Security%20Gate%20Express%20con%20Vulpy%20v2.2."
           target="_blank"
           rel="noopener noreferrer"
           class="btn btn-primary btn-sm"
@@ -829,7 +829,7 @@
       <div class="container hero-grid">
         <div>
           <p class="section-kicker">PRODUCTO APPSEC · GITHUB ACTIONS &amp; GITLAB CI · 48 HS</p>
-          <h1>CI/CD Security Gate Express con Vulpy v2.0</h1>
+          <h1>CI/CD Security Gate Express con Vulpy v2.2</h1>
           <p class="hero-lead">
             Para startups, agencias dev y equipos <strong>Python / JS</strong> que quieren frenar
             <strong>credenciales filtradas, CVEs críticos y vulnerabilidades OWASP</strong> en cada Pull Request en
@@ -839,7 +839,7 @@
           <div class="hero-actions">
             <a href="#planes" class="btn btn-primary" id="btn-hero-planes">Ver planes (desde USD 150) ↓</a>
             <a
-              href="../assets/vulpy-cicd-sample-report.html"
+              href="../assets/vulpy-sample-report.html"
               target="_blank"
               rel="noopener noreferrer"
               class="btn btn-secondary"
@@ -848,7 +848,7 @@
               Ver reporte real de muestra ↗
             </a>
             <a
-              href="https://wa.me/5493547604733?text=Hola%20Miguel%2C%20quiero%20consultar%20por%20CI%2FCD%20Security%20Gate%20Express%20con%20Vulpy%20v2.0."
+              href="https://wa.me/5493547604733?text=Hola%20Miguel%2C%20quiero%20consultar%20por%20CI%2FCD%20Security%20Gate%20Express%20con%20Vulpy%20v2.2."
               target="_blank"
               rel="noopener noreferrer"
               class="btn btn-ghost"
@@ -872,21 +872,21 @@
           <div class="gate-preview-body">
             <div class="gate-metrics-row">
               <div class="gate-metric">
-                <div class="val" style="color:#ff6b81">F · 8/100</div>
+                <div class="val" style="color:#ff6b81">F · 0/100</div>
                 <div class="lbl">Security Score</div>
               </div>
               <div class="gate-metric">
-                <div class="val">6</div>
+                <div class="val">10</div>
                 <div class="lbl">Hallazgos</div>
               </div>
               <div class="gate-metric">
-                <div class="val" style="color:#00ff9d">4 / 6</div>
-                <div class="lbl">Fixes Verificados</div>
+                <div class="val" style="color:#00ff9d">4 Verified</div>
+                <div class="lbl">Fixes Sandbox</div>
               </div>
             </div>
 
-            <pre class="gate-log"><span class="log-crit">[CRIT]</span> CWE-89  SQL Injection     app.py:19  ASVS V5.3.4
-<span class="log-high">[HIGH]</span> CWE-798 Hardcoded Secret  app.py:10  <span class="log-ok">**REDACTED**</span>
+            <pre class="gate-log"><span class="log-high">[HIGH]</span> CWE-798 Hardcoded Secret  app.py:10  <span class="log-ok">**REDACTED**</span>
+<span class="log-high">[HIGH]</span> CWE-89  SQL Injection     app.py:19  ASVS V5.3.4
 <span class="log-high">[HIGH]</span> CWE-78  Cmd Injection     app.py:14  <span class="log-ok">FIX VERIFIED ✓</span>
 <span class="log-high">[HIGH]</span> CWE-502 Insecure yaml     app.py:23  <span class="log-ok">FIX VERIFIED ✓</span>
 <span class="log-dim">────────────────────────────────────────────────────────</span>
@@ -895,7 +895,7 @@
 
             <div class="gate-preview-foot">
               <span>Un único comentario sticky por PR · cero spam</span>
-              <a href="../assets/vulpy-cicd-sample-report.html" target="_blank" rel="noopener noreferrer" style="color:var(--accent-cyber)">
+              <a href="../assets/vulpy-sample-report.html" target="_blank" rel="noopener noreferrer" style="color:var(--accent-cyber)">
                 Abrir reporte completo ↗
               </a>
             </div>
@@ -910,7 +910,7 @@
         <p class="section-kicker">01 / QUÉ BLOQUEA EL GATE EN CADA PULL REQUEST</p>
         <h2 class="section-title">5 capas deterministas antes de mergear a producción.</h2>
         <p class="section-sub">
-          Impulsado por motor propio (<strong>Vulpy v2.0</strong>, Python puro, licencia MIT): corre en el propio runner de tu
+          Impulsado por motor propio (<strong>Vulpy v2.2</strong>, Python puro, licencia MIT): corre en el propio runner de tu
           repositorio sin enviar código a terceros ni generar falsas promesas.
         </p>
 
@@ -939,10 +939,10 @@
             <span class="layer-num">CAPA 03 · SCA &amp; SBOM CYCLONEDX</span>
             <h3>CVEs reales en dependencias + inventario SBOM</h3>
             <p>
-              Audita tus dependencias con <code>pip-audit</code> contra vulnerabilidades conocidas (CVEs reales) y exporta en cada
+              Audita tus dependencias con <code>pip-audit</code> y <code>npm audit</code> contra vulnerabilidades conocidas (CVEs reales) y exporta en cada
               ejecución un artefacto estándar <strong>SBOM CycloneDX 1.5</strong> (<code>vulpy-sbom.cdx.json</code>) listo para auditorías.
             </p>
-            <span class="layer-meta">pip-audit · CycloneDX 1.5 (Python + npm)</span>
+            <span class="layer-meta">pip-audit · npm audit · CycloneDX 1.5</span>
           </article>
 
           <article class="layer-card">
@@ -1029,7 +1029,7 @@
             </p>
             <div class="sample-actions">
               <a
-                href="../assets/vulpy-cicd-sample-report.html"
+                href="../assets/vulpy-sample-report.html"
                 target="_blank"
                 rel="noopener noreferrer"
                 class="btn btn-primary"
@@ -1098,7 +1098,7 @@
             </ul>
             <div class="plan-cta">
               <a
-                href="https://wa.me/5493547604733?text=Hola%20Miguel%2C%20quiero%20contratar%20el%20plan%20Express%20(USD%20150)%20de%20CI%2FCD%20Security%20Gate%20con%20Vulpy%20v2.0."
+                href="https://wa.me/5493547604733?text=Hola%20Miguel%2C%20quiero%20contratar%20el%20plan%20Express%20(USD%20150)%20de%20CI%2FCD%20Security%20Gate%20con%20Vulpy%20v2.2."
                 target="_blank"
                 rel="noopener noreferrer"
                 class="btn btn-primary"
@@ -1132,7 +1132,7 @@
             </ul>
             <div class="plan-cta">
               <a
-                href="https://wa.me/5493547604733?text=Hola%20Miguel%2C%20quiero%20contratar%20el%20plan%20Team%2FAgency%20(USD%20290)%20de%20CI%2FCD%20Security%20Gate%20con%20Vulpy%20v2.0."
+                href="https://wa.me/5493547604733?text=Hola%20Miguel%2C%20quiero%20contratar%20el%20plan%20Team%2FAgency%20(USD%20290)%20de%20CI%2FCD%20Security%20Gate%20con%20Vulpy%20v2.2."
                 target="_blank"
                 rel="noopener noreferrer"
                 class="btn btn-primary"
@@ -1261,8 +1261,8 @@
         </p>
       </div>
       <div class="footer-links">
-        <a href="../assets/vulpy-cicd-sample-report.html" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm">Reporte de muestra ↗</a>
-        <a href="https://wa.me/5493547604733?text=Hola%20Miguel%2C%20quiero%20consultar%20por%20CI%2FCD%20Security%20Gate%20Express%20con%20Vulpy%20v2.0." target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">WhatsApp ↗</a>
+        <a href="../assets/vulpy-sample-report.html" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm">Reporte de muestra ↗</a>
+        <a href="https://wa.me/5493547604733?text=Hola%20Miguel%2C%20quiero%20consultar%20por%20CI%2FCD%20Security%20Gate%20Express%20con%20Vulpy%20v2.2." target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">WhatsApp ↗</a>
         <a href="mailto:migueltejada.86.arg@gmail.com?subject=Consulta%20CI%2FCD%20Security%20Gate%20Express" class="btn btn-ghost btn-sm">Email</a>
       </div>
     </div>
