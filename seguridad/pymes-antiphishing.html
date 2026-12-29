@@ -1,0 +1,1511 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blindaje &amp; Capacitación Anti-Phishing para PyMEs y Estudios | Miguel Tejada</title>
+  <meta name="description" content="Protegé tu estudio contable, jurídico, clínica, inmobiliaria o comercio de estafas por WhatsApp, correos truchos de ARCA/AFIP y secuestro de archivos. Presencial en Alta Gracia y Córdoba Capital, remoto en toda Argentina.">
+  <meta name="theme-color" content="#020306">
+  <meta property="og:title" content="Blindaje &amp; Capacitación Anti-Phishing para PyMEs y Estudios — Miguel Tejada">
+  <meta property="og:description" content="Ordenamos las PCs, el WhatsApp Business, el correo corporativo y los backups 3-2-1 de tu estudio sin frenar el trabajo, y entrenamos a tu equipo en 90 minutos contra estafas reales de Argentina.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://migueltejada.dev/seguridad/pymes-antiphishing.html">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #020306;
+      --bg-alt: rgba(7, 10, 18, 0.72);
+      --surface: rgba(11, 14, 24, 0.84);
+      --surface-hover: rgba(18, 24, 40, 0.92);
+      --ink: #f5f7fc;
+      --ink-muted: #a6b2c7;
+      --ink-dim: #738099;
+      --line: rgba(245, 247, 252, 0.11);
+      --line-strong: rgba(0, 229, 255, 0.28);
+      --accent-cyber: #00ff9d;
+      --accent-software: #00e5ff;
+      --accent-danger: #ff4d6d;
+      --accent-warn: #ffb703;
+      --brand-gradient: linear-gradient(90deg, #00ff9d 0%, #00e5ff 48%, #6688ff 100%);
+      --font-display: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+      --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 18px;
+      --max-width: 1120px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg);
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.65;
+      color: var(--ink);
+      background:
+        radial-gradient(ellipse 75% 42% at 50% -8%, rgba(0, 255, 157, 0.11), transparent 64%),
+        radial-gradient(ellipse 55% 36% at 88% 12%, rgba(0, 229, 255, 0.08), transparent 62%),
+        var(--bg);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 100;
+      opacity: 0.028;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    a { color: inherit; text-decoration: none; }
+    h1, h2, h3, h4 { font-family: var(--font-display); margin: 0; color: var(--ink); }
+    p { margin: 0; }
+    code {
+      font-family: var(--font-mono);
+      font-size: 0.86em;
+      color: var(--accent-software);
+      background: rgba(0, 229, 255, 0.07);
+      padding: 0.12rem 0.36rem;
+      border-radius: 5px;
+      white-space: nowrap;
+    }
+
+    .container {
+      width: min(100% - 2.5rem, var(--max-width));
+      margin-inline: auto;
+    }
+
+    /* Sticky Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(2, 3, 6, 0.84);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .header-inner {
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      min-width: 0;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: var(--font-display);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      font-size: 0.96rem;
+      white-space: nowrap;
+    }
+
+    .brand-mark {
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      background: var(--brand-gradient);
+      box-shadow: 0 0 12px rgba(0, 229, 255, 0.55);
+    }
+
+    .brand-tld {
+      font-family: var(--font-mono);
+      font-weight: 500;
+      font-size: 0.84rem;
+      color: var(--accent-software);
+      margin-left: -0.35rem;
+    }
+
+    .back-link {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--accent-cyber);
+      transition: opacity 0.18s ease;
+      white-space: nowrap;
+    }
+
+    .back-link .back-short { display: none; }
+    .back-link:hover { text-decoration: underline; }
+
+    .header-nav {
+      display: flex;
+      align-items: center;
+      gap: 1.05rem;
+      font-size: 0.86rem;
+      color: var(--ink-muted);
+    }
+
+    .header-nav a { white-space: nowrap; }
+    .header-nav a:hover { color: var(--ink); }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      max-width: 100%;
+      padding: 0.72rem 1.25rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.92rem;
+      font-weight: 600;
+      border: 1px solid var(--line);
+      cursor: pointer;
+      transition: transform 0.18s ease, background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+      white-space: nowrap;
+      text-align: center;
+    }
+
+    .btn:hover { transform: translateY(-1px); }
+
+    .btn-primary {
+      background: var(--accent-cyber);
+      color: #03120c;
+      border-color: transparent;
+    }
+
+    .btn-primary:hover { background: #33ffb0; }
+
+    .btn-secondary {
+      background: rgba(0, 229, 255, 0.11);
+      color: var(--ink);
+      border-color: rgba(0, 229, 255, 0.34);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(0, 229, 255, 0.18);
+      border-color: var(--accent-software);
+    }
+
+    .btn-ghost {
+      background: rgba(11, 14, 24, 0.75);
+      color: var(--ink);
+      border-color: var(--line);
+    }
+
+    .btn-ghost:hover {
+      border-color: rgba(0, 255, 157, 0.45);
+      background: var(--surface-hover);
+    }
+
+    .btn-sm {
+      padding: 0.48rem 0.92rem;
+      font-size: 0.83rem;
+    }
+
+    /* Sections */
+    .section {
+      padding: 4.5rem 0;
+    }
+
+    .section-alt {
+      background: var(--bg-alt);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .section-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent-cyber);
+      margin-bottom: 0.65rem;
+    }
+
+    .section-title {
+      font-size: clamp(1.65rem, 3vw, 2.35rem);
+      letter-spacing: -0.025em;
+      line-height: 1.18;
+      margin-bottom: 0.75rem;
+    }
+
+    .section-sub {
+      color: var(--ink-muted);
+      font-size: 1.02rem;
+      max-width: 68ch;
+      margin-bottom: 2.25rem;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 4.5rem 0 4rem;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.92fr);
+      gap: 2.25rem;
+      align-items: center;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.05rem, 4vw, 3.1rem);
+      line-height: 1.09;
+      letter-spacing: -0.03em;
+      margin-bottom: 1.1rem;
+    }
+
+    .hero-lead {
+      font-size: 1.06rem;
+      color: var(--ink-muted);
+      max-width: 58ch;
+      margin-bottom: 1.65rem;
+    }
+
+    .hero-lead strong { color: var(--ink); }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .hero-proof {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem 1.25rem;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--ink-dim);
+    }
+
+    .hero-proof span strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    /* Hero Semáforo Preview Card */
+    .semaforo-card {
+      background: rgba(9, 12, 22, 0.92);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      backdrop-filter: blur(14px);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+
+    .semaforo-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      padding: 0.78rem 1.1rem;
+      border-bottom: 1px solid var(--line);
+      background: rgba(15, 20, 34, 0.92);
+      font-family: var(--font-mono);
+      font-size: 0.73rem;
+      color: var(--ink-muted);
+    }
+
+    .status-chip {
+      font-family: var(--font-mono);
+      font-size: 0.69rem;
+      font-weight: 600;
+      padding: 0.22rem 0.62rem;
+      border-radius: 999px;
+      background: rgba(0, 255, 157, 0.14);
+      color: var(--accent-cyber);
+      border: 1px solid rgba(0, 255, 157, 0.35);
+      white-space: nowrap;
+    }
+
+    .semaforo-body {
+      padding: 1.15rem 1.2rem 1.25rem;
+      display: grid;
+      gap: 0.85rem;
+    }
+
+    .semaforo-rows {
+      display: grid;
+      gap: 0.55rem;
+    }
+
+    .s-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.65rem 0.82rem;
+      border-radius: var(--radius-sm);
+      background: rgba(2, 4, 10, 0.78);
+      border: 1px solid var(--line);
+      font-size: 0.86rem;
+    }
+
+    .s-row-label {
+      color: var(--ink);
+      font-weight: 500;
+    }
+
+    .s-row-sub {
+      display: block;
+      font-size: 0.76rem;
+      color: var(--ink-dim);
+    }
+
+    .s-transition {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      flex-shrink: 0;
+      font-family: var(--font-mono);
+      font-size: 0.69rem;
+      font-weight: 600;
+    }
+
+    .tag-red {
+      padding: 0.18rem 0.48rem;
+      border-radius: 999px;
+      background: rgba(255, 77, 109, 0.15);
+      color: #ff8fa3;
+      border: 1px solid rgba(255, 77, 109, 0.35);
+    }
+
+    .tag-warn {
+      padding: 0.18rem 0.48rem;
+      border-radius: 999px;
+      background: rgba(255, 183, 3, 0.14);
+      color: #ffd166;
+      border: 1px solid rgba(255, 183, 3, 0.35);
+    }
+
+    .tag-ok {
+      padding: 0.18rem 0.48rem;
+      border-radius: 999px;
+      background: rgba(0, 255, 157, 0.14);
+      color: var(--accent-cyber);
+      border: 1px solid rgba(0, 255, 157, 0.35);
+    }
+
+    .semaforo-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      padding-top: 0.25rem;
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+    }
+
+    /* Problems Grid */
+    .problems-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.25rem;
+    }
+
+    .problem-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 1.5rem 1.55rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      backdrop-filter: blur(10px);
+      transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .problem-card:hover {
+      transform: translateY(-2px);
+      background: var(--surface-hover);
+      border-color: rgba(0, 229, 255, 0.26);
+    }
+
+    .problem-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.73rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #ff8fa3;
+    }
+
+    .problem-card h3 {
+      font-size: 1.18rem;
+      letter-spacing: -0.015em;
+    }
+
+    .problem-card p {
+      font-size: 0.94rem;
+      color: var(--ink-muted);
+    }
+
+    .problem-fix {
+      margin-top: auto;
+      padding: 0.72rem 0.9rem;
+      border-radius: var(--radius-sm);
+      background: rgba(0, 255, 157, 0.06);
+      border: 1px solid rgba(0, 255, 157, 0.22);
+      font-size: 0.88rem;
+      color: #d6fce9;
+    }
+
+    .problem-fix strong { color: var(--accent-cyber); }
+
+    /* Included Grid */
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.15rem;
+    }
+
+    .pillar-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 1.45rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      backdrop-filter: blur(10px);
+      transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .pillar-card:hover {
+      transform: translateY(-2px);
+      background: var(--surface-hover);
+      border-color: rgba(0, 255, 157, 0.28);
+    }
+
+    .pillar-card.is-wide {
+      grid-column: span 2;
+    }
+
+    .pillar-num {
+      font-family: var(--font-mono);
+      font-size: 0.73rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent-cyber);
+    }
+
+    .pillar-card h3 {
+      font-size: 1.14rem;
+      letter-spacing: -0.015em;
+    }
+
+    .pillar-card p {
+      font-size: 0.93rem;
+      color: var(--ink-muted);
+      line-height: 1.58;
+    }
+
+    .pillar-meta {
+      margin-top: auto;
+      padding-top: 0.45rem;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--accent-software);
+    }
+
+    /* Credibility Note (Trajectoria docente sobria) */
+    .trainer-strip {
+      margin-top: 1.65rem;
+      padding: 1.3rem 1.55rem;
+      border-radius: var(--radius-md);
+      background: rgba(11, 16, 28, 0.85);
+      border: 1px solid rgba(0, 229, 255, 0.24);
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) minmax(0, 0.8fr);
+      gap: 1.25rem;
+      align-items: center;
+    }
+
+    .trainer-strip h3 {
+      font-size: 1.08rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .trainer-strip p {
+      font-size: 0.92rem;
+      color: var(--ink-muted);
+    }
+
+    .trainer-strip strong { color: var(--ink); }
+
+    .trainer-metrics {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.65rem;
+    }
+
+    .t-metric {
+      background: rgba(2, 3, 6, 0.62);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      padding: 0.75rem 0.85rem;
+    }
+
+    .t-metric strong {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 1.22rem;
+      color: var(--accent-cyber);
+      line-height: 1.15;
+    }
+
+    .t-metric span {
+      font-size: 0.76rem;
+      color: var(--ink-muted);
+    }
+
+    /* 4-step Flow */
+    .flow-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1.1rem;
+    }
+
+    .flow-step {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 1.35rem 1.3rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .flow-time {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--accent-cyber);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .flow-step h3 {
+      font-size: 1.04rem;
+      letter-spacing: -0.01em;
+    }
+
+    .flow-step p {
+      font-size: 0.89rem;
+      color: var(--ink-muted);
+      line-height: 1.55;
+    }
+
+    /* Sample Report Spotlight */
+    .sample-box {
+      background: rgba(11, 16, 28, 0.88);
+      border: 1px solid rgba(0, 255, 157, 0.28);
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.9fr);
+      gap: 1.75rem;
+      align-items: center;
+      backdrop-filter: blur(12px);
+    }
+
+    .sample-box h3 {
+      font-size: 1.45rem;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.65rem;
+    }
+
+    .sample-box p {
+      color: var(--ink-muted);
+      font-size: 0.96rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .sample-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .sample-stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.75rem;
+    }
+
+    .sample-stat {
+      background: rgba(2, 3, 6, 0.6);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 0.95rem 1rem;
+    }
+
+    .sample-stat strong {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 1.32rem;
+      color: var(--ink);
+      line-height: 1.15;
+    }
+
+    .sample-stat span {
+      font-family: var(--font-mono);
+      font-size: 0.73rem;
+      color: var(--ink-muted);
+    }
+
+    /* Pricing Plans */
+    .plans-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.25rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .plan-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 1.7rem 1.55rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.95rem;
+      backdrop-filter: blur(12px);
+      transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .plan-card:hover {
+      transform: translateY(-2px);
+      background: var(--surface-hover);
+      border-color: rgba(245, 247, 252, 0.22);
+    }
+
+    .plan-card.is-featured {
+      border-color: rgba(0, 255, 157, 0.42);
+      background: rgba(12, 21, 30, 0.9);
+    }
+
+    .plan-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .plan-tier {
+      font-family: var(--font-mono);
+      font-size: 0.73rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent-cyber);
+    }
+
+    .plan-sla {
+      font-family: var(--font-mono);
+      font-size: 0.73rem;
+      color: var(--ink-dim);
+    }
+
+    .plan-card h3 {
+      font-size: 1.22rem;
+      line-height: 1.25;
+    }
+
+    .plan-price {
+      font-family: var(--font-display);
+      font-size: 1.8rem;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+      line-height: 1.2;
+    }
+
+    .plan-price span {
+      display: block;
+      margin-top: 0.22rem;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 400;
+      color: var(--ink-muted);
+    }
+
+    .plan-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.52rem;
+      color: var(--ink-muted);
+      font-size: 0.91rem;
+    }
+
+    .plan-list li {
+      position: relative;
+      padding-left: 1.15rem;
+    }
+
+    .plan-list li::before {
+      content: '—';
+      position: absolute;
+      left: 0;
+      color: var(--accent-cyber);
+      font-family: var(--font-mono);
+    }
+
+    .plan-list strong { color: var(--ink); }
+
+    .plan-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-top: auto;
+      padding-top: 0.65rem;
+    }
+
+    .plan-cta .btn {
+      font-size: 0.86rem;
+      padding: 0.64rem 1rem;
+    }
+
+    .commercial-meta {
+      display: grid;
+      gap: 0.55rem;
+      padding: 1.25rem 1.45rem;
+      background: rgba(11, 14, 24, 0.78);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      font-size: 0.9rem;
+      color: var(--ink-muted);
+    }
+
+    .commercial-meta strong { color: var(--ink); }
+
+    /* FAQ */
+    .faq-list {
+      display: grid;
+      gap: 0.85rem;
+      max-width: 820px;
+    }
+
+    .faq-item {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 1.1rem 1.3rem;
+    }
+
+    .faq-item[open] {
+      border-color: rgba(0, 229, 255, 0.32);
+    }
+
+    .faq-item summary {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 1.02rem;
+      color: var(--ink);
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .faq-item summary::-webkit-details-marker { display: none; }
+
+    .faq-item summary::after {
+      content: '+';
+      font-family: var(--font-mono);
+      color: var(--accent-cyber);
+      font-size: 1.15rem;
+      flex-shrink: 0;
+    }
+
+    .faq-item[open] summary::after { content: '−'; }
+
+    .faq-item p {
+      margin-top: 0.75rem;
+      color: var(--ink-muted);
+      font-size: 0.94rem;
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: 1px solid var(--line);
+      padding: 2.5rem 0 3.2rem;
+      background: rgba(2, 3, 6, 0.92);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1.25rem;
+    }
+
+    .footer-meta {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--ink-dim);
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    @media (max-width: 960px) {
+      .hero-grid,
+      .sample-box,
+      .problems-grid,
+      .trainer-strip {
+        grid-template-columns: 1fr;
+      }
+
+      .pillars-grid,
+      .plans-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .pillar-card.is-wide { grid-column: span 2; }
+
+      .flow-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .header-nav { display: none; }
+    }
+
+    @media (max-width: 680px) {
+      .pillars-grid,
+      .plans-grid,
+      .flow-grid,
+      .sample-stats,
+      .trainer-metrics {
+        grid-template-columns: 1fr;
+      }
+
+      .pillar-card.is-wide { grid-column: span 1; }
+      .hero { padding: 3rem 0 2.75rem; }
+      .section { padding: 3.25rem 0; }
+      .sample-box { padding: 1.4rem; }
+      .btn { white-space: normal; }
+      .s-row { flex-direction: column; align-items: flex-start; }
+      .header-left { width: 100%; justify-content: space-between; gap: 0.75rem; }
+      .back-link { font-size: 0.76rem; }
+      .back-link .back-full { display: none; }
+      .back-link .back-short { display: inline; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .btn, .problem-card, .pillar-card, .plan-card { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="header-left">
+        <a href="../index.html#auditorias" class="brand" aria-label="Miguel Tejada — Volver a Auditorías">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <span>MIGUEL TEJADA</span>
+          <span class="brand-tld">.dev</span>
+        </a>
+        <a href="../index.html#auditorias" class="back-link"><span class="back-full">← migueltejada.dev#auditorias</span><span class="back-short">← #auditorias</span></a>
+      </div>
+
+      <nav class="header-nav" aria-label="Secciones de esta página">
+        <a href="#problemas">Qué resolvemos</a>
+        <a href="#que-incluye">Qué incluye</a>
+        <a href="#muestra">Informe Semáforo</a>
+        <a href="#planes">Planes</a>
+        <a href="#faq">Dudas</a>
+        <a
+          href="https://wa.me/5493547604733?text=Hola%20Miguel%2C%20quiero%20consultar%20por%20el%20Pack%20de%20Blindaje%20y%20Taller%20Anti-Phishing%20para%20mi%20estudio%20o%20PyME."
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-primary btn-sm"
+          id="btn-header-wa"
+        >
+          Consultar ↗
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero" id="inicio">
+      <div class="container hero-grid">
+        <div>
+          <p class="section-kicker">ALTA GRACIA · CÓRDOBA CAPITAL (PRESENCIAL) · ARGENTINA (REMOTO)</p>
+          <h1>Protegé tu estudio o PyME de estafas por WhatsApp, correos truchos y secuestro de archivos.</h1>
+          <p class="hero-lead">
+            Pensado para <strong>estudios contables, jurídicos, clínicas, inmobiliarias y comercios</strong> sin área de sistemas propia.
+            Ordenamos tus PCs Windows, WhatsApp Business, correo y copias de seguridad <strong>sin frenar la oficina</strong>, y entrenamos
+            a tu equipo en <strong>90 minutos</strong> con ejemplos reales de Argentina.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#planes" class="btn btn-primary" id="btn-hero-planes">Ver planes (desde USD 120) ↓</a>
+            <a
+              href="../assets/pyme-semaforo-sample.html"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-secondary"
+              id="btn-hero-sample"
+            >
+              Ver Informe Semáforo ↗
+            </a>
+            <a
+              href="https://wa.me/5493547604733?text=Hola%20Miguel%2C%20quiero%20consultar%20por%20el%20Blindaje%20y%20Taller%20Anti-Phishing%20para%20nuestro%20estudio%2FPyME."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-ghost"
+              id="btn-hero-wa"
+            >
+              Hablar por WhatsApp ↗
+            </a>
+          </div>
+
+          <div class="hero-proof">
+            <span><strong>0 hs</strong> de oficina frenada</span>
+            <span><strong>Factura C</strong> · Pago en ARS o USD</span>
+            <span><strong>1 página</strong> Informe Semáforo claro</span>
+          </div>
+        </div>
+
+        <!-- Semáforo visual claro para dueños -->
+        <aside class="semaforo-card" aria-label="Vista previa del Semáforo de Seguridad PyME">
+          <div class="semaforo-bar">
+            <span>Semáforo de Seguridad PyME · Resumen</span>
+            <span class="status-chip">Sin tecnicismos</span>
+          </div>
+          <div class="semaforo-body">
+            <div class="semaforo-rows">
+              <div class="s-row">
+                <div>
+                  <span class="s-row-label">WhatsApp Business y 2FA</span>
+                  <span class="s-row-sub">PIN de 6 dígitos + sesiones limpias</span>
+                </div>
+                <span class="s-transition"><span class="tag-red">ROJO</span> → <span class="tag-ok">VERDE</span></span>
+              </div>
+
+              <div class="s-row">
+                <div>
+                  <span class="s-row-label">Copias de seguridad 3-2-1</span>
+                  <span class="s-row-sub">Resguardo probado contra secuestro de archivos</span>
+                </div>
+                <span class="s-transition"><span class="tag-red">ROJO</span> → <span class="tag-ok">VERDE</span></span>
+              </div>
+
+              <div class="s-row">
+                <div>
+                  <span class="s-row-label">Correo del estudio</span>
+                  <span class="s-row-sub">Candados contra facturas y CBU truchos</span>
+                </div>
+                <span class="s-transition"><span class="tag-red">ROJO</span> → <span class="tag-ok">VERDE</span></span>
+              </div>
+
+              <div class="s-row">
+                <div>
+                  <span class="s-row-label">PCs Windows y contraseñas</span>
+                  <span class="s-row-sub">Antivirus, Firewall y cuenta diaria estándar</span>
+                </div>
+                <span class="s-transition"><span class="tag-warn">AMAR.</span> → <span class="tag-ok">VERDE</span></span>
+              </div>
+
+              <div class="s-row">
+                <div>
+                  <span class="s-row-label">Equipo capacitado (90 min)</span>
+                  <span class="s-row-sub">Casos ARCA, WhatsApp, CBU + Póster 5 Reglas</span>
+                </div>
+                <span class="s-transition"><span class="tag-warn">AMAR.</span> → <span class="tag-ok">VERDE</span></span>
+              </div>
+            </div>
+
+            <div class="semaforo-foot">
+              <span>Entendés el estado real de tu estudio en 2 minutos.</span>
+              <a href="../assets/pyme-semaforo-sample.html" target="_blank" rel="noopener noreferrer" style="color:var(--accent-cyber);font-weight:600">
+                Ver muestra completa ↗
+              </a>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Problemas reales -->
+    <section class="section section-alt" id="problemas">
+      <div class="container">
+        <p class="section-kicker">01 / PROBLEMAS REALES QUE RESOLVEMOS</p>
+        <h2 class="section-title">Las 4 estafas que más golpean hoy a estudios y comercios en Córdoba.</h2>
+        <p class="section-sub">
+          Los estafadores no atacan solo a bancos grandes: apuntan a estudios profesionales, clínicas e inmobiliarias porque manejan
+          datos sensibles, pagos diarios y un WhatsApp en el que sus clientes confían.
+        </p>
+
+        <div class="problems-grid">
+          <article class="problem-card">
+            <span class="problem-kicker">ESTAFA #1 · WHATSAPP BUSINESS</span>
+            <h3>Secuestro del WhatsApp por el código de 6 dígitos</h3>
+            <p>
+              Llaman a recepción haciéndose pasar por un turno, un correo o un cliente y piden un código que llegó por SMS. En 30 segundos
+              toman el número del estudio y le piden transferencias a toda tu agenda de clientes.
+            </p>
+            <div class="problem-fix">
+              <strong>Cómo lo frenamos:</strong> Activamos verificación en dos pasos con PIN, limpiamos sesiones abiertas y entrenamos al equipo para cortar de inmediato ante cualquier pedido de código.
+            </div>
+          </article>
+
+          <article class="problem-card">
+            <span class="problem-kicker">ESTAFA #2 · CORREOS TRUCHOS &amp; CBU</span>
+            <h3>Falsas intimaciones de ARCA/AFIP y cambios de CBU</h3>
+            <p>
+              Llegan correos muy creíbles con supuestos embargos de ARCA/AFIP (con adjuntos maliciosos) o facturas casi idénticas a las de
+              un proveedor avisando "cambiamos el CBU, transferí hoy a esta nueva cuenta".
+            </p>
+            <div class="problem-fix">
+              <strong>Cómo lo frenamos:</strong> Cerramos tu dominio corporativo contra suplantación (SPF/DMARC) e instalamos la regla obligatoria de confirmación telefónica ante todo cambio de CBU.
+            </div>
+          </article>
+
+          <article class="problem-card">
+            <span class="problem-kicker">ESTAFA #3 · SECUESTRO DE ARCHIVOS</span>
+            <h3>Un clic malicioso que bloquea carpetas, expedientes y facturación</h3>
+            <p>
+              Alguien abre una factura falsa en una PC que trabaja con permisos de Administrador y sin copia desconectada. En minutos se
+              cifran todos los archivos del estudio y piden rescate para devolverlos.
+            </p>
+            <div class="problem-fix">
+              <strong>Cómo lo frenamos:</strong> Separamos la cuenta diaria de la de Administrador, endurecemos Windows y armamos copias de seguridad 3-2-1 con prueba real de recuperación.
+            </div>
+          </article>
+
+          <article class="problem-card">
+            <span class="problem-kicker">ESTAFA #4 · LINKS BANCARIOS Y CLAVES REPETIDAS</span>
+            <h3>Páginas clonadas en Google, QR falsos y claves en papelitos</h3>
+            <p>
+              Entrar al homebanking desde un anuncio pago de Google o repetir la misma contraseña en el mail, el banco y las redes alcanza
+              para que un solo descuido comprometa todas las cuentas del negocio.
+            </p>
+            <div class="problem-fix">
+              <strong>Cómo lo frenamos:</strong> Implementamos un gestor de contraseñas simple (Bitwarden), doble verificación en bancos/Mercado Pago y hábitos seguros en el taller práctico.
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Qué incluye -->
+    <section class="section" id="que-incluye">
+      <div class="container">
+        <p class="section-kicker">02 / QUÉ INCLUYE EL BLINDAJE + EL TALLER</p>
+        <h2 class="section-title">Tecnología bien ordenada + personas preparadas, en criollo.</h2>
+        <p class="section-sub">
+          No te dejamos un manual técnico incomprensible ni te vendemos licencias caras. Dejamos lo esencial funcionando bien y a tu
+          equipo sabiendo exactamente cómo reaccionar.
+        </p>
+
+        <div class="pillars-grid">
+          <article class="pillar-card">
+            <span class="pillar-num">BLINDAJE 01 · PCS WINDOWS</span>
+            <h3>Diagnóstico seguro y orden de cada PC</h3>
+            <p>
+              Corremos una revisión <strong>100% solo lectura</strong> (no borra ni cambia nada) para chequear antivirus, Firewall en los 3 perfiles,
+              actualizaciones, accesos remotos abiertos y protocolos riesgosos. Luego dejamos cada puesto ordenado y con usuario diario estándar.
+            </p>
+            <span class="pillar-meta">Defender · Firewall · Usuario Estándar · BitLocker</span>
+          </article>
+
+          <article class="pillar-card">
+            <span class="pillar-num">BLINDAJE 02 · CUENTAS Y WHATSAPP</span>
+            <h3>Claves seguras y doble verificación (2FA)</h3>
+            <p>
+              Pasamos de los papelitos y claves repetidas a un gestor simple para el estudio, y activamos la doble verificación en
+              <strong>WhatsApp Business, Gmail / Microsoft 365, bancos y Mercado Pago</strong> con códigos de respaldo físicos bien guardados.
+            </p>
+            <span class="pillar-meta">Bitwarden · WhatsApp PIN · Gmail / M365 · Bancos</span>
+          </article>
+
+          <article class="pillar-card">
+            <span class="pillar-num">BLINDAJE 03 · RESGUARDO</span>
+            <h3>Copias de seguridad 3-2-1 probadas</h3>
+            <p>
+              Armamos un esquema simple para tus expedientes, carpetas de clientes, SIAP o historias clínicas: copia automática en la nube
+              con historial de versiones + copia desconectada semanal, <strong>probando en vivo que los archivos se recuperan bien</strong>.
+            </p>
+            <span class="pillar-meta">3 copias · 2 soportes · 1 desconectada</span>
+          </article>
+
+          <article class="pillar-card">
+            <span class="pillar-num">BLINDAJE 04 · CORREO CORPORATIVO</span>
+            <h3>Candados contra facturas truchas</h3>
+            <p>
+              Configuramos paso a paso los registros de seguridad de tu dominio (SPF, DKIM y DMARC) para que nadie pueda mandar correos
+              haciéndose pasar por <code>@tuestudio.com.ar</code> y tus envíos reales lleguen mejor a tus clientes.
+            </p>
+            <span class="pillar-meta">Anti-suplantación · Implementación gradual segura</span>
+          </article>
+
+          <article class="pillar-card is-wide">
+            <span class="pillar-num">CAPACITACIÓN · 90 MINUTOS PRESENCIAL O MEET</span>
+            <h3>Taller Práctico Anti-Phishing para todo el equipo + Póster "5 Reglas de Oro"</h3>
+            <p>
+              Una sesión dinámica y participativa (hasta 15 personas) sin jerga informática. Analizamos capturas reales de estafas en
+              Argentina —<strong>correos truchos de ARCA/AFIP, robo de WhatsApp por código de 6 dígitos, cambios falsos de CBU, anuncios bancarios
+              clonados y QR adulterados</strong>— y dejamos instalado un protocolo claro de "Primeros 10 minutos" si alguien llega a hacer clic.
+              Incluye la hoja imprimible de <strong>5 Reglas de Oro</strong> para pegar en la oficina.
+            </p>
+            <span class="pillar-meta">90 min reloj · Ejemplos locales reales · Póster imprimible incluido</span>
+          </article>
+        </div>
+
+        <!-- Respaldo docente sobrio -->
+        <div class="trainer-strip">
+          <div>
+            <p class="section-kicker" style="margin-bottom:0.35rem">POR QUÉ ESTE TALLER FUNCIONA CON EQUIPOS NO TÉCNICOS</p>
+            <h3>Experiencia real formando personas para reaccionar bien bajo presión.</h3>
+            <p>
+              Además de trabajar en seguridad informática y desarrollo de software, cuento con <strong>más de 15 años de trayectoria en
+              prevención y emergencias</strong> y <strong>más de 200 personas capacitadas de forma presencial en planta industrial</strong>
+              (Córdoba y Alta Gracia). Ese oficio docente hace la diferencia: hablamos en claro, entrenamos con situaciones reales y
+              convertimos la prevención en hábitos simples que el equipo recuerda el lunes a la mañana.
+            </p>
+          </div>
+          <div class="trainer-metrics">
+            <div class="t-metric">
+              <strong>+15 años</strong>
+              <span>en prevención y emergencias</span>
+            </div>
+            <div class="t-metric">
+              <strong>+200</strong>
+              <span>personas capacitadas presencial</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cómo trabajamos -->
+    <section class="section section-alt" id="proceso">
+      <div class="container">
+        <p class="section-kicker">03 / CÓMO TRABAJAMOS SIN FRENAR TU OFICINA</p>
+        <h2 class="section-title">Cuatro pasos simples, transparentes y sin sorpresas.</h2>
+        <p class="section-sub">
+          Coordinamos cada visita o sesión remota alrededor de tus horarios de atención al público para que nadie pierda horas de trabajo.
+        </p>
+
+        <div class="flow-grid">
+          <article class="flow-step">
+            <span class="flow-time">PASO 01 · 15 MIN</span>
+            <h3>Charla breve y alcance cerrado</h3>
+            <p>
+              Vemos cuántas PCs y personas tiene el estudio, definimos el pack ideal y te pasamos presupuesto cerrado en pesos o USD con Factura C.
+            </p>
+          </article>
+
+          <article class="flow-step">
+            <span class="flow-time">PASO 02 · SOLO LECTURA</span>
+            <h3>Foto inicial sin tocar archivos</h3>
+            <p>
+              Relevamos cada PC Windows en modo solo lectura para detectar riesgos reales antes de aplicar un solo cambio.
+            </p>
+          </article>
+
+          <article class="flow-step">
+            <span class="flow-time">PASO 03 · IMPLEMENTACIÓN</span>
+            <h3>Blindaje + Taller de 90 min</h3>
+            <p>
+              Dejamos PCs, WhatsApp Business, correo y backups 3-2-1 protegidos, y damos la capacitación práctica a tu equipo.
+            </p>
+          </article>
+
+          <article class="flow-step">
+            <span class="flow-time">PASO 04 · ENTREGA</span>
+            <h3>Informe Semáforo y Póster</h3>
+            <p>
+              Recibís el <strong>Informe Semáforo de 1 página</strong> (Antes vs. Después) y la hoja de 5 Reglas de Oro lista para pegar en la oficina.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Muestra del Informe Semáforo -->
+    <section class="section" id="muestra">
+      <div class="container">
+        <div class="sample-box">
+          <div>
+            <p class="section-kicker">04 / MUESTRA REAL DEL ENTREGABLE</p>
+            <h3>Mirá el Informe "Semáforo de Seguridad PyME" de 1 página.</h3>
+            <p>
+              Cero planillas técnicas imposibles de leer. Al terminar te entregamos una sola hoja imprimible con el estado
+              <strong>Antes vs. Después</strong> en Rojo, Amarillo y Verde para que vos y tus socios sepan exactamente qué quedó protegido
+              y qué hábitos simples mantener cada semana.
+            </p>
+            <div class="sample-actions">
+              <a
+                href="../assets/pyme-semaforo-sample.html"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-primary"
+                id="btn-open-semaforo-sample"
+              >
+                Abrir muestra del Informe Semáforo (HTML/PDF) ↗
+              </a>
+              <a
+                href="https://wa.me/5493547604733?text=Hola%20Miguel%2C%20vi%20la%20muestra%20del%20Informe%20Sem%C3%A1foro%20y%20quiero%20consultar%20para%20mi%20estudio."
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-ghost"
+              >
+                Pedir uno para mi estudio ↗
+              </a>
+            </div>
+          </div>
+
+          <div class="sample-stats">
+            <div class="sample-stat">
+              <strong style="color:#00ff9d">4 → 0</strong>
+              <span>Alertas rojas al finalizar</span>
+            </div>
+            <div class="sample-stat">
+              <strong style="color:#00e5ff">1 página</strong>
+              <span>Lenguaje claro e imprimible</span>
+            </div>
+            <div class="sample-stat">
+              <strong>7 áreas</strong>
+              <span>PCs, WhatsApp, Mail, Backups</span>
+            </div>
+            <div class="sample-stat">
+              <strong>5 Reglas</strong>
+              <span>Póster anti-estafas de oficina</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Planes -->
+    <section class="section section-alt" id="planes">
+      <div class="container">
+        <p class="section-kicker">05 / PLANES CLAROS · CÓRDOBA PRESENCIAL Y ARGENTINA REMOTO</p>
+        <h2 class="section-title">Elegí la modalidad que mejor encaja con tu estudio o empresa.</h2>
+        <p class="section-sub">
+          Valores de referencia en USD, abonables en <strong>pesos argentinos (ARS) al tipo de cambio del día</strong>, con Factura C,
+          transferencia bancaria o Mercado Pago. Si buscás auditorías web o de servidores, mirá
+          <a href="../index.html#auditorias" style="color:var(--accent-cyber);text-decoration:underline">migueltejada.dev#auditorias</a>.
+        </p>
+
+        <div class="plans-grid">
+          <!-- Modalidad 1 -->
+          <article class="plan-card" id="plan-taller">
+            <div class="plan-top">
+              <span class="plan-tier">OPCIÓN 01 · CAPACITACIÓN</span>
+              <span class="plan-sla">90 min · hasta 15 pers.</span>
+            </div>
+            <h3>Taller Anti-Phishing 90 min</h3>
+            <p class="plan-price">USD 120 – 150 <span>Remoto USD 120 · Presencial AG/Cba USD 150 (o equiv. ARS)</span></p>
+            <ul class="plan-list">
+              <li><strong>Presencial</strong> en tu oficina (Alta Gracia / Córdoba Capital) o <strong>remoto en vivo</strong> por Google Meet para todo el país.</li>
+              <li>Casos reales de Argentina: <strong>ARCA/AFIP, secuestro de WhatsApp (6 dígitos), cambios de CBU, links bancarios y QR falsos</strong>.</li>
+              <li>Dinámica práctica <em>"¿Real o Trucho?"</em> + protocolo claro de <strong>Primeros 10 minutos</strong> ante un incidente.</li>
+              <li>Incluye <strong>Póster imprimible "5 Reglas de Oro"</strong> para pegar en la oficina + guía digital de respaldo.</li>
+            </ul>
+            <div class="plan-cta">
+              <a
+                href="https://wa.me/5493547604733?text=Hola%20Miguel%2C%20quiero%20consultar%20por%20el%20Taller%20Anti-Phishing%20de%2090%20minutos%20para%20mi%20equipo."
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-primary"
+                id="cta-wa-taller"
+              >
+                Consultar por WhatsApp ↗
+              </a>
+              <a
+                href="mailto:migueltejada.86.arg@gmail.com?subject=Consulta%20Taller%20Anti-Phishing%2090%20min"
+                class="btn btn-ghost"
+                id="cta-email-taller"
+              >
+                Email
+              </a>
+            </div>
+          </article>
+
+          <!-- Modalidad 2 -->
+          <article class="plan-card is-featured" id="plan-estudio">
+            <div class="plan-top">
+              <span class="plan-tier">OPCIÓN 02 · MÁS ELEGIDO</span>
+              <span class="plan-sla">Hasta 5 PCs</span>
+            </div>
+            <h3>Pack Blindaje Estudio</h3>
+            <p class="plan-price">USD 240 <span>pago único · abonable en ARS al día · Factura C</span></p>
+            <ul class="plan-list">
+              <li>Relevamiento solo lectura y blindaje en <strong>hasta 5 PCs Windows</strong> (Defender, Firewall 3 perfiles, usuario diario estándar, parches y cierre de riesgos).</li>
+              <li><strong>WhatsApp Business + 2FA</strong> en Gmail / Microsoft 365, bancos y Mercado Pago + gestor de contraseñas Bitwarden.</li>
+              <li><strong>Correo corporativo protegido</strong> (SPF / DKIM / DMARC) contra facturas y envíos truchos.</li>
+              <li><strong>Copias de seguridad 3-2-1</strong> probadas + <strong>Informe Ejecutivo Semáforo (1 pág.)</strong> + Póster 5 Reglas.</li>
+            </ul>
+            <div class="plan-cta">
+              <a
+                href="https://wa.me/5493547604733?text=Hola%20Miguel%2C%20quiero%20consultar%20por%20el%20Pack%20Blindaje%20Estudio%20(hasta%205%20PCs)."
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-primary"
+                id="cta-wa-estudio"
+              >
+                Pedir por WhatsApp ↗
+              </a>
+              <a
+                href="mailto:migueltejada.86.arg@gmail.com?subject=Consulta%20Pack%20Blindaje%20Estudio%20(hasta%205%20PCs)"
+                class="btn btn-ghost"
+                id="cta-email-estudio"
+              >
+                Email
+              </a>
+            </div>
+          </article>
+
+          <!-- Modalidad 3 -->
+          <article class="plan-card" id="plan-pyme">
+            <div class="plan-top">
+              <span class="plan-tier">OPCIÓN 03 · INTEGRAL</span>
+              <span class="plan-sla">6 a 15 PCs + Taller</span>
+            </div>
+            <h3>Pack PyME Completo</h3>
+            <p class="plan-price">USD 450 <span>pago único · seguimiento trimestral opcional USD 95</span></p>
+            <ul class="plan-list">
+              <li><strong>Blindaje completo de 6 a 15 PCs Windows</strong> (diagnóstico seguro, cuentas, Firewall, antivirus y cifrado en notebooks).</li>
+              <li>Protección de <strong>correo corporativo, WhatsApp Business, 2FA bancario y copias de seguridad 3-2-1</strong> con prueba real de restauración.</li>
+              <li><strong>Taller Anti-Phishing presencial de 90 min incluido</strong> para todo el equipo + Póster 5 Reglas + Informe Semáforo consolidado.</li>
+              <li><strong>15 días de soporte post-entrega</strong> + opción de <strong>seguimiento trimestral</strong> (revisión de backups, altas/bajas y refresco).</li>
+            </ul>
+            <div class="plan-cta">
+              <a
+                href="https://wa.me/5493547604733?text=Hola%20Miguel%2C%20quiero%20consultar%20por%20el%20Pack%20PyME%20Completo%20(6%20a%2015%20PCs%20%2B%20Taller)."
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-primary"
+                id="cta-wa-pyme"
+              >
+                Pedir por WhatsApp ↗
+              </a>
+              <a
+                href="mailto:migueltejada.86.arg@gmail.com?subject=Consulta%20Pack%20PyME%20Completo%20(6%20a%2015%20PCs)"
+                class="btn btn-ghost"
+                id="cta-email-pyme"
+              >
+                Email
+              </a>
+            </div>
+          </article>
+        </div>
+
+        <div class="commercial-meta">
+          <p>
+            <strong>Medios de pago y facturación:</strong> Pesos argentinos (ARS al tipo de cambio del día) o USD · Transferencia CBU/Alias · Mercado Pago · <strong>Factura C</strong>.
+          </p>
+          <p>
+            <strong>Cobertura y modalidad:</strong> Presencial en <strong>Alta Gracia y Córdoba Capital</strong> (sin viáticos extra) · Resto del interior de Córdoba a coordinar · <strong>100% remoto para PyMEs y estudios de toda Argentina</strong>.
+          </p>
+          <p>
+            <strong>Forma de trabajo:</strong> 50% al reservar fecha / iniciar relevamiento y 50% al entregar el Informe Semáforo y el cierre del taller. Confidencialidad absoluta sobre tus datos y clientes.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section" id="faq">
+      <div class="container">
+        <p class="section-kicker">06 / PREGUNTAS FRECUENTES</p>
+        <h2 class="section-title">Dudas comunes de socios y dueños antes de arrancar.</h2>
+
+        <div class="faq-list" style="margin-top:1.75rem">
+          <details class="faq-item" open>
+            <summary>¿Hay que frenar la oficina o hay riesgo de perder archivos contables / expedientes?</summary>
+            <p>
+              No. El relevamiento inicial es <strong>100% solo lectura</strong> (toma unos 10 minutos por PC y no toca ningún documento). Los
+              ajustes se hacen puesto por puesto o fuera de horas pico, siempre respetando tus programas (SIAP, sistemas contables,
+              impresoras fiscales o gestión de turnos).
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary>Mi equipo no sabe nada de informática, ¿van a entender el taller?</summary>
+            <p>
+              Sí, está diseñado justamente para perfiles no técnicos (recepción, administrativos, profesionales, vendedores). No usamos
+              jerga ni siglas raras: trabajamos con capturas reales de WhatsApp, correos de ARCA/AFIP, cambios de CBU y ejemplos cotidianos
+              de Argentina.
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary>Ya tenemos un técnico que nos arregla las computadoras, ¿esto se pisa con su trabajo?</summary>
+            <p>
+              Para nada, es complementario. No vendemos hardware ni reemplazamos a tu soporte técnico diario: nos enfocamos en
+              seguridad de cuentas, WhatsApp Business, correo anti-facturas truchas, copias 3-2-1 contra ransomware y capacitación
+              humana. Si querés, coordinamos directamente con tu técnico actual.
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary>¿Podemos empezar solo con el Taller de 90 minutos y hacer el Blindaje después?</summary>
+            <p>
+              Sí, totalmente. Muchas oficinas arrancan por el Taller Anti-Phishing para bajar rápido el riesgo de estafas al equipo y al
+              mes siguiente suman el Pack Blindaje Estudio.
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary>¿Se puede pagar en pesos argentinos y emiten factura?</summary>
+            <p>
+              Sí. Los precios de referencia figuran en USD para mantenerse actualizados, pero se presupuestan y abonan en
+              <strong>pesos argentinos (ARS)</strong> por transferencia bancaria o Mercado Pago, con emisión de <strong>Factura C</strong>.
+            </p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <a href="../index.html#auditorias" class="back-link">← Volver a migueltejada.dev#auditorias</a>
+        <p class="footer-meta" style="margin-top:0.4rem">
+          Miguel Ángel Tejada · Seguridad Informática &amp; Capacitación PyME · Alta Gracia / Córdoba · migueltejada.86.arg@gmail.com
+        </p>
+      </div>
+      <div class="footer-links">
+        <a href="../assets/pyme-semaforo-sample.html" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm">Muestra Informe Semáforo ↗</a>
+        <a href="https://wa.me/5493547604733?text=Hola%20Miguel%2C%20quiero%20consultar%20por%20el%20Blindaje%20y%20Taller%20Anti-Phishing%20para%20PyMEs." target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">WhatsApp ↗</a>
+        <a href="mailto:migueltejada.86.arg@gmail.com?subject=Consulta%20Blindaje%20y%20Taller%20Anti-Phishing%20PyMEs" class="btn btn-ghost btn-sm">Email</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

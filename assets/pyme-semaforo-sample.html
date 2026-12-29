@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Semáforo de Seguridad PyME — Muestra de Informe Ejecutivo (1 Página) | Miguel Tejada</title>
+  <meta name="description" content="Muestra real del Informe Ejecutivo Semáforo de Seguridad PyME de 1 página en lenguaje claro: estado Antes vs. Después de PCs Windows, WhatsApp Business, correo, backups 3-2-1 y capacitación anti-estafas." />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --dim: #64748b;
+      --border: #e2e8f0;
+      --green: #15803d;
+      --green-bg: #f0fdf4;
+      --green-border: #bbf7d0;
+      --yellow: #b45309;
+      --yellow-bg: #fffbeb;
+      --yellow-border: #fde68a;
+      --red: #b91c1c;
+      --red-bg: #fef2f2;
+      --red-border: #fecaca;
+      --navy: #0b1324;
+      --navy-2: #16243d;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 24px 18px 40px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .topbar a {
+      color: #0369a1;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .topbar a:hover { text-decoration: underline; }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .sample-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: #e0f2fe;
+      color: #075985;
+      border: 1px solid #bae6fd;
+    }
+
+    .print-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--ink);
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 6px 13px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .print-btn:hover { background: #eef2f6; }
+
+    .sheet {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.06);
+    }
+
+    /* Header */
+    .report-head {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-2) 100%);
+      color: #ffffff;
+      padding: 22px 26px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .report-kicker {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.13em;
+      color: #34d399;
+      font-weight: 700;
+      margin-bottom: 5px;
+    }
+
+    .report-head h1 {
+      margin: 0 0 5px;
+      font-size: 22px;
+      letter-spacing: -0.02em;
+    }
+
+    .report-meta {
+      font-size: 13px;
+      color: #cbd5e1;
+    }
+
+    .traffic-summary {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .status-box {
+      padding: 9px 13px;
+      border-radius: 10px;
+      text-align: center;
+      min-width: 118px;
+    }
+
+    .status-box.before {
+      background: rgba(220, 38, 38, 0.2);
+      border: 1px solid rgba(248, 113, 113, 0.5);
+      color: #fecaca;
+    }
+
+    .status-box.after {
+      background: #15803d;
+      border: 1px solid #4ade80;
+      color: #ffffff;
+    }
+
+    .status-box .lbl {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      opacity: 0.9;
+    }
+
+    .status-box .big {
+      font-size: 15px;
+      font-weight: 800;
+      margin-top: 2px;
+    }
+
+    .status-box .sub {
+      font-size: 11px;
+      opacity: 0.92;
+      margin-top: 1px;
+    }
+
+    .arrow {
+      font-size: 20px;
+      font-weight: 700;
+      color: #34d399;
+    }
+
+    /* Body */
+    .report-body {
+      padding: 20px 26px 22px;
+    }
+
+    .intro-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .stat {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      background: #f8fafc;
+    }
+
+    .stat .k {
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--dim);
+      font-weight: 700;
+    }
+
+    .stat .v {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-top: 2px;
+    }
+
+    .stat.is-green {
+      background: var(--green-bg);
+      border-color: var(--green-border);
+    }
+
+    .stat.is-green .v { color: var(--green); }
+
+    .section-title {
+      font-size: 14px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #334155;
+      margin: 0 0 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .legend {
+      display: flex;
+      gap: 12px;
+      font-size: 11.5px;
+      font-weight: 600;
+      text-transform: none;
+      letter-spacing: 0;
+    }
+
+    .dot {
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      margin-right: 4px;
+      vertical-align: middle;
+    }
+
+    .dot-r { background: #dc2626; }
+    .dot-y { background: #d97706; }
+    .dot-g { background: #16a34a; }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 16px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.8px;
+      min-width: 640px;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 9px 11px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th {
+      background: #f1f5f9;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #334155;
+    }
+
+    tr:last-child td { border-bottom: 0; }
+
+    .area-name {
+      font-weight: 700;
+      color: var(--ink);
+      display: block;
+    }
+
+    .area-desc {
+      font-size: 11.8px;
+      color: var(--muted);
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .pill-red {
+      background: var(--red-bg);
+      color: var(--red);
+      border: 1px solid var(--red-border);
+    }
+
+    .pill-yellow {
+      background: var(--yellow-bg);
+      color: var(--yellow);
+      border: 1px solid var(--yellow-border);
+    }
+
+    .pill-green {
+      background: var(--green-bg);
+      color: var(--green);
+      border: 1px solid var(--green-border);
+    }
+
+    /* Bottom grid */
+    .bottom-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 14px;
+    }
+
+    .box {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 13px 15px;
+      background: #f8fafc;
+    }
+
+    .box h2 {
+      margin: 0 0 8px;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #1e293b;
+    }
+
+    .box ul {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 12.5px;
+      color: var(--muted);
+      display: grid;
+      gap: 5px;
+    }
+
+    .box strong { color: var(--ink); }
+
+    .note-box {
+      background: #f0fdf4;
+      border-color: #bbf7d0;
+    }
+
+    .note-box p {
+      margin: 0 0 8px;
+      font-size: 12.5px;
+      color: #14532d;
+    }
+
+    .note-box p:last-child { margin-bottom: 0; }
+
+    .report-foot {
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--dim);
+    }
+
+    .report-foot a {
+      color: #0369a1;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    @media (max-width: 780px) {
+      body { padding: 14px 12px 28px; }
+      .report-head { padding: 18px; }
+      .report-body { padding: 16px; }
+      .intro-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .bottom-grid { grid-template-columns: 1fr; }
+      .traffic-summary { width: 100%; justify-content: space-between; }
+      .status-box { flex: 1; min-width: 0; }
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+        padding: 0;
+      }
+      .topbar { display: none; }
+      .sheet {
+        border: none;
+        box-shadow: none;
+        border-radius: 0;
+      }
+      .report-head {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+        padding: 16px 20px;
+      }
+      .pill, .stat.is-green, .note-box, th {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .report-body { padding: 14px 18px; }
+      table { font-size: 11.5px; min-width: 0; }
+      th, td { padding: 7px 8px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="topbar">
+      <a href="../seguridad/pymes-antiphishing.html">← Volver a Blindaje &amp; Taller Anti-Phishing PyMEs</a>
+      <div class="topbar-actions">
+        <span class="sample-tag">Ejemplo ilustrativo · 1 página imprimible</span>
+        <button type="button" class="print-btn" onclick="window.print()" id="btn-print-semaforo">Imprimir / Guardar PDF</button>
+      </div>
+    </div>
+
+    <article class="sheet" aria-label="Informe Ejecutivo Semáforo de Seguridad PyME">
+      <header class="report-head">
+        <div>
+          <div class="report-kicker">Informe Ejecutivo de 1 Página · Semáforo de Seguridad PyME</div>
+          <h1>Estudio Contable &amp; Impositivo del Valle</h1>
+          <div class="report-meta">
+            Alta Gracia, Córdoba · 5 PCs Windows + Correo @estudiodelvalle.com.ar + WhatsApp Business · Pack Blindaje + Taller 90 min
+          </div>
+        </div>
+        <div class="traffic-summary" aria-label="Evolución del estado de seguridad">
+          <div class="status-box before">
+            <div class="lbl">Al inicio</div>
+            <div class="big">Riesgo Alto</div>
+            <div class="sub">4 Rojo · 2 Amar. · 1 Verde</div>
+          </div>
+          <span class="arrow" aria-hidden="true">→</span>
+          <div class="status-box after">
+            <div class="lbl">Al cierre</div>
+            <div class="big">Protegido</div>
+            <div class="sub">0 Rojo · 1 Amar. · 6 Verde</div>
+          </div>
+        </div>
+      </header>
+
+      <div class="report-body">
+        <section class="intro-strip" aria-label="Resumen rápido del trabajo">
+          <div class="stat">
+            <div class="k">Equipos relevados</div>
+            <div class="v">5 PCs Windows</div>
+          </div>
+          <div class="stat">
+            <div class="k">Equipo capacitado</div>
+            <div class="v">7 personas (90 min)</div>
+          </div>
+          <div class="stat">
+            <div class="k">Interrupción laboral</div>
+            <div class="v">0 hs (sin frenar)</div>
+          </div>
+          <div class="stat is-green">
+            <div class="k">Alertas críticas cerradas</div>
+            <div class="v">4 de 4 resueltas</div>
+          </div>
+        </section>
+
+        <div class="section-title">
+          <span>Resumen por área (en lenguaje claro)</span>
+          <div class="legend">
+            <span><i class="dot dot-r"></i>Rojo: urgente</span>
+            <span><i class="dot dot-y"></i>Amarillo: mejorar/seguir</span>
+            <span><i class="dot dot-g"></i>Verde: protegido</span>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:24%">Área del estudio</th>
+                <th style="width:12%">Antes</th>
+                <th style="width:12%">Ahora</th>
+                <th style="width:52%">Qué encontramos y qué dejamos resuelto</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  <span class="area-name">1. WhatsApp Business y doble verificación</span>
+                  <span class="area-desc">Celular del estudio y cuentas Gmail</span>
+                </td>
+                <td><span class="pill pill-red"><i class="dot dot-r"></i>ROJO</span></td>
+                <td><span class="pill pill-green"><i class="dot dot-g"></i>VERDE</span></td>
+                <td>
+                  <strong>Antes:</strong> WhatsApp sin PIN de seguridad y 3 sesiones viejas abiertas en navegadores.<br />
+                  <strong>Ahora:</strong> PIN de 6 dígitos activo, sesiones cerradas y doble verificación activada en Gmail, bancos y Mercado Pago.
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <span class="area-name">2. Copias de seguridad contra secuestro de archivos</span>
+                  <span class="area-desc">Carpetas de clientes y SIAP</span>
+                </td>
+                <td><span class="pill pill-red"><i class="dot dot-r"></i>ROJO</span></td>
+                <td><span class="pill pill-green"><i class="dot dot-g"></i>VERDE</span></td>
+                <td>
+                  <strong>Antes:</strong> Todo guardado solo en la PC principal (un virus o rotura frenaba el estudio entero).<br />
+                  <strong>Ahora:</strong> Esquema 3-2-1 funcionando: nube con historial de versiones + disco externo semanal desconectado y prueba real de recuperación exitosa.
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <span class="area-name">3. Contraseñas y permisos de PC</span>
+                  <span class="area-desc">Usuarios diarios vs. Administrador</span>
+                </td>
+                <td><span class="pill pill-red"><i class="dot dot-r"></i>ROJO</span></td>
+                <td><span class="pill pill-green"><i class="dot dot-g"></i>VERDE</span></td>
+                <td>
+                  <strong>Antes:</strong> Claves repetidas en papelitos y los 5 puestos trabajando con permisos de Administrador.<br />
+                  <strong>Ahora:</strong> Gestor Bitwarden configurado para el estudio y cuentas diarias pasadas a Usuario Estándar (frena instalación silenciosa de virus).
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <span class="area-name">4. Correo del estudio contra facturas truchas</span>
+                  <span class="area-desc">Dominio @estudiodelvalle.com.ar</span>
+                </td>
+                <td><span class="pill pill-red"><i class="dot dot-r"></i>ROJO</span></td>
+                <td><span class="pill pill-yellow"><i class="dot dot-y"></i>AMARILLO</span></td>
+                <td>
+                  <strong>Antes:</strong> Cualquiera podía falsificar correos con el nombre del estudio (sin SPF ni DMARC).<br />
+                  <strong>Ahora:</strong> SPF y DKIM activos y verificados; DMARC en monitoreo inicial (se pasa a bloqueo total en 14 días sin afectar envíos reales).
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <span class="area-name">5. Firewall, antivirus y parches Windows</span>
+                  <span class="area-desc">5 puestos de escritorio</span>
+                </td>
+                <td><span class="pill pill-yellow"><i class="dot dot-y"></i>AMARILLO</span></td>
+                <td><span class="pill pill-green"><i class="dot dot-g"></i>VERDE</span></td>
+                <td>
+                  <strong>Antes:</strong> 2 equipos con actualizaciones atrasadas y Firewall desactivado en red pública.<br />
+                  <strong>Ahora:</strong> Windows Defender activo en las 5 PCs, Firewall encendido en los 3 perfiles, SMBv1 desactivado y parches programados fuera de horario.
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <span class="area-name">6. Accesos remotos y notebook del socio</span>
+                  <span class="area-desc">Protección ante robo o intrusión</span>
+                </td>
+                <td><span class="pill pill-green"><i class="dot dot-g"></i>VERDE</span></td>
+                <td><span class="pill pill-green"><i class="dot dot-g"></i>VERDE</span></td>
+                <td>
+                  <strong>Confirmado:</strong> Escritorio remoto cerrado en las PCs de recepción y cifrado BitLocker activo en la notebook del socio con clave de respaldo guardada.
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <span class="area-name">7. Equipo entrenado ante estafas</span>
+                  <span class="area-desc">Taller presencial de 90 minutos</span>
+                </td>
+                <td><span class="pill pill-yellow"><i class="dot dot-y"></i>AMARILLO</span></td>
+                <td><span class="pill pill-green"><i class="dot dot-g"></i>VERDE</span></td>
+                <td>
+                  <strong>Realizado:</strong> Las 7 personas practicaron casos reales de ARCA/AFIP, WhatsApp 6 dígitos, cambio de CBU y links/QR. Póster de <strong>5 Reglas de Oro</strong> pegado en recepción.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="bottom-grid">
+          <div class="box">
+            <h2>Próximos pasos simples (próximos 30 días)</h2>
+            <ul>
+              <li><strong>Día 14:</strong> Pasar DMARC de monitoreo a cuarentena/bloqueo una vez confirmados los correos de facturación (incluido en el cierre).</li>
+              <li><strong>Cada viernes (3 min):</strong> Conectar el disco externo de backup, copiar y <strong>desconectarlo</strong> al terminar.</li>
+              <li><strong>Ante cambios de personal:</strong> Dar de baja la cuenta y rotar claves compartidas desde Bitwarden el mismo día.</li>
+            </ul>
+          </div>
+
+          <div class="box note-box">
+            <h2>Garantía y respaldo operativo</h2>
+            <p>
+              Todo el relevamiento inicial se realizó en <strong>modo solo lectura</strong> (sin modificar ni borrar archivos de clientes). Cada ajuste fue verificado junto al socio titular.
+            </p>
+            <p>
+              <strong>Realizado por:</strong> Miguel Ángel Tejada · Seguridad Informática &amp; Capacitación PyME.<br />
+              <strong>Consultas / soporte:</strong> WhatsApp +54 9 3547 604733 · migueltejada.86.arg@gmail.com
+            </p>
+          </div>
+        </div>
+
+        <footer class="report-foot">
+          <span>Documento de muestra — datos del cliente ficticios con fines demostrativos.</span>
+          <span><a href="../seguridad/pymes-antiphishing.html">migueltejada.dev/seguridad/pymes-antiphishing.html</a></span>
+        </footer>
+      </div>
+    </article>
+  </div>
+</body>
+</html>
