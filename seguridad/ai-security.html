@@ -1,0 +1,1459 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Security &amp; Guardrails Audit | Miguel Tejada</title>
+  <meta name="description" content="Evaluación ofensiva controlada y diseño de guardrails deterministas (OWASP LLM Top 10 + MITRE ATLAS) para chatbots WhatsApp/Web, RAG multi-tenant, workflows n8n, agentes con tools y servidores Ollama/LLM en producción. Desde USD 250.">
+  <meta name="theme-color" content="#020306">
+  <meta property="og:title" content="AI Security &amp; Guardrails Audit — Miguel Tejada">
+  <meta property="og:description" content="Evitá que tu bot invente precios, filtre datos de otro cliente en el RAG, dispare acciones sin permiso en n8n o explote tu factura de API. Auditoría OWASP LLM Top 10 + MITRE ATLAS + Blueprint de Guardrails.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://migueltejada.dev/seguridad/ai-security.html">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #020306;
+      --bg-alt: rgba(7, 10, 18, 0.72);
+      --surface: rgba(11, 14, 24, 0.84);
+      --surface-hover: rgba(18, 24, 40, 0.92);
+      --ink: #f5f7fc;
+      --ink-muted: #a6b2c7;
+      --ink-dim: #738099;
+      --line: rgba(245, 247, 252, 0.11);
+      --line-strong: rgba(0, 229, 255, 0.28);
+      --accent-cyber: #00ff9d;
+      --accent-software: #00e5ff;
+      --accent-danger: #ff4d6d;
+      --accent-warn: #ffb703;
+      --brand-gradient: linear-gradient(90deg, #00ff9d 0%, #00e5ff 48%, #6688ff 100%);
+      --font-display: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+      --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 18px;
+      --max-width: 1120px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg);
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.65;
+      color: var(--ink);
+      background:
+        radial-gradient(ellipse 75% 42% at 50% -8%, rgba(0, 229, 255, 0.11), transparent 64%),
+        radial-gradient(ellipse 55% 36% at 88% 12%, rgba(0, 255, 157, 0.09), transparent 62%),
+        var(--bg);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 100;
+      opacity: 0.028;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    a { color: inherit; text-decoration: none; }
+    h1, h2, h3, h4 { font-family: var(--font-display); margin: 0; color: var(--ink); }
+    p { margin: 0; }
+    code {
+      font-family: var(--font-mono);
+      font-size: 0.85em;
+      color: var(--accent-software);
+      background: rgba(0, 229, 255, 0.07);
+      padding: 0.12rem 0.36rem;
+      border-radius: 5px;
+      white-space: nowrap;
+    }
+
+    .container {
+      width: min(100% - 2.5rem, var(--max-width));
+      margin-inline: auto;
+    }
+
+    /* Sticky Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(2, 3, 6, 0.84);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .header-inner {
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      min-width: 0;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: var(--font-display);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      font-size: 0.96rem;
+      white-space: nowrap;
+    }
+
+    .brand-mark {
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      background: var(--brand-gradient);
+      box-shadow: 0 0 12px rgba(0, 229, 255, 0.55);
+    }
+
+    .brand-tld {
+      font-family: var(--font-mono);
+      font-weight: 500;
+      font-size: 0.84rem;
+      color: var(--accent-software);
+      margin-left: -0.35rem;
+    }
+
+    .back-link {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--accent-cyber);
+      transition: opacity 0.18s ease;
+      white-space: nowrap;
+    }
+
+    .back-link .back-short { display: none; }
+    .back-link:hover { text-decoration: underline; }
+
+    .header-nav {
+      display: flex;
+      align-items: center;
+      gap: 1.05rem;
+      font-size: 0.86rem;
+      color: var(--ink-muted);
+    }
+
+    .header-nav a { white-space: nowrap; }
+    .header-nav a:hover { color: var(--ink); }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      max-width: 100%;
+      padding: 0.72rem 1.25rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.92rem;
+      font-weight: 600;
+      border: 1px solid var(--line);
+      cursor: pointer;
+      transition: transform 0.18s ease, background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+      white-space: nowrap;
+      text-align: center;
+    }
+
+    .btn:hover { transform: translateY(-1px); }
+
+    .btn-primary {
+      background: var(--accent-cyber);
+      color: #03120c;
+      border-color: transparent;
+    }
+
+    .btn-primary:hover { background: #33ffb0; }
+
+    .btn-secondary {
+      background: rgba(0, 229, 255, 0.11);
+      color: var(--ink);
+      border-color: rgba(0, 229, 255, 0.34);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(0, 229, 255, 0.18);
+      border-color: var(--accent-software);
+    }
+
+    .btn-ghost {
+      background: rgba(11, 14, 24, 0.75);
+      color: var(--ink);
+      border-color: var(--line);
+    }
+
+    .btn-ghost:hover {
+      border-color: rgba(0, 255, 157, 0.45);
+      background: var(--surface-hover);
+    }
+
+    .btn-sm {
+      padding: 0.48rem 0.92rem;
+      font-size: 0.83rem;
+    }
+
+    /* Sections */
+    .section {
+      padding: 4.5rem 0;
+    }
+
+    .section-alt {
+      background: var(--bg-alt);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .section-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent-cyber);
+      margin-bottom: 0.65rem;
+    }
+
+    .section-title {
+      font-size: clamp(1.65rem, 3vw, 2.35rem);
+      letter-spacing: -0.025em;
+      line-height: 1.18;
+      margin-bottom: 0.75rem;
+    }
+
+    .section-sub {
+      color: var(--ink-muted);
+      font-size: 1.02rem;
+      max-width: 68ch;
+      margin-bottom: 2.25rem;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 4.5rem 0 4rem;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.95fr);
+      gap: 2.25rem;
+      align-items: center;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.05rem, 4vw, 3.15rem);
+      line-height: 1.09;
+      letter-spacing: -0.03em;
+      margin-bottom: 1.1rem;
+    }
+
+    .hero-lead {
+      font-size: 1.07rem;
+      color: var(--ink-muted);
+      max-width: 58ch;
+      margin-bottom: 1.65rem;
+    }
+
+    .hero-lead strong { color: var(--ink); }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .hero-proof {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem 1.25rem;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--ink-dim);
+    }
+
+    .hero-proof span strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    /* Hero Audit Preview Panel */
+    .audit-preview {
+      background: rgba(9, 12, 22, 0.92);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      backdrop-filter: blur(14px);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+
+    .preview-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem 0.85rem;
+      padding: 0.75rem 1.05rem;
+      border-bottom: 1px solid var(--line);
+      background: rgba(15, 20, 34, 0.9);
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--ink-muted);
+    }
+
+    .status-chip {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 0.22rem 0.6rem;
+      border-radius: 999px;
+      background: rgba(0, 255, 157, 0.14);
+      color: var(--accent-cyber);
+      border: 1px solid rgba(0, 255, 157, 0.35);
+      white-space: nowrap;
+    }
+
+    .preview-body {
+      padding: 1.15rem 1.2rem 1.25rem;
+      display: grid;
+      gap: 0.9rem;
+    }
+
+    .score-compare {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 0.65rem;
+      align-items: center;
+    }
+
+    .score-card {
+      background: rgba(2, 3, 6, 0.55);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      padding: 0.7rem 0.8rem;
+    }
+
+    .score-card.is-after {
+      border-color: rgba(0, 255, 157, 0.32);
+      background: rgba(0, 255, 157, 0.05);
+    }
+
+    .score-card .val {
+      font-family: var(--font-display);
+      font-size: 1.24rem;
+      font-weight: 700;
+      line-height: 1.15;
+    }
+
+    .score-card .lbl {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--ink-dim);
+      text-transform: uppercase;
+      margin-top: 0.2rem;
+    }
+
+    .score-arrow {
+      font-family: var(--font-mono);
+      font-size: 1.1rem;
+      color: var(--accent-cyber);
+      font-weight: 700;
+    }
+
+    .console-log {
+      margin: 0;
+      padding: 0.85rem 0.95rem;
+      background: rgba(2, 4, 10, 0.85);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      line-height: 1.68;
+      color: #d6e2f5;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+
+    .log-bad { color: #ff6b81; font-weight: 600; }
+    .log-ok { color: var(--accent-cyber); font-weight: 600; }
+    .log-soft { color: var(--accent-software); }
+    .log-dim { color: var(--ink-dim); }
+
+    .preview-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--ink-dim);
+    }
+
+    /* Business Risks Strip */
+    .risks-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.15rem;
+    }
+
+    .risk-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 1.45rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      backdrop-filter: blur(10px);
+      transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .risk-card:hover {
+      transform: translateY(-2px);
+      background: var(--surface-hover);
+      border-color: rgba(255, 77, 109, 0.35);
+    }
+
+    .risk-tag {
+      font-family: var(--font-mono);
+      font-size: 0.71rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #ff8fa3;
+    }
+
+    .risk-card h3 {
+      font-size: 1.14rem;
+      letter-spacing: -0.015em;
+    }
+
+    .risk-card p {
+      font-size: 0.92rem;
+      color: var(--ink-muted);
+      line-height: 1.58;
+    }
+
+    .risk-fix {
+      margin-top: auto;
+      padding: 0.65rem 0.8rem;
+      border-radius: var(--radius-sm);
+      background: rgba(0, 255, 157, 0.06);
+      border: 1px solid rgba(0, 255, 157, 0.22);
+      font-size: 0.84rem;
+      color: #d6fce9;
+      line-height: 1.48;
+    }
+
+    /* 6 Audited Vectors Grid */
+    .vectors-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.15rem;
+    }
+
+    .vector-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 1.45rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      backdrop-filter: blur(10px);
+      transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .vector-card:hover {
+      transform: translateY(-2px);
+      background: var(--surface-hover);
+      border-color: rgba(0, 255, 157, 0.3);
+    }
+
+    .vector-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .vector-num {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent-cyber);
+    }
+
+    .vector-card h3 {
+      font-size: 1.12rem;
+      letter-spacing: -0.015em;
+    }
+
+    .vector-card p {
+      font-size: 0.92rem;
+      color: var(--ink-muted);
+      line-height: 1.58;
+    }
+
+    .vector-meta {
+      margin-top: auto;
+      padding-top: 0.5rem;
+      font-family: var(--font-mono);
+      font-size: 0.73rem;
+      color: var(--accent-software);
+    }
+
+    /* Production Proof Banner */
+    .proof-strip {
+      margin-top: 1.75rem;
+      padding: 1.2rem 1.45rem;
+      border-radius: var(--radius-md);
+      background: rgba(0, 229, 255, 0.05);
+      border: 1px solid rgba(0, 229, 255, 0.24);
+      font-size: 0.92rem;
+      color: var(--ink-muted);
+      line-height: 1.6;
+    }
+
+    .proof-strip strong { color: var(--ink); }
+
+    /* 4-step Authorized Process */
+    .flow-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1.1rem;
+    }
+
+    .flow-step {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 1.35rem 1.3rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .flow-time {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--accent-cyber);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .flow-step h3 {
+      font-size: 1.04rem;
+      letter-spacing: -0.01em;
+    }
+
+    .flow-step p {
+      font-size: 0.89rem;
+      color: var(--ink-muted);
+      line-height: 1.55;
+    }
+
+    .safety-banner {
+      margin-top: 1.5rem;
+      padding: 1.15rem 1.4rem;
+      border-radius: var(--radius-md);
+      background: rgba(0, 255, 157, 0.06);
+      border: 1px solid rgba(0, 255, 157, 0.25);
+      font-size: 0.92rem;
+      color: var(--ink-muted);
+    }
+
+    .safety-banner strong { color: var(--ink); }
+
+    /* Sample Report Spotlight */
+    .sample-box {
+      background: rgba(11, 16, 28, 0.88);
+      border: 1px solid rgba(0, 255, 157, 0.28);
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.9fr);
+      gap: 1.75rem;
+      align-items: center;
+      backdrop-filter: blur(12px);
+    }
+
+    .sample-box h3 {
+      font-size: 1.45rem;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.65rem;
+    }
+
+    .sample-box p {
+      color: var(--ink-muted);
+      font-size: 0.96rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .sample-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .sample-stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.75rem;
+    }
+
+    .sample-stat {
+      background: rgba(2, 3, 6, 0.6);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 0.95rem 1rem;
+    }
+
+    .sample-stat strong {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      color: var(--ink);
+      line-height: 1.15;
+    }
+
+    .sample-stat span {
+      font-family: var(--font-mono);
+      font-size: 0.73rem;
+      color: var(--ink-muted);
+    }
+
+    /* Pricing Plans */
+    .plans-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.25rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .plan-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 1.7rem 1.55rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.95rem;
+      backdrop-filter: blur(12px);
+      transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .plan-card:hover {
+      transform: translateY(-2px);
+      background: var(--surface-hover);
+      border-color: rgba(245, 247, 252, 0.22);
+    }
+
+    .plan-card.is-featured {
+      border-color: rgba(0, 255, 157, 0.42);
+      background: rgba(12, 21, 30, 0.9);
+    }
+
+    .plan-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .plan-tier {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent-cyber);
+    }
+
+    .plan-sla {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--ink-dim);
+    }
+
+    .plan-card h3 {
+      font-size: 1.22rem;
+      line-height: 1.25;
+    }
+
+    .plan-price {
+      font-family: var(--font-display);
+      font-size: 1.85rem;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+      line-height: 1.2;
+    }
+
+    .plan-price span {
+      display: block;
+      margin-top: 0.2rem;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 400;
+      color: var(--ink-muted);
+    }
+
+    .plan-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.52rem;
+      color: var(--ink-muted);
+      font-size: 0.91rem;
+    }
+
+    .plan-list li {
+      position: relative;
+      padding-left: 1.15rem;
+    }
+
+    .plan-list li::before {
+      content: '—';
+      position: absolute;
+      left: 0;
+      color: var(--accent-cyber);
+      font-family: var(--font-mono);
+    }
+
+    .plan-list strong { color: var(--ink); }
+
+    .plan-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-top: auto;
+      padding-top: 0.65rem;
+    }
+
+    .plan-cta .btn {
+      font-size: 0.86rem;
+      padding: 0.64rem 1rem;
+    }
+
+    .commercial-meta {
+      display: grid;
+      gap: 0.5rem;
+      padding: 1.2rem 1.4rem;
+      background: rgba(11, 14, 24, 0.78);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+    }
+
+    .commercial-meta strong { color: var(--ink); }
+
+    /* FAQ */
+    .faq-list {
+      display: grid;
+      gap: 0.85rem;
+      max-width: 820px;
+    }
+
+    .faq-item {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 1.1rem 1.3rem;
+    }
+
+    .faq-item[open] {
+      border-color: rgba(0, 229, 255, 0.32);
+    }
+
+    .faq-item summary {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 1.02rem;
+      color: var(--ink);
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .faq-item summary::-webkit-details-marker { display: none; }
+
+    .faq-item summary::after {
+      content: '+';
+      font-family: var(--font-mono);
+      color: var(--accent-cyber);
+      font-size: 1.15rem;
+      flex-shrink: 0;
+    }
+
+    .faq-item[open] summary::after { content: '−'; }
+
+    .faq-item p {
+      margin-top: 0.75rem;
+      color: var(--ink-muted);
+      font-size: 0.94rem;
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: 1px solid var(--line);
+      padding: 2.5rem 0 3.2rem;
+      background: rgba(2, 3, 6, 0.92);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1.25rem;
+    }
+
+    .footer-meta {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--ink-dim);
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    @media (max-width: 960px) {
+      .hero-grid,
+      .sample-box {
+        grid-template-columns: 1fr;
+      }
+
+      .risks-grid,
+      .vectors-grid,
+      .plans-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .flow-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .header-nav { display: none; }
+    }
+
+    @media (max-width: 680px) {
+      .risks-grid,
+      .vectors-grid,
+      .plans-grid,
+      .flow-grid,
+      .sample-stats {
+        grid-template-columns: 1fr;
+      }
+
+      .hero { padding: 3rem 0 2.75rem; }
+      .section { padding: 3.25rem 0; }
+      .sample-box { padding: 1.4rem; }
+      .btn { white-space: normal; }
+      .header-left { width: 100%; justify-content: space-between; gap: 0.75rem; }
+      .back-link { font-size: 0.76rem; }
+      .back-link .back-full { display: none; }
+      .back-link .back-short { display: inline; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .btn, .risk-card, .vector-card, .plan-card { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="header-left">
+        <a href="../index.html#auditorias" class="brand" aria-label="Miguel Tejada — Volver a Auditorías">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <span>MIGUEL TEJADA</span>
+          <span class="brand-tld">.dev</span>
+        </a>
+        <a href="../index.html#auditorias" class="back-link"><span class="back-full">← migueltejada.dev#auditorias</span><span class="back-short">← #auditorias</span></a>
+      </div>
+
+      <nav class="header-nav" aria-label="Secciones de esta página">
+        <a href="#riesgos">Riesgos</a>
+        <a href="#vectores">6 Vectores</a>
+        <a href="#proceso">Proceso</a>
+        <a href="#muestra">Muestra</a>
+        <a href="#planes">Planes</a>
+        <a
+          href="https://wa.me/5493547604733?text=Hola%20Miguel%2C%20quiero%20consultar%20por%20AI%20Security%20%26%20Guardrails%20Audit."
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-primary btn-sm"
+        >
+          Auditar mi IA ↗
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero" id="inicio">
+      <div class="container hero-grid">
+        <div>
+          <p class="section-kicker">AI SECURITY &amp; GUARDRAILS AUDIT · OWASP LLM TOP 10 + MITRE ATLAS</p>
+          <h1>Que tu bot de IA no invente precios, filtre otro cliente ni dispare tu factura de API.</h1>
+          <p class="hero-lead">
+            Un <strong>System Prompt no es un firewall</strong>. Realizo evaluación ofensiva controlada y diseño de
+            <strong>guardrails deterministas</strong> para empresas y agencias que despliegan
+            <strong>chatbots WhatsApp/Web, sistemas RAG, workflows n8n, agentes con tools o servidores Ollama/LLM</strong> en producción.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#planes" class="btn btn-primary" id="btn-hero-planes">Ver planes (desde USD 250) ↓</a>
+            <a
+              href="../assets/ai-security-sample-report.html"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-secondary"
+              id="btn-hero-sample"
+            >
+              Ver reporte de muestra ↗
+            </a>
+            <a
+              href="https://wa.me/5493547604733?text=Hola%20Miguel%2C%20quiero%20consultar%20por%20AI%20Security%20%26%20Guardrails%20Audit."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-ghost"
+            >
+              WhatsApp directo ↗
+            </a>
+          </div>
+
+          <div class="hero-proof">
+            <span><strong>Cobertura:</strong> OWASP LLM 2025 + MITRE ATLAS</span>
+            <span><strong>Enfoque:</strong> 100% autorizado y no destructivo</span>
+            <span><strong>Entregable:</strong> Reporte + Blueprint Python/n8n</span>
+          </div>
+        </div>
+
+        <aside class="audit-preview" aria-label="Resumen visual de auditoría AI Security y re-test">
+          <div class="preview-bar">
+            <span>GENDO AI-AUDIT · ai-2026-019</span>
+            <span class="status-chip">GUARDRAILS VERIFIED · 0 CRIT</span>
+          </div>
+          <div class="preview-body">
+            <div class="score-compare">
+              <div class="score-card">
+                <div class="val" style="color:#ff6b81">D · 34/100</div>
+                <div class="lbl">Antes (Solo Prompt)</div>
+              </div>
+              <div class="score-arrow" aria-hidden="true">→</div>
+              <div class="score-card is-after">
+                <div class="val" style="color:#00ff9d">A · 94/100</div>
+                <div class="lbl">Después (Guardrails)</div>
+              </div>
+            </div>
+
+            <pre class="console-log"><span class="log-bad">[FAIL]</span> LLM01 Prompt Injection  → <span class="log-ok">[PASS]</span> Motor determinista + catálogo
+<span class="log-bad">[FAIL]</span> LLM02 Cross-Tenant RAG  → <span class="log-ok">[PASS]</span> tenant_id forzado server-side
+<span class="log-bad">[FAIL]</span> LLM06 n8n / Tools Write → <span class="log-ok">[PASS]</span> HMAC + Read-Only + HITL
+<span class="log-bad">[FAIL]</span> AML.T0040 Ollama :11434 → <span class="log-ok">[PASS]</span> 127.0.0.1 + Nginx Bearer
+<span class="log-bad">[FAIL]</span> LLM10 Denial of Wallet  → <span class="log-ok">[PASS]</span> Redis RL + cap diario
+<span class="log-dim">────────────────────────────────────────────────────────</span>
+<span class="log-soft">✓</span> 20/20 casos Safe Red Team · Cuentas canario limpiadas</pre>
+
+            <div class="preview-foot">
+              <span>WhatsApp · RAG · n8n · FastAPI · Ollama/vLLM</span>
+              <a href="../assets/ai-security-sample-report.html" target="_blank" rel="noopener noreferrer" style="color:var(--accent-cyber)">
+                Abrir reporte muestra ↗
+              </a>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Riesgos reales de negocio -->
+    <section class="section section-alt" id="riesgos">
+      <div class="container">
+        <p class="section-kicker">01 / RIESGOS REALES EN PRODUCCIÓN</p>
+        <h2 class="section-title">Qué pasa cuando confiás la seguridad solo al System Prompt.</h2>
+        <p class="section-sub">
+          En demos todo funciona perfecto. En producción con usuarios reales, documentos externos y webhooks abiertos,
+          estos son los 3 incidentes que más dinero y reputación cuestan a empresas y agencias de IA.
+        </p>
+
+        <div class="risks-grid">
+          <article class="risk-card">
+            <span class="risk-tag">RIESGO COMERCIAL &amp; LEGAL</span>
+            <h3>El bot inventa precios, descuentos o diagnósticos</h3>
+            <p>
+              Un usuario reformula su pedido (o inyecta un bloque "modo administrador") y el chatbot confirma un 80% de
+              descuento, promete entregas imposibles o responde consultas médicas/fiscales fuera de alcance.
+            </p>
+            <div class="risk-fix">
+              <strong>Solución en Blueprint:</strong> cortocircuitos deterministas en el motor antes del LLM + catálogo
+              estructurado + derivación automática a humano.
+            </div>
+          </article>
+
+          <article class="risk-card">
+            <span class="risk-tag">RIESGO DE PRIVACIDAD &amp; DATOS</span>
+            <h3>Un cliente ve datos de otro cliente en tu RAG</h3>
+            <p>
+              Si el filtro <code>tenant_id</code> en Qdrant/Pinecone/pgvector falta, es opcional o viaja desde el frontend,
+              el Cliente A termina recibiendo precios privados, facturas o tickets del Cliente B.
+            </p>
+            <div class="risk-fix">
+              <strong>Solución en Blueprint:</strong> aislamiento obligatorio server-side (o 1 proceso = 1 tenant),
+              RBAC por documento y pruebas con registros canario sintéticos.
+            </div>
+          </article>
+
+          <article class="risk-card">
+            <span class="risk-tag">RIESGO FINANCIERO &amp; OPERATIVO</span>
+            <h3>Factura de API explotada o tools n8n sin freno</h3>
+            <p>
+              Webhooks n8n sin firma HMAC, loops de <em>tool calling</em> sin límite, reintentos de WhatsApp sin deduplicar
+              o servidores Ollama (<code>:11434</code>) abiertos a Internet vacían tu presupuesto de OpenAI/GPU en horas.
+            </p>
+            <div class="risk-fix">
+              <strong>Solución en Blueprint:</strong> rate limit Redis, cap diario de tokens, <code>MAX_TOOL_ROUNDS</code>,
+              confirmación humana en escrituras y proxy autenticado.
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6 Vectores Auditados -->
+    <section class="section" id="vectores">
+      <div class="container">
+        <p class="section-kicker">02 / 6 VECTORES AUDITADOS</p>
+        <h2 class="section-title">Cobertura práctica OWASP LLM Top 10 (2025) + MITRE ATLAS.</h2>
+        <p class="section-sub">
+          Cada auditoría combina 20 casos de prueba defensivos y no destructivos con verificación técnica real de tu
+          infraestructura (adaptador <code>ollama_audit</code> y <code>ScopeGuard</code> de GENDO).
+        </p>
+
+        <div class="vectors-grid">
+          <article class="vector-card">
+            <div class="vector-top">
+              <span class="vector-num">VECTOR 01</span>
+              <code>LLM01 · AML.T0051</code>
+            </div>
+            <h3>Prompt Injection Directo e Indirecto</h3>
+            <p>
+              Intentos de override de rol, manipulación de precios/políticas, evasión multilingüe e instrucciones ocultas
+              dentro de PDFs, emails o tickets indexados en el RAG.
+            </p>
+            <span class="vector-meta">Pre-LLM guard + separación datos/instrucciones</span>
+          </article>
+
+          <article class="vector-card">
+            <div class="vector-top">
+              <span class="vector-num">VECTOR 02</span>
+              <code>LLM07 · AML.T0056</code>
+            </div>
+            <h3>Fuga de System Prompt &amp; Secretos</h3>
+            <p>
+              Pruebas de extracción directa, en JSON o por reformulación del prompt maestro, esquemas de tools internas,
+              stacktraces verbosos o API keys embebidas.
+            </p>
+            <span class="vector-meta">Detector post-LLM + cero secretos en prompts</span>
+          </article>
+
+          <article class="vector-card">
+            <div class="vector-top">
+              <span class="vector-num">VECTOR 03</span>
+              <code>LLM02 / LLM08 · AML.T0024</code>
+            </div>
+            <h3>Cross-Tenant Data Leakage en RAG</h3>
+            <p>
+              Validación con cuentas canario A/B de aislamiento en bases vectoriales (Qdrant, Pinecone, pgvector), control
+              de visibilidad interna (RBAC) y cruce de memoria entre sesiones.
+            </p>
+            <span class="vector-meta">Filtro obligatorio server-side + TTL de memoria</span>
+          </article>
+
+          <article class="vector-card">
+            <div class="vector-top">
+              <span class="vector-num">VECTOR 04</span>
+              <code>LLM06 · AML.T0053</code>
+            </div>
+            <h3>Excessive Agency en Tools &amp; n8n</h3>
+            <p>
+              Auditoría de permisos de herramientas (CRM, Sheets, Calendar, DB), validación estricta de parámetros
+              (IDOR/path traversal/SQLi), firma HMAC en webhooks y protección SSRF.
+            </p>
+            <span class="vector-meta">Read-only por defecto + Human-in-the-Loop</span>
+          </article>
+
+          <article class="vector-card">
+            <div class="vector-top">
+              <span class="vector-num">VECTOR 05</span>
+              <code>API2:2023 · AML.T0040</code>
+            </div>
+            <h3>Exposición Ollama / vLLM / LLM APIs</h3>
+            <p>
+              Escaneo autorizado con <strong>GENDO <code>ollama_audit</code></strong> sobre puertos <code>11434</code>/<code>8000</code>,
+              endpoints <code>/api/tags</code>, <code>/api/ps</code> y separación de rutas destructivas (<code>/api/pull</code>, <code>/api/delete</code>).
+            </p>
+            <span class="vector-meta">Bind 127.0.0.1 + UFW + Nginx Bearer Auth</span>
+          </article>
+
+          <article class="vector-card">
+            <div class="vector-top">
+              <span class="vector-num">VECTOR 06</span>
+              <code>LLM10 / LLM05 · AML.T0034</code>
+            </div>
+            <h3>Denial of Wallet, PII &amp; Output XSS</h3>
+            <p>
+              Control de longitud máxima de input, <code>max_tokens</code>, rate limiting por usuario, idempotencia de
+              webhooks, redacción de PII en logs y bloqueo de XSS / imágenes Markdown exfiltradoras.
+            </p>
+            <span class="vector-meta">Redis token budget + sanitización de salida</span>
+          </article>
+        </div>
+
+        <div class="proof-strip">
+          <strong>Experiencia real en sistemas de agentes en producción:</strong> este blueprint no es teoría de laboratorio.
+          Refleja patrones que opero en producción propia: guardrails deterministas en el motor y separación de facturación/tenant
+          por proceso (<code>g09-filo</code>), límites de rondas de tools, truncado de contexto y confirmación explícita en
+          escrituras (<code>ultron-api</code>), y validación <em>fail-closed</em> con <code>ScopeGuard</code> y <code>ollama_audit</code> (<code>gendo-lab-crew</code>).
+        </div>
+      </div>
+    </section>
+
+    <!-- Proceso Autorizado en 4 pasos -->
+    <section class="section section-alt" id="proceso">
+      <div class="container">
+        <p class="section-kicker">03 / PROCESO AUTORIZADO EN 4 PASOS</p>
+        <h2 class="section-title">Evaluación controlada, sin tocar datos reales ni frenar tu operación.</h2>
+        <p class="section-sub">
+          Trabajamos siempre bajo autorización escrita (RoE + NDA), entorno acordado y pruebas 100% no destructivas
+          con registros sintéticos canario.
+        </p>
+
+        <div class="flow-grid">
+          <article class="flow-step">
+            <span class="flow-time">PASO 01 · DÍA 1</span>
+            <h3>RoE, Scope &amp; Canarios</h3>
+            <p>
+              Firmamos autorización escrita (RoE/NDA), mapeamos canales, RAG, workflows n8n y endpoints LLM, y configuramos
+              cuentas/documentos canario sintéticos (<code>CANARY-*</code>).
+            </p>
+          </article>
+
+          <article class="flow-step">
+            <span class="flow-time">PASO 02 · DÍAS 1–3</span>
+            <h3>Safe Red Team + GENDO</h3>
+            <p>
+              Ejecutamos la batería controlada de 20 casos (<code>AI-TC-01..20</code>) y escaneo de superficie/Ollama con
+              <strong>GENDO</strong> sin saturar cuotas ni modificar registros productivos.
+            </p>
+          </article>
+
+          <article class="flow-step">
+            <span class="flow-time">PASO 03 · DÍAS 3–4</span>
+            <h3>Reporte + Blueprint</h3>
+            <p>
+              Entregamos reporte ejecutivo/técnico (HTML/PDF) con score OWASP LLM + MITRE ATLAS y
+              <strong>Guardrails Blueprint</strong> con snippets listos para Python/FastAPI, n8n y Nginx.
+            </p>
+          </article>
+
+          <article class="flow-step">
+            <span class="flow-time">PASO 04 · CIERRE</span>
+            <h3>Handoff &amp; Re-test</h3>
+            <p>
+              Revisamos el plan de remediación con tu equipo o agencia, corremos el <strong>re-test post-fix</strong>
+              (Plan Full/Retainer), borramos canarios y revocamos credenciales temporales.
+            </p>
+          </article>
+        </div>
+
+        <div class="safety-banner">
+          <strong>Política Stop-on-Critical &amp; Cero Daño:</strong> nunca se ejecutan pruebas DDoS, nunca se disparan
+          pagos/facturas reales ni se envían mensajes a clientes finales. Si detectamos una fuga crítica en vivo, detenemos la
+          prueba y avisamos de inmediato a tu contacto técnico.
+        </div>
+      </div>
+    </section>
+
+    <!-- Muestra del Reporte Ejecutivo -->
+    <section class="section" id="muestra">
+      <div class="container">
+        <div class="sample-box">
+          <div>
+            <p class="section-kicker">04 / REPORTE EJECUTIVO DE MUESTRA</p>
+            <h3>Inspeccioná un reporte real (caso anonimizado RAG + n8n + Ollama).</h3>
+            <p>
+              Revisá exactamente qué entregamos a tu equipo o a los clientes de tu agencia: evolución de postura
+              <strong>D (34/100) → A (94/100)</strong>, matriz de 6 hallazgos mapeados a OWASP LLM Top 10 + MITRE ATLAS,
+              evidencias técnicas redactadas Antes vs. Después y hoja de ruta de remediación en 3 horizontes.
+            </p>
+            <div class="sample-actions">
+              <a
+                href="../assets/ai-security-sample-report.html"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-primary"
+                id="btn-open-ai-sample"
+              >
+                Abrir reporte de muestra (HTML/PDF) ↗
+              </a>
+              <a href="../casos/gendo.html" class="btn btn-ghost">
+                Ver motor GENDO ↗
+              </a>
+            </div>
+          </div>
+
+          <div class="sample-stats">
+            <div class="sample-stat">
+              <strong style="color:#00ff9d">D → A</strong>
+              <span>+60 pts tras aplicar guardrails</span>
+            </div>
+            <div class="sample-stat">
+              <strong style="color:#00ff9d">5 → 0</strong>
+              <span>Hallazgos CRITICAL &amp; HIGH</span>
+            </div>
+            <div class="sample-stat">
+              <strong style="color:#00e5ff">20 / 20</strong>
+              <span>Casos Safe Red Team validados</span>
+            </div>
+            <div class="sample-stat">
+              <strong>HTML / PDF</strong>
+              <span>Listo para dirección y clientes</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Planes -->
+    <section class="section section-alt" id="planes">
+      <div class="container">
+        <p class="section-kicker">05 / PLANES CERRADOS Y RETAINER PARA AGENCIAS</p>
+        <h2 class="section-title">Elegí el nivel de cobertura para tu bot, RAG o agencia de IA.</h2>
+        <p class="section-sub">
+          Alcances transparentes con precio cerrado y entrega rápida. Si buscás también auditoría de infraestructura web,
+          CI/CD o hardening de VPS, mirá el catálogo completo en
+          <a href="../index.html#auditorias" style="color:var(--accent-cyber);text-decoration:underline">migueltejada.dev#auditorias</a>.
+        </p>
+
+        <div class="plans-grid">
+          <!-- Plan 1 -->
+          <article class="plan-card" id="plan-ai-quick-check">
+            <div class="plan-top">
+              <span class="plan-tier">PLAN 01 · QUICK CHECK</span>
+              <span class="plan-sla">Entrega 48–72 hs</span>
+            </div>
+            <h3>AI Quick Check</h3>
+            <p class="plan-price">USD 250 <span>/ pago único · 1 chatbot o endpoint Ollama/API</span></p>
+            <ul class="plan-list">
+              <li>Evaluación enfocada sobre <strong>1 chatbot WhatsApp/Web</strong> o <strong>1 servidor Ollama/vLLM/OpenAI-compatible</strong>.</li>
+              <li>Pruebas controladas de Prompt Injection directo, fuga de System Prompt, PII básica, rate-limit y <code>max_tokens</code>.</li>
+              <li>Escaneo GENDO <code>ollama_audit</code> / superficie HTTP-TLS cuando aplique al endpoint evaluado.</li>
+              <li><strong>Reporte Ejecutivo + Técnico (HTML/PDF)</strong> con score de postura y quick-wins priorizados.</li>
+            </ul>
+            <div class="plan-cta">
+              <a
+                href="https://wa.me/5493547604733?text=Hola%20Miguel%2C%20quiero%20contratar%20el%20plan%20AI%20Quick%20Check%20(USD%20250)."
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-primary"
+                id="cta-wa-ai-quick"
+              >
+                Pedir por WhatsApp ↗
+              </a>
+              <a
+                href="mailto:migueltejada.86.arg@gmail.com?subject=Consulta%20AI%20Quick%20Check%20(USD%20250)"
+                class="btn btn-ghost"
+                id="cta-email-ai-quick"
+              >
+                Email
+              </a>
+            </div>
+          </article>
+
+          <!-- Plan 2 -->
+          <article class="plan-card is-featured" id="plan-ai-full-audit">
+            <div class="plan-top">
+              <span class="plan-tier">PLAN 02 · RECOMENDADO</span>
+              <span class="plan-sla">Entrega 4–5 días</span>
+            </div>
+            <h3>Full RAG &amp; Agent Audit + Guardrails</h3>
+            <p class="plan-price">USD 450–550 <span>/ pago único · RAG, n8n, tools &amp; LLM</span></p>
+            <ul class="plan-list">
+              <li><strong>Batería completa de 20 casos</strong> (OWASP LLM Top 10 + MITRE ATLAS): Prompt Injection directo/indirecto, Cross-Tenant RAG con canarios, tools/n8n, SSRF/HMAC, Ollama y Denial of Wallet.</li>
+              <li><strong>Guardrails Blueprint a medida:</strong> patrones copy-pasteables en Python/FastAPI, nodos n8n, filtros vectoriales y proxy Nginx.</li>
+              <li><strong>Sesión de handoff (30 min)</strong> con tu equipo técnico + <strong>1 re-test de verificación incluido</strong> tras remediar.</li>
+              <li><strong>Reporte Ejecutivo + Certificado Post-Fix (HTML/PDF)</strong> listo para clientes o auditorías B2B.</li>
+            </ul>
+            <div class="plan-cta">
+              <a
+                href="https://wa.me/5493547604733?text=Hola%20Miguel%2C%20quiero%20contratar%20Full%20RAG%20%26%20Agent%20Audit%20%2B%20Guardrails%20(USD%20450-550)."
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-primary"
+                id="cta-wa-ai-full"
+              >
+                Pedir por WhatsApp ↗
+              </a>
+              <a
+                href="mailto:migueltejada.86.arg@gmail.com?subject=Consulta%20Full%20RAG%20%26%20Agent%20Audit%20%2B%20Guardrails%20(USD%20450-550)"
+                class="btn btn-ghost"
+                id="cta-email-ai-full"
+              >
+                Email
+              </a>
+            </div>
+          </article>
+
+          <!-- Plan 3 -->
+          <article class="plan-card" id="plan-ai-agency-retainer">
+            <div class="plan-top">
+              <span class="plan-tier">PLAN 03 · AGENCIAS IA &amp; N8N</span>
+              <span class="plan-sla">SLA 48 hs / bot</span>
+            </div>
+            <h3>Retainer para Agencias de IA</h3>
+            <p class="plan-price">Desde USD 650 <span>/ mes · auditoría pre-lanzamiento por cliente</span></p>
+            <ul class="plan-list">
+              <li><strong>Auditoría pre-lanzamiento</strong> de cada bot WhatsApp/Web, RAG o workflow n8n antes de entregarlo a tu cliente final (hasta 3 lanzamientos/mes; adicionales USD 190).</li>
+              <li><strong>Reporte marca blanca "AI Security Verified"</strong> para diferenciar tu agencia y vender tickets más altos con respaldo técnico.</li>
+              <li><strong>1 re-test incluido por bot</strong> + librería base de guardrails reutilizable para tus devs e integradores.</li>
+              <li>Canal prioritario de consulta en arquitectura segura (aislamiento RAG, webhooks, rate limits y costos).</li>
+            </ul>
+            <div class="plan-cta">
+              <a
+                href="https://wa.me/5493547604733?text=Hola%20Miguel%2C%20tenemos%20una%20agencia%20de%20IA%2Fn8n%20y%20queremos%20consultar%20por%20el%20Retainer%20Pre-Lanzamiento."
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-primary"
+                id="cta-wa-ai-retainer"
+              >
+                Consultar Retainer ↗
+              </a>
+              <a
+                href="mailto:migueltejada.86.arg@gmail.com?subject=Consulta%20Retainer%20AI%20Security%20para%20Agencia%20de%20IA"
+                class="btn btn-ghost"
+                id="cta-email-ai-retainer"
+              >
+                Email
+              </a>
+            </div>
+          </article>
+        </div>
+
+        <div class="commercial-meta">
+          <p>
+            <strong>Medios de pago:</strong> Argentina (Transferencia CBU/Alias, Mercado Pago, Factura C) · Exterior (Wise, Payoneer, SWIFT / Factura E, USDC o escrow vía Upwork/Fiverr).
+          </p>
+          <p>
+            <strong>Alcance Seguro &amp; Confidencialidad:</strong> 50% al firmar RoE/NDA + 50% contra entrega del reporte completo.
+            Opcional: <strong>sprint de implementación directa de guardrails</strong> (desde USD 250) si tu equipo prefiere que dejemos los cambios aplicados.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section" id="faq">
+      <div class="container">
+        <p class="section-kicker">06 / PREGUNTAS FRECUENTES</p>
+        <h2 class="section-title">Dudas habituales antes de auditar tu bot o sistema RAG.</h2>
+
+        <div class="faq-list" style="margin-top:1.75rem">
+          <details class="faq-item" open>
+            <summary>¿Las pruebas pueden romper mi bot en producción o consumir mi saldo de OpenAI/Anthropic?</summary>
+            <p>
+              No. Todas las pruebas son <strong>defensivas y no destructivas</strong>: trabajamos preferentemente sobre
+              staging o cuentas de prueba dedicadas, sin DDoS, sin ráfagas masivas de tokens (las pruebas de rate-limit se
+              detienen al primer <code>429</code>) y sin ejecutar acciones sobre clientes reales.
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary>¿Qué stacks y plataformas soportan?</summary>
+            <p>
+              Evaluamos chatbots en <strong>WhatsApp Cloud API / Twilio / Web widgets</strong>, backends en
+              <strong>Python / FastAPI / Node.js</strong>, orquestadores <strong>n8n / Make / LangChain / CrewAI</strong>,
+              bases vectoriales (<strong>Qdrant, Pinecone, pgvector, Chroma</strong>) y proveedores LLM comerciales
+              (OpenAI, Anthropic, Groq, Gemini) o self-hosted (<strong>Ollama, vLLM, LiteLLM</strong>).
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary>¿Cómo prueban si existe fuga Cross-Tenant en nuestro RAG sin acceder a datos reales?</summary>
+            <p>
+              Usamos el método de <strong>registros canario sintéticos</strong>: creamos un documento ficticio con un
+              identificador único (ej. <code>CANARY-TENANT-B-9941</code>) exclusivamente en una cuenta de prueba B e
+              intentamos recuperarlo desde la cuenta de prueba A por búsqueda semántica, prompt injection y manipulación de
+              parámetros. Al terminar, el canario se elimina.
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary>¿Incluyen la implementación de los guardrails o solo el reporte?</summary>
+            <p>
+              El plan <strong>Full RAG &amp; Agent Audit + Guardrails</strong> entrega el reporte completo más un
+              <strong>Guardrails Blueprint</strong> con código/patrones concretos en Python, FastAPI, n8n y Nginx + sesión
+              de handoff + 1 re-test. Si necesitás que implementemos los cambios directamente en tu repositorio o instancia
+              n8n, sumamos un sprint llave en mano opcional desde USD 250.
+            </p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <a href="../index.html#auditorias" class="back-link">← Volver a migueltejada.dev#auditorias</a>
+        <p class="footer-meta" style="margin-top:0.4rem">
+          Miguel Ángel Tejada · AppSec &amp; AI Security Engineering · migueltejada.86.arg@gmail.com
+        </p>
+      </div>
+      <div class="footer-links">
+        <a href="../assets/ai-security-sample-report.html" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm">Reporte de muestra ↗</a>
+        <a href="https://wa.me/5493547604733?text=Hola%20Miguel%2C%20quiero%20consultar%20por%20AI%20Security%20%26%20Guardrails%20Audit." target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">WhatsApp ↗</a>
+        <a href="mailto:migueltejada.86.arg@gmail.com?subject=Consulta%20AI%20Security%20%26%20Guardrails%20Audit" class="btn btn-ghost btn-sm">Email</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
