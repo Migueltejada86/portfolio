@@ -1739,7 +1739,323 @@ main {
   color: var(--ink);
 }
 
+/* Ecosistema: KORES vs IGNIS + Puente IGNIS x KORES */
+.eco-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin-bottom: 1.25rem;
+}
+
+.eco-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-top: 2px solid var(--line);
+  border-radius: var(--radius-md);
+  padding: 1.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  transition: border-color 0.18s ease, transform 0.18s ease, background-color 0.18s ease;
+}
+
+.eco-card:hover {
+  background: var(--surface-hover);
+  transform: translateY(-2px);
+}
+
+.eco-card-kores {
+  border-top-color: var(--accent-software);
+  background: linear-gradient(160deg, rgba(0, 229, 255, 0.06) 0%, rgba(0, 255, 157, 0.03) 38%, rgba(11, 14, 24, 0.86) 100%);
+}
+
+.eco-card-kores:hover {
+  border-color: rgba(0, 229, 255, 0.36);
+}
+
+.eco-card-ignis {
+  border-top-color: var(--accent-creative);
+  background: linear-gradient(160deg, rgba(255, 43, 214, 0.07) 0%, rgba(102, 136, 255, 0.03) 40%, rgba(11, 14, 24, 0.86) 100%);
+}
+
+.eco-card-ignis:hover {
+  border-color: rgba(255, 43, 214, 0.38);
+}
+
+.eco-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.eco-brand {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.eco-brand-kores { color: var(--accent-software); }
+.eco-brand-ignis { color: var(--accent-creative); }
+
+.eco-status {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 0.22rem 0.58rem;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  color: var(--ink-muted);
+  background: rgba(2, 3, 6, 0.45);
+}
+
+.eco-status-live {
+  border-color: rgba(0, 255, 157, 0.35);
+  color: var(--accent-cyber);
+  background: rgba(0, 255, 157, 0.08);
+}
+
+.eco-status-build {
+  border-color: rgba(255, 43, 214, 0.35);
+  color: var(--accent-creative);
+  background: rgba(255, 43, 214, 0.08);
+}
+
+.eco-card h3 {
+  font-size: 1.38rem;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+
+.eco-card > p {
+  font-size: 0.94rem;
+  color: var(--ink-muted);
+}
+
+.eco-domain {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--ink-dim);
+}
+
+.eco-actions {
+  margin-top: auto;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.eco-actions .btn {
+  font-size: 0.84rem;
+  padding: 0.52rem 0.95rem;
+}
+
+.eco-bridge {
+  position: relative;
+  border-radius: var(--radius-md);
+  padding: 1.85rem;
+  margin-bottom: 1.25rem;
+  background:
+    linear-gradient(125deg, rgba(0, 229, 255, 0.08) 0%, rgba(11, 14, 24, 0.92) 45%, rgba(255, 43, 214, 0.09) 100%);
+  border: 1px solid rgba(102, 136, 255, 0.34);
+  display: flex;
+  flex-direction: column;
+  gap: 1.35rem;
+}
+
+.eco-bridge-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+}
+
+.eco-bridge-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background: var(--brand-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  margin-bottom: 0.45rem;
+}
+
+.eco-bridge h3 {
+  font-size: 1.45rem;
+  letter-spacing: -0.02em;
+  margin-bottom: 0.45rem;
+}
+
+.eco-bridge-sub {
+  font-size: 0.95rem;
+  color: var(--ink-muted);
+  max-width: 72ch;
+}
+
+.eco-bridge-lines {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.eco-bridge-item {
+  background: rgba(2, 3, 6, 0.52);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: 1.15rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.eco-bridge-item-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.eco-bridge-item h4 {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  margin: 0;
+  color: var(--ink);
+}
+
+.eco-bridge-item p {
+  font-size: 0.88rem;
+  color: var(--ink-muted);
+}
+
+.eco-pipeline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--ink-muted);
+}
+
+.eco-pipeline-step {
+  padding: 0.26rem 0.56rem;
+  border-radius: 4px;
+  border: 1px solid var(--line);
+  background: rgba(11, 14, 24, 0.82);
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.eco-pipeline-arrow {
+  color: var(--ink-dim);
+}
+
+.eco-satellites {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.9rem;
+}
+
+.eco-sat-card {
+  background: rgba(11, 14, 24, 0.62);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: 1rem 1.15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.eco-sat-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+}
+
+.eco-sat-card strong {
+  font-family: var(--font-display);
+  font-size: 0.96rem;
+  color: var(--ink);
+}
+
+.eco-sat-card p {
+  font-size: 0.83rem;
+  color: var(--ink-muted);
+}
+
+/* Unit badges on project cards & services */
+.cat-group {
+  flex-wrap: wrap;
+}
+
+.unit-badge {
+  font-family: var(--font-mono);
+  font-size: 0.67rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.16rem 0.5rem;
+  border-radius: 4px;
+  border: 1px solid var(--line);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.unit-kores {
+  color: var(--accent-software);
+  border-color: rgba(0, 229, 255, 0.34);
+  background: rgba(0, 229, 255, 0.08);
+}
+
+.unit-ignis {
+  color: var(--accent-creative);
+  border-color: rgba(255, 43, 214, 0.34);
+  background: rgba(255, 43, 214, 0.08);
+}
+
+.unit-bridge {
+  color: var(--ink);
+  border-color: rgba(102, 136, 255, 0.45);
+  background: linear-gradient(90deg, rgba(0, 229, 255, 0.14), rgba(255, 43, 214, 0.14));
+}
+
+.unit-pirolisis {
+  color: var(--accent-emergencies);
+  border-color: rgba(255, 230, 0, 0.34);
+  background: rgba(255, 230, 0, 0.08);
+}
+
+.tag-bridge {
+  color: var(--ink);
+  border-color: rgba(102, 136, 255, 0.45);
+  background: linear-gradient(90deg, rgba(0, 229, 255, 0.14), rgba(255, 43, 214, 0.14));
+}
+
 @media (max-width: 980px) {
+  .eco-satellites {
+    grid-template-columns: 1fr;
+  }
+
   .audit-plans-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -1750,6 +2066,8 @@ main {
 }
 
 @media (max-width: 760px) {
+  .eco-grid,
+  .eco-bridge-lines,
   .audit-engines-grid,
   .audit-plans-grid,
   .audit-plans-grid.is-two-col,
@@ -1794,6 +2112,7 @@ main {
 
       <nav class="nav-desktop" aria-label="Navegación principal">
         <a href="#pilares">4 Pilares</a>
+        <a href="#ecosistema">KORES × IGNIS</a>
         <a href="#proyectos">Proyectos</a>
         <a href="#servicios">Servicios</a>
         <a href="#auditorias">Auditorías</a>
@@ -1817,6 +2136,7 @@ main {
 
     <nav class="nav-mobile" id="nav-mobile" aria-label="Navegación móvil" hidden>
       <a href="#pilares">4 Pilares</a>
+      <a href="#ecosistema">KORES × IGNIS</a>
       <a href="#proyectos">Proyectos</a>
       <a href="#servicios">Servicios</a>
       <a href="#auditorias">Auditorías</a>
@@ -1954,24 +2274,24 @@ main {
         <div class="pillars-grid pillars-grid-4">
           <article class="pillar-card pillar-software">
             <div class="pillar-top">
-              <span class="mono-label">PILAR 01</span>
+              <span class="mono-label">PILAR 01 · KORES</span>
               <span class="mono-muted">~25%</span>
             </div>
             <h3>Software, Django &amp; IA</h3>
             <p>
-              Núcleo real en Python, Django, PostgreSQL, Linux VPS (Gunicorn + Nginx), integración de Mercado Pago,
-              agentes IA, RAG y n8n — consolidando en paralelo los fundamentos de frontend JS/TS/React.
+              Núcleo real en Python, Django, FastAPI, PostgreSQL, Linux VPS (Gunicorn + Nginx), integración de Mercado Pago,
+              agentes IA (<code>kores-agents</code> / ULTRON), RAG y n8n — consolidando en paralelo los fundamentos de frontend JS/TS/React.
             </p>
             <ul class="pillar-list">
               <li>Base activa: Python, Django, FastAPI, Postgres/MySQL, Linux VPS, RAG, n8n</li>
               <li>En consolidación: HTML5/CSS3, JS, TS, React, TanStack, Better Auth</li>
-              <li>Producción real: warning.com.ar, ASGARD, Movie RAG, Sazón POS, bots</li>
+              <li>Producción real: warning.com.ar, ULTRON / kores-agents, ASGARD, Movie RAG, Sazón POS</li>
             </ul>
           </article>
 
           <article class="pillar-card pillar-cyber">
             <div class="pillar-top">
-              <span class="mono-label">PILAR 02</span>
+              <span class="mono-label">PILAR 02 · KORES / AEGIS</span>
               <span class="mono-muted">~25%</span>
             </div>
             <h3>Ciberseguridad &amp; AppSec</h3>
@@ -1981,20 +2301,20 @@ main {
             </p>
             <ul class="pillar-list">
               <li>AppSec en producción (warning.com.ar) · OWASP Top 10, ASVS &amp; LLM Top 10</li>
-              <li>Vulpy v2.2 (SAST/SCA/ASVS 4.0 + Auto-Fix) · Auditoría práctica en El Gringo 3.0</li>
+              <li>Vulpy v2.2 (SAST/SCA/ASVS 4.0 + Auto-Fix) · GENDO v0.3 · Auditoría El Gringo 3.0</li>
               <li>Hack The Box (máquinas y Sherlocks), Kali, Nmap, Burp, logs .evtx</li>
             </ul>
           </article>
 
           <article class="pillar-card pillar-creative">
             <div class="pillar-top">
-              <span class="mono-label">PILAR 03</span>
+              <span class="mono-label">PILAR 03 · IGNIS</span>
               <span class="mono-muted">~25%</span>
             </div>
             <h3>Creativo, Foto, Audio &amp; Redes</h3>
             <p>
               Diseño UI/branding, edición y motion, GenAI + post-producción, fotografía, gestión de redes (CM),
-              live visuals, dibujo/tattoo y música. Portfolio creativo en construcción progresiva desde cero.
+              live visuals, dibujo/tattoo y música. Portfolio creativo y vertical <strong>IGNIS</strong> en construcción progresiva desde cero.
             </p>
             <ul class="pillar-list">
               <li>Adobe (PS, AE, Pr), DaVinci, CapCut, Figma, Webflow, Fotografía &amp; CM</li>
@@ -2005,7 +2325,7 @@ main {
 
           <article class="pillar-card pillar-emergencies">
             <div class="pillar-top">
-              <span class="mono-label">PILAR 04</span>
+              <span class="mono-label">PILAR 04 · PIROLISIS</span>
               <span class="mono-muted">~25%</span>
             </div>
             <h3>Emergencias, Incendios &amp; HyS</h3>
@@ -2041,6 +2361,147 @@ main {
       </div>
     </section>
 
+    <!-- Ecosistema: KORES vs IGNIS + Proyectos Puente -->
+    <section class="section" id="ecosistema">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-index">01B / ECOSISTEMA · KORES &amp; IGNIS</p>
+          <h2>Dos unidades claras y un puente que las une.</h2>
+          <p class="section-sub">
+            <code>migueltejada.dev</code> es el hub maestro. Para no mezclar audiencias ni responsabilidades,
+            separo el motor de ingeniería, IA y seguridad (<strong>KORES</strong>) del estudio creativo y visual (<strong>IGNIS</strong>) —
+            y los combino cuando un proyecto necesita diseño de alto impacto respaldado por sistemas reales.
+          </p>
+        </div>
+
+        <div class="eco-grid">
+          <article class="eco-card eco-card-kores">
+            <div class="eco-head">
+              <span class="eco-brand eco-brand-kores">KORES AI · TECH, IA &amp; APPSEC</span>
+              <span class="eco-status eco-status-live">En producción · Capa transversal</span>
+            </div>
+            <h3>Ingeniería, Agentes IA &amp; Ciberseguridad</h3>
+            <p>
+              Capa técnica y de orquestación que sostiene software a medida, e-commerce, automatizaciones y auditorías.
+              Incluye el orquestador COO <strong>ULTRON</strong>, el runtime API-first <strong>kores-agents</strong>
+              (<code>agents.migueltejada.dev</code>) y los motores de AppSec <strong>Vulpy v2.2</strong> + <strong>GENDO v0.3</strong>.
+            </p>
+            <ul class="pillar-list">
+              <li>Backends Python/Django/FastAPI, PostgreSQL, Linux VPS/Nginx y Mercado Pago</li>
+              <li>Agentes IA (<code>ultron</code>, <code>filo</code>, <code>aegis</code>, <code>code_agent</code>, RAG SQLite FTS5)</li>
+              <li>AppSec OWASP/ASVS, hardening VPS/Cloudflare y Packs 01–04 de auditoría</li>
+            </ul>
+            <p class="eco-domain">Hub técnico: migueltejada.dev · agents.migueltejada.dev</p>
+            <div class="eco-actions">
+              <a href="casos/ultron.html" class="btn btn-primary">Ver caso ULTRON &amp; KORES →</a>
+              <a href="#auditorias" class="btn btn-ghost">Auditorías AppSec</a>
+            </div>
+          </article>
+
+          <article class="eco-card eco-card-ignis">
+            <div class="eco-head">
+              <span class="eco-brand eco-brand-ignis">IGNIS · CREATIVO &amp; MOTION</span>
+              <span class="eco-status eco-status-build">Estudio vertical · En armado</span>
+            </div>
+            <h3>Dirección Visual, Motion, Audio &amp; Redes</h3>
+            <p>
+              Estudio creativo orientado a identidad visual, diseño UI, webs con narrativa visual, video/post-producción,
+              GenAI curada, fotografía, visuales en vivo y Community Management — coordinado internamente bajo el perfil
+              <strong>Caravaggio</strong> y el futuro <em>IGNIS Studio Crew</em>.
+            </p>
+            <ul class="pillar-list">
+              <li>Diseño UI, branding, motion design, shaders y experiencias web interactivas</li>
+              <li>Video, edición, color, GenAI + post-producción (ComfyUI, Adobe, DaVinci, Figma)</li>
+              <li>Fotografía, gestión de redes (CM), live visuals (Resolume/TouchDesigner) y audio</li>
+            </ul>
+            <p class="eco-domain">Vertical creativa: ignis.com.ar (en diseño) · soporte desde migueltejada.dev</p>
+            <div class="eco-actions">
+              <a href="#proyectos" class="btn btn-secondary" data-jump-filter="creative">Ver proyectos Creativos →</a>
+              <a href="#contacto" class="btn btn-ghost">Consultar producción</a>
+            </div>
+          </article>
+        </div>
+
+        <article class="eco-bridge">
+          <div class="eco-bridge-top">
+            <div>
+              <p class="eco-bridge-kicker">PROYECTOS PUENTE · IGNIS × KORES</p>
+              <h3>Estética de estudio creativo + sistemas, agentes IA y seguridad real.</h3>
+              <p class="eco-bridge-sub">
+                Los proyectos más diferenciales nacen en la intersección: <strong>IGNIS</strong> aporta dirección de arte, UI, motion y atmósfera;
+                <strong>KORES</strong> construye el código, integra agentes IA/pagos y valida seguridad antes de publicar.
+              </p>
+            </div>
+            <a href="#proyectos" class="btn btn-primary" data-jump-filter="ignis-kores" id="btn-jump-ignis-kores">
+              Ver proyectos IGNIS × KORES →
+            </a>
+          </div>
+
+          <div class="eco-bridge-lines">
+            <div class="eco-bridge-item">
+              <div class="eco-bridge-item-head">
+                <h4>Webs Interactivas &amp; Sistemas a Medida</h4>
+                <span class="eco-status eco-status-live">Demos &amp; prod activos</span>
+              </div>
+              <p>
+                Identidad visual cuidada conectada a lógica real: e-commerce con Mercado Pago (<strong>WARNING</strong>),
+                reservas + fidelización (<strong>ASGARD</strong>), rediseños UX + hardening (<strong>El Gringo 3.0</strong>) y herramientas visuales con IA.
+              </p>
+            </div>
+
+            <div class="eco-bridge-item">
+              <div class="eco-bridge-item-head">
+                <h4>Showrooms 3D / 360° + Concierge IA</h4>
+                <span class="eco-status eco-status-build">Arquitectura · Pilotos en armado</span>
+              </div>
+              <p>
+                Plataforma vertical (<code>kores-premium-showrooms</code>) que une recorrido visual 360°/3D por <strong>IGNIS</strong>
+                con Concierge IA por WhatsApp/Web, RAG documental, CRM y controles AppSec por <strong>KORES</strong>.
+              </p>
+            </div>
+          </div>
+
+          <div class="eco-pipeline" aria-label="Flujo de trabajo conjunto IGNIS y KORES">
+            <span>Flujo conjunto:</span>
+            <span class="eco-pipeline-step">ULTRON (Orquestador)</span>
+            <span class="eco-pipeline-arrow">→</span>
+            <span class="eco-pipeline-step">IGNIS / Caravaggio (UI &amp; Motion)</span>
+            <span class="eco-pipeline-arrow">→</span>
+            <span class="eco-pipeline-step">KORES Dev (Código + IA)</span>
+            <span class="eco-pipeline-arrow">→</span>
+            <span class="eco-pipeline-step">AEGIS / Vulpy (AppSec)</span>
+          </div>
+        </article>
+
+        <div class="eco-satellites" aria-label="Otras verticales del ecosistema">
+          <div class="eco-sat-card">
+            <div class="eco-sat-top">
+              <span style="color: var(--accent-emergencies);">PIROLISIS · PILAR 4</span>
+              <span class="mono-muted">En diseño</span>
+            </div>
+            <strong>pirolisis.com.ar</strong>
+            <p>Emergencias, incendios IRAM/NFPA, HyS/SSO, permisos de trabajo crítico, capacitaciones y visión IA.</p>
+          </div>
+          <div class="eco-sat-card">
+            <div class="eco-sat-top">
+              <span style="color: var(--accent-creative);">MEDIA · STREAM</span>
+              <span class="mono-muted">Pre-producción</span>
+            </div>
+            <strong>anti-buena-onda.com.ar</strong>
+            <p>Streaming en Kick, Twitch, TikTok y YouTube: actualidad, criterio propio y proceso real en público.</p>
+          </div>
+          <div class="eco-sat-card">
+            <div class="eco-sat-top">
+              <span style="color: var(--accent-software);">CÍVICO · DATOS</span>
+              <span class="mono-muted">Armado inicial</span>
+            </div>
+            <strong>eficienciapolitica.com.ar</strong>
+            <p>Observatorio ciudadano de Córdoba sobre obras, datos públicos y seguimiento local articulado con el stream.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- Proyectos -->
     <section class="section section-alt" id="proyectos">
       <div class="container">
@@ -2049,26 +2510,29 @@ main {
             <p class="section-index">02 / PROYECTOS &amp; LÍNEAS REALES</p>
             <h2>Trabajos en producción, prototipos y proyectos en armado.</h2>
             <p class="section-sub">
-              Cada tarjeta indica su estado real (en producción, live, prototipo o en pre-producción). Filtrá por pilar
-              o explorá los proyectos puente.
+              Cada tarjeta indica su estado real y su unidad del ecosistema (<strong>KORES</strong>, <strong>IGNIS × KORES</strong> o <strong>PIROLISIS</strong>).
+              Filtrá por pilar o explorá los proyectos puente.
             </p>
           </div>
 
-          <div class="filter-bar" role="tablist" aria-label="Filtrar proyectos por pilar">
+          <div class="filter-bar" role="tablist" aria-label="Filtrar proyectos por pilar o unidad">
             <button type="button" class="filter-btn is-active" role="tab" aria-selected="true" data-filter="all" id="filter-all">
-              Todos <span class="filter-count" data-count="all">12</span>
+              Todos <span class="filter-count" data-count="all">13</span>
+            </button>
+            <button type="button" class="filter-btn" role="tab" aria-selected="false" data-filter="ignis-kores" id="filter-ignis-kores">
+              IGNIS × KORES <span class="filter-count" data-count="ignis-kores">6</span>
             </button>
             <button type="button" class="filter-btn" role="tab" aria-selected="false" data-filter="bridge" id="filter-bridge">
-              Puente <span class="filter-count" data-count="bridge">8</span>
+              Puente <span class="filter-count" data-count="bridge">9</span>
             </button>
             <button type="button" class="filter-btn" role="tab" aria-selected="false" data-filter="software" id="filter-software">
-              Software &amp; IA <span class="filter-count" data-count="software">10</span>
+              Software &amp; IA <span class="filter-count" data-count="software">11</span>
             </button>
             <button type="button" class="filter-btn" role="tab" aria-selected="false" data-filter="cyber" id="filter-cyber">
-              Ciberseguridad <span class="filter-count" data-count="cyber">5</span>
+              Ciberseguridad <span class="filter-count" data-count="cyber">6</span>
             </button>
             <button type="button" class="filter-btn" role="tab" aria-selected="false" data-filter="creative" id="filter-creative">
-              Creativo <span class="filter-count" data-count="creative">7</span>
+              Creativo <span class="filter-count" data-count="creative">8</span>
             </button>
             <button type="button" class="filter-btn" role="tab" aria-selected="false" data-filter="emergencies" id="filter-emergencies">
               Emergencias &amp; HyS <span class="filter-count" data-count="emergencies">2</span>
@@ -2078,9 +2542,10 @@ main {
 
         <div class="projects-grid" id="projects-grid">
           <!-- 1. WARNING Indumentaria -->
-          <article class="project-card" data-pillars="software cyber creative" data-bridge="true">
+          <article class="project-card" data-pillars="software cyber creative" data-bridge="true" data-unit="ignis-kores">
             <div class="project-meta">
               <span class="cat-group">
+                <span class="unit-badge unit-bridge">IGNIS × KORES</span>
                 <span class="dot dot-software"></span>
                 <span class="dot dot-cyber"></span>
                 <span class="dot dot-creative"></span>
@@ -2108,38 +2573,42 @@ main {
             </div>
           </article>
 
-          <!-- 2. ULTRON -->
-          <article class="project-card" data-pillars="software cyber" data-bridge="true">
+          <!-- 2. ULTRON & KORES Agents -->
+          <article class="project-card" data-pillars="software cyber" data-bridge="true" data-unit="kores">
             <div class="project-meta">
               <span class="cat-group">
+                <span class="unit-badge unit-kores">KORES AI</span>
                 <span class="dot dot-software"></span>
                 <span class="dot dot-cyber"></span>
-                CREWAI · DOCKER · ORQUESTADOR 24/7
+                ORQUESTADOR · API-FIRST · 24/7
               </span>
               <span class="project-year">EN PRODUCCIÓN · 2026</span>
             </div>
-            <h3>ULTRON — COO Multi-Agente 24/7</h3>
+            <h3>ULTRON &amp; KORES Agents — Orquestador Multi-Agente 24/7</h3>
             <p>
-              Orquestador operativo en producción detrás de Nginx con SSL: chat COO con 13 tools sobre Google Sheets,
-              webhook de Telegram, CrewAI jerárquico (FILO ventas, AEGIS auditoría OWASP, LEXUS legal),
-              pulso autónomo diario persistido en volumen Docker y fallback automático Groq / Gemini.
+              Cerebro operativo en producción sobre VPS de 1 GB RAM detrás de Nginx SSL (<code>agents.migueltejada.dev</code>):
+              <code>ultron-api</code> + <code>kores-agents</code> con streaming SSE, 5 perfiles alineados (<code>ultron</code>, <code>filo</code>, <code>aegis</code>, <code>caravaggio</code>, <code>emergencias</code>),
+              <code>code_agent</code> con diffs seguros, RAG SQLite FTS5 de solo lectura y <strong>56 tests offline en verde</strong>.
             </p>
             <ul class="tag-row">
               <li>Python / FastAPI</li>
-              <li>CrewAI</li>
-              <li>Docker + Nginx SSL</li>
-              <li>Telegram Webhook</li>
-              <li>Groq / Gemini</li>
+              <li>SSE Streaming</li>
+              <li>5 Perfiles KORES</li>
+              <li>SQLite FTS5 RAG</li>
+              <li>56 Pytest</li>
             </ul>
             <div class="project-links">
-              <a href="#contacto" class="link-primary">Arquitectura privada · Consultar →</a>
+              <a href="casos/ultron.html" class="link-primary">Caso de estudio →</a>
+              <a href="https://github.com/Migueltejada86/kores-agents" target="_blank" rel="noopener noreferrer">kores-agents ↗</a>
+              <a href="#contacto">Consultar</a>
             </div>
           </article>
 
-          <!-- 2. El Gringo 3.0 -->
-          <article class="project-card" data-pillars="cyber creative software" data-bridge="true">
+          <!-- 3. El Gringo 3.0 -->
+          <article class="project-card" data-pillars="cyber creative software" data-bridge="true" data-unit="ignis-kores">
             <div class="project-meta">
               <span class="cat-group">
+                <span class="unit-badge unit-bridge">IGNIS × KORES</span>
                 <span class="dot dot-cyber"></span>
                 <span class="dot dot-creative"></span>
                 <span class="dot dot-software"></span>
@@ -2165,10 +2634,11 @@ main {
             </div>
           </article>
 
-          <!-- 3. ASGARD ESTUDIO + Puntos -->
-          <article class="project-card" data-pillars="software creative" data-bridge="true">
+          <!-- 4. ASGARD ESTUDIO + Puntos -->
+          <article class="project-card" data-pillars="software creative" data-bridge="true" data-unit="ignis-kores">
             <div class="project-meta">
               <span class="cat-group">
+                <span class="unit-badge unit-bridge">IGNIS × KORES</span>
                 <span class="dot dot-software"></span>
                 <span class="dot dot-creative"></span>
                 MARCA · WEB &amp; FIDELIZACIÓN
@@ -2194,10 +2664,11 @@ main {
             </div>
           </article>
 
-          <!-- 4. Vulpy -->
-          <article class="project-card" data-pillars="cyber software" data-bridge="true">
+          <!-- 5. Vulpy -->
+          <article class="project-card" data-pillars="cyber software" data-bridge="true" data-unit="kores">
             <div class="project-meta">
               <span class="cat-group">
+                <span class="unit-badge unit-kores">KORES · AEGIS</span>
                 <span class="dot dot-cyber"></span>
                 <span class="dot dot-software"></span>
                 APPSEC · MULTI-AGENTE
@@ -2223,10 +2694,11 @@ main {
             </div>
           </article>
 
-          <!-- 4b. GENDO Lab Crew -->
-          <article class="project-card" data-pillars="cyber software" data-bridge="true">
+          <!-- 6. GENDO Lab Crew -->
+          <article class="project-card" data-pillars="cyber software" data-bridge="true" data-unit="kores">
             <div class="project-meta">
               <span class="cat-group">
+                <span class="unit-badge unit-kores">KORES · AEGIS</span>
                 <span class="dot dot-cyber"></span>
                 <span class="dot dot-software"></span>
                 CIBERSEGURIDAD · ORQUESTADOR
@@ -2252,10 +2724,41 @@ main {
             </div>
           </article>
 
-          <!-- 5. Proyecto Serpiente -->
-          <article class="project-card" data-pillars="emergencies software creative" data-bridge="true">
+          <!-- 7. Kores Premium Showrooms (Puente IGNIS x KORES) -->
+          <article class="project-card project-card-upcoming" data-pillars="software creative cyber" data-bridge="true" data-unit="ignis-kores">
             <div class="project-meta">
               <span class="cat-group">
+                <span class="unit-badge unit-bridge">IGNIS × KORES</span>
+                <span class="dot dot-creative"></span>
+                <span class="dot dot-software"></span>
+                <span class="dot dot-cyber"></span>
+                SHOWROOMS 3D/360° · CONCIERGE IA
+              </span>
+              <span class="project-year status-upcoming">ARQUITECTURA · PILOTOS EN ARMADO</span>
+            </div>
+            <h3>Kores Premium Showrooms — 360°/3D + Concierge IA</h3>
+            <p>
+              Producto puente en diseño y preparación de pilotos (inmobiliaria, retail 3D sobre <code>warning.com.ar</code> y espacios físicos):
+              combina dirección visual, motion y recorrido 360°/3D de <strong>IGNIS</strong> con Concierge IA (WhatsApp/Web + RAG),
+              CRM vertical y controles AppSec de <strong>KORES</strong>.
+            </p>
+            <ul class="tag-row">
+              <li>360° / 3D Viewer</li>
+              <li>Concierge IA (SSE/WA)</li>
+              <li>CRM Vertical</li>
+              <li>AppSec Built-in</li>
+            </ul>
+            <div class="project-links">
+              <a href="https://github.com/Migueltejada86/kores-premium-showrooms" target="_blank" rel="noopener noreferrer" class="link-primary">Arquitectura en GitHub ↗</a>
+              <a href="#contacto">Sumarse como piloto →</a>
+            </div>
+          </article>
+
+          <!-- 8. Proyecto Serpiente -->
+          <article class="project-card" data-pillars="emergencies software creative" data-bridge="true" data-unit="pirolisis">
+            <div class="project-meta">
+              <span class="cat-group">
+                <span class="unit-badge unit-pirolisis">PIROLISIS × KORES</span>
                 <span class="dot dot-emergencies"></span>
                 <span class="dot dot-software"></span>
                 <span class="dot dot-creative"></span>
@@ -2279,10 +2782,11 @@ main {
             </div>
           </article>
 
-          <!-- 6. Capacitaciones Emergencias & HyS -->
-          <article class="project-card" data-pillars="emergencies" data-bridge="false">
+          <!-- 9. Capacitaciones Emergencias & HyS -->
+          <article class="project-card" data-pillars="emergencies" data-bridge="false" data-unit="pirolisis">
             <div class="project-meta">
               <span class="cat-group">
+                <span class="unit-badge unit-pirolisis">PIROLISIS</span>
                 <span class="dot dot-emergencies"></span>
                 IRAM / NFPA · CONSULTORÍA, HyS/SSO &amp; CAPACITACIONES
               </span>
@@ -2305,10 +2809,11 @@ main {
             </div>
           </article>
 
-          <!-- 7. AI Background Remover PRO -->
-          <article class="project-card" data-pillars="creative software" data-bridge="true">
+          <!-- 10. AI Background Remover PRO -->
+          <article class="project-card" data-pillars="creative software" data-bridge="true" data-unit="ignis-kores">
             <div class="project-meta">
               <span class="cat-group">
+                <span class="unit-badge unit-bridge">IGNIS × KORES</span>
                 <span class="dot dot-creative"></span>
                 <span class="dot dot-software"></span>
                 TOOL CREATIVA · IA
@@ -2332,10 +2837,11 @@ main {
             </div>
           </article>
 
-          <!-- 8. AI Movie Recommender RAG -->
-          <article class="project-card" data-pillars="software" data-bridge="false">
+          <!-- 11. AI Movie Recommender RAG -->
+          <article class="project-card" data-pillars="software" data-bridge="false" data-unit="kores">
             <div class="project-meta">
               <span class="cat-group">
+                <span class="unit-badge unit-kores">KORES AI</span>
                 <span class="dot dot-software"></span>
                 IA · RAG · BÚSQUEDA SEMÁNTICA
               </span>
@@ -2359,10 +2865,11 @@ main {
             </div>
           </article>
 
-          <!-- 9. HTB Threat Hunting & Med-RAG -->
-          <article class="project-card" data-pillars="cyber" data-bridge="false">
+          <!-- 12. HTB Threat Hunting & Med-RAG -->
+          <article class="project-card" data-pillars="cyber" data-bridge="false" data-unit="kores">
             <div class="project-meta">
               <span class="cat-group">
+                <span class="unit-badge unit-kores">KORES · AEGIS</span>
                 <span class="dot dot-cyber"></span>
                 DEFENSE · HARDENING · LABS
               </span>
@@ -2386,10 +2893,11 @@ main {
             </div>
           </article>
 
-          <!-- 10. Sazón POS, Bots & Vitrina -->
-          <article class="project-card" data-pillars="software creative" data-bridge="false">
+          <!-- 13. Sazón POS, Bots & Vitrina -->
+          <article class="project-card" data-pillars="software creative" data-bridge="true" data-unit="ignis-kores">
             <div class="project-meta">
               <span class="cat-group">
+                <span class="unit-badge unit-bridge">IGNIS × KORES</span>
                 <span class="dot dot-software"></span>
                 <span class="dot dot-creative"></span>
                 AUTOMATIZACIÓN · POS · NFC
@@ -2414,10 +2922,11 @@ main {
             </div>
           </article>
 
-          <!-- 11. Eficiencia Política + Streaming (En armado) -->
-          <article class="project-card project-card-upcoming" data-pillars="software creative" data-bridge="true">
+          <!-- 14. Eficiencia Política + Streaming (En armado) -->
+          <article class="project-card project-card-upcoming" data-pillars="software creative" data-bridge="true" data-unit="media">
             <div class="project-meta">
               <span class="cat-group">
+                <span class="unit-badge unit-ignis">MEDIA · CÍVICO</span>
                 <span class="dot dot-software"></span>
                 <span class="dot dot-creative"></span>
                 MEDIA · CIVIC TECH · STREAMING
@@ -2451,7 +2960,8 @@ main {
           <p class="section-index">03 / SERVICIOS</p>
           <h2>Lo que puedo construir, producir o capacitar con vos.</h2>
           <p class="section-sub">
-            Soluciones de backend/e-commerce, IA, seguridad, producción creativa y capacitaciones / consultoría externa en incendios, HyS y emergencias.
+            Cada servicio está organizado por unidad del ecosistema: <strong>KORES</strong> (software, IA y AppSec),
+            <strong>IGNIS</strong> (creativo, motion, foto/audio y CM), el puente <strong>IGNIS × KORES</strong> y <strong>PIROLISIS</strong> (emergencias e HyS).
           </p>
         </div>
 
@@ -2460,54 +2970,63 @@ main {
             <span class="service-num">01</span>
             <div class="service-body">
               <h3>E-commerce en Producción, Backend Python &amp; Sistemas Web</h3>
-              <p>Tiendas y sistemas completos con Django + PostgreSQL + Linux VPS + Mercado Pago (como warning.com.ar), catálogos con WhatsApp, sistemas de reservas/fidelización y webs en Webflow o código a medida.</p>
+              <p>Tiendas y sistemas completos con Django + PostgreSQL + Linux VPS + Mercado Pago (como warning.com.ar), catálogos con WhatsApp, sistemas de reservas/fidelización y APIs en FastAPI.</p>
             </div>
-            <span class="service-pillar tag-software">Django + Web</span>
+            <span class="service-pillar tag-software">KORES · Software</span>
           </article>
 
           <article class="service-row">
             <span class="service-num">02</span>
             <div class="service-body">
               <h3>Automatización, Agentes IA &amp; Flujos a Medida</h3>
-              <p>Workflows en n8n, bots de WhatsApp y Telegram con memoria, sistemas RAG y herramientas en Python que ahorran horas a negocios y creativos.</p>
+              <p>Agentes sobre arquitectura API-first sin lock-in (<code>kores-agents</code> / ULTRON), workflows en n8n, bots de WhatsApp y Telegram con memoria, y buscadores documentales RAG sobre SQLite FTS5.</p>
             </div>
-            <span class="service-pillar tag-software">IA &amp; Systems</span>
+            <span class="service-pillar tag-software">KORES · Agentes IA</span>
           </article>
 
           <article class="service-row">
             <span class="service-num">03</span>
             <div class="service-body">
               <h3>Auditoría AppSec, Hardening &amp; Mejora UX</h3>
-              <p>Controles OWASP/ASVS en producción (CSRF, XSS, SQLi, sesiones/roles), auditoría práctica de webapps y flujos IA (OWASP LLM Top 10) con diagnóstico claro y demo mejorada.</p>
+              <p>Controles OWASP/ASVS en producción (CSRF, XSS, SQLi, sesiones/roles), auditoría práctica de webapps y flujos IA (OWASP LLM Top 10) con GENDO v0.3, Vulpy v2.2 y diagnóstico accionable.</p>
             </div>
-            <span class="service-pillar tag-cyber">Ciberseguridad</span>
+            <span class="service-pillar tag-cyber">KORES · AppSec</span>
           </article>
 
           <article class="service-row">
             <span class="service-num">04</span>
             <div class="service-body">
-              <h3>Generación IA + Post-producción, Video &amp; Diseño</h3>
-              <p>Imágenes y videos generados con prompts (ComfyUI, Higgsfield, Runway, Kling, Luma) elevados con edición, motion, color, UI en Figma, branding, dibujo y diseño de tattoo.</p>
+              <h3>Webs Interactivas &amp; Showrooms 3D/360° con Concierge IA</h3>
+              <p>Co-producción puente: dirección de arte, identidad visual, motion y recorrido 360°/3D por <strong>IGNIS</strong> conectados a código limpio, Concierge IA (WhatsApp/Web + RAG) y hardening AppSec por <strong>KORES</strong>.</p>
             </div>
-            <span class="service-pillar tag-creative">Visual &amp; GenAI</span>
+            <span class="service-pillar tag-bridge">IGNIS × KORES</span>
           </article>
 
           <article class="service-row">
             <span class="service-num">05</span>
             <div class="service-body">
-              <h3>Fotografía, Gestión de Redes (CM), Live Visuals &amp; Audio</h3>
-              <p>Fotografía y gestión progresiva de redes sociales (CM), visuales live para streaming y DJ/VJ (Resolume, TouchDesigner), beats en FL Studio y productos digitales.</p>
+              <h3>Generación IA + Post-producción, Video &amp; Diseño</h3>
+              <p>Imágenes y videos generados con prompts (ComfyUI, Higgsfield, Runway, Kling, Luma) elevados con edición, motion, color, UI en Figma, branding, dibujo y diseño de tattoo.</p>
             </div>
-            <span class="service-pillar tag-creative">Foto · CM · Audio</span>
+            <span class="service-pillar tag-creative">IGNIS · Visual &amp; GenAI</span>
           </article>
 
           <article class="service-row">
             <span class="service-num">06</span>
             <div class="service-body">
+              <h3>Fotografía, Gestión de Redes (CM), Live Visuals &amp; Audio</h3>
+              <p>Fotografía y gestión progresiva de redes sociales (CM), visuales live para streaming y DJ/VJ (Resolume, TouchDesigner), beats en FL Studio y productos digitales.</p>
+            </div>
+            <span class="service-pillar tag-creative">IGNIS · Foto · CM · Audio</span>
+          </article>
+
+          <article class="service-row">
+            <span class="service-num">07</span>
+            <div class="service-body">
               <h3>Capacitaciones &amp; Consultoría Externa (IRAM/NFPA · HyS/SSO)</h3>
               <p>Clases y talleres presenciales de uso de matafuegos, lucha contra incendio, rescate vehicular, primeros auxilios/RCP y formación de brigadas; consultoría externa, preparación integral para auditorías IRAM/NFPA, gestión de auditorías HyS/SSO e informes técnicos.</p>
             </div>
-            <span class="service-pillar tag-emergencies">Emergencias &amp; HyS</span>
+            <span class="service-pillar tag-emergencies">PIROLISIS · HyS</span>
           </article>
         </div>
       </div>
@@ -3193,6 +3712,7 @@ main {
   function matchesFilter(card, filter) {
     if (filter === 'all') return true;
     if (filter === 'bridge') return card.dataset.bridge === 'true';
+    if (filter === 'ignis-kores') return card.dataset.unit === 'ignis-kores';
     const pillars = (card.dataset.pillars || '').split(/\s+/);
     return pillars.includes(filter);
   }
@@ -3222,12 +3742,12 @@ main {
     btn.addEventListener('click', () => applyFilter(btn.dataset.filter));
   });
 
-  if (readoutLink) {
-    readoutLink.addEventListener('click', () => {
-      const targetFilter = readoutLink.dataset.jumpFilter || 'all';
+  document.querySelectorAll('[data-jump-filter]').forEach((el) => {
+    el.addEventListener('click', () => {
+      const targetFilter = el.dataset.jumpFilter || 'all';
       applyFilter(targetFilter);
     });
-  }
+  });
 
   updateCounts();
 

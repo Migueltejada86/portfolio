@@ -3,45 +3,373 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ULTRON — Caso de estudio | Miguel Tejada</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <style>body { font-family: 'Inter', system_ui, sans-serif; }</style>
+    <title>ULTRON &amp; KORES Agents — Caso de estudio | Miguel Tejada</title>
+    <meta name="description" content="ULTRON + KORES Agents en producción: orquestador COO multi-agente y runtime API-first en Python/FastAPI con SSE streaming, 5 perfiles alineados, code_agent, SQLite FTS5 y 56 tests offline.">
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+    <style>
+      :root {
+        --bg: #020306;
+        --surface: rgba(11, 14, 24, 0.9);
+        --surface-soft: rgba(18, 23, 40, 0.72);
+        --ink: #f5f7fc;
+        --muted: #a6b2c7;
+        --dim: #738099;
+        --line: rgba(245, 247, 252, 0.12);
+        --soft: #00e5ff;
+        --cyber: #00ff9d;
+        --creative: #ff2bd6;
+        --emerg: #ffe600;
+        --brand-gradient: linear-gradient(90deg, #00ff9d 0%, #00e5ff 35%, #6688ff 68%, #ff2bd6 100%);
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: 'Inter', system-ui, sans-serif;
+        line-height: 1.65;
+      }
+      a { color: inherit; text-decoration: none; }
+      .wrap { width: min(100% - 2.5rem, 900px); margin: 0 auto; }
+      nav {
+        border-bottom: 1px solid var(--line);
+        padding: 1.1rem 0;
+        background: rgba(2, 3, 6, 0.88);
+        backdrop-filter: blur(12px);
+        position: sticky;
+        top: 0;
+        z-index: 20;
+      }
+      .nav-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        flex-wrap: wrap;
+      }
+      .back { font-family: 'JetBrains Mono', monospace; font-size: 0.84rem; color: var(--soft); }
+      .back:hover { text-decoration: underline; }
+      .nav-pill {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.74rem;
+        color: var(--cyber);
+        border: 1px solid rgba(0, 255, 157, 0.32);
+        background: rgba(0, 255, 157, 0.08);
+        padding: 0.22rem 0.62rem;
+        border-radius: 999px;
+      }
+      main { padding: 3.5rem 0 5rem; }
+      .kicker {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.78rem;
+        letter-spacing: 0.08em;
+        color: var(--soft);
+        text-transform: uppercase;
+        margin: 0 0 0.6rem;
+      }
+      h1, h2, h3 { font-family: 'Space Grotesk', system-ui, sans-serif; margin: 0; }
+      h1 { font-size: clamp(2rem, 4.2vw, 3.1rem); letter-spacing: -0.025em; margin-bottom: 1rem; line-height: 1.12; }
+      h2 { font-size: 1.42rem; margin: 2.5rem 0 0.85rem; letter-spacing: -0.015em; }
+      h3 { font-size: 1.02rem; margin-bottom: 0.35rem; }
+      .lead { color: var(--muted); font-size: 1.1rem; margin: 0 0 1.75rem; max-width: 72ch; }
+      p, li { color: var(--muted); }
+      ul { padding-left: 1.2rem; display: grid; gap: 0.5rem; margin: 0.6rem 0 1rem; }
+      strong { color: var(--ink); }
+      code { font-family: 'JetBrains Mono', monospace; font-size: 0.86em; color: var(--soft); }
+
+      .metrics-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 0.85rem;
+        margin: 1.75rem 0 2.25rem;
+      }
+      .metric {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 1rem 1.1rem;
+      }
+      .metric strong {
+        display: block;
+        font-family: 'Space Grotesk', system-ui, sans-serif;
+        font-size: 1.35rem;
+        color: var(--ink);
+        margin-bottom: 0.2rem;
+      }
+      .metric span {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.72rem;
+        color: var(--dim);
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+      }
+
+      .arch-box {
+        background: rgba(6, 8, 16, 0.92);
+        border: 1px solid var(--line);
+        border-left: 3px solid var(--soft);
+        border-radius: 12px;
+        padding: 1.25rem 1.35rem;
+        overflow-x: auto;
+        margin: 1.2rem 0 1.5rem;
+      }
+      .arch-box pre {
+        margin: 0;
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.8rem;
+        line-height: 1.65;
+        color: #d6e2f5;
+      }
+
+      .profiles-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.95rem;
+        margin: 1rem 0 1.5rem;
+      }
+      .profile-card {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 1.15rem 1.25rem;
+      }
+      .profile-card p { margin: 0; font-size: 0.9rem; }
+      .profile-tag {
+        display: inline-block;
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.71rem;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        margin-bottom: 0.45rem;
+      }
+      .t-soft { color: var(--soft); }
+      .t-cyber { color: var(--cyber); }
+      .t-creative { color: var(--creative); }
+      .t-emerg { color: var(--emerg); }
+
+      .bridge-box {
+        margin: 1.5rem 0;
+        padding: 1.45rem 1.55rem;
+        border-radius: 14px;
+        border: 1px solid rgba(102, 136, 255, 0.35);
+        background: linear-gradient(125deg, rgba(0, 229, 255, 0.08) 0%, rgba(11, 14, 24, 0.92) 48%, rgba(255, 43, 214, 0.09) 100%);
+      }
+      .bridge-kicker {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.74rem;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        background: var(--brand-gradient);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        margin: 0 0 0.45rem;
+      }
+      .bridge-box p { margin: 0.4rem 0 0; font-size: 0.94rem; }
+
+      .status-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1rem;
+        margin: 1rem 0 1.5rem;
+      }
+      .status-card {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 1.2rem 1.3rem;
+      }
+      .status-card.is-live { border-top: 2px solid var(--cyber); }
+      .status-card.is-road { border-top: 2px solid var(--creative); }
+      .status-card ul { margin: 0.5rem 0 0; font-size: 0.9rem; }
+
+      .tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1.5rem 0; }
+      .tags span {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.76rem;
+        padding: 0.35rem 0.7rem;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        background: var(--surface);
+      }
+
+      .cta-box {
+        margin-top: 2.5rem;
+        padding: 1.5rem;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.8rem;
+        align-items: center;
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        padding: 0.65rem 1.15rem;
+        border-radius: 8px;
+        font-size: 0.9rem;
+        font-weight: 600;
+        border: 1px solid var(--line);
+        transition: border-color 0.16s ease, transform 0.16s ease;
+      }
+      .btn:hover { transform: translateY(-1px); }
+      .btn-primary { background: var(--soft); color: #021117; border-color: transparent; }
+      .btn-ghost:hover { border-color: var(--soft); }
+
+      @media (max-width: 720px) {
+        .metrics-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .profiles-grid, .status-grid { grid-template-columns: 1fr; }
+      }
+    </style>
 </head>
-<body class="bg-slate-950 text-slate-100">
-    <nav class="border-b border-slate-800">
-        <div class="max-w-4xl mx-auto px-4 py-4">
-            <a href="../index.html" class="text-primary hover:underline">← Volver al portafolio</a>
+<body>
+    <nav>
+        <div class="wrap nav-row">
+            <a href="../index.html#ecosistema" class="back">← Volver a migueltejada.dev</a>
+            <span class="nav-pill">EN PRODUCCIÓN · agents.migueltejada.dev</span>
         </div>
     </nav>
 
-    <article class="max-w-4xl mx-auto px-4 py-16">
-        <p class="text-primary text-sm font-semibold mb-2">CASO DE ESTUDIO · ORQUESTADOR IA</p>
-        <h1 class="text-4xl md:text-5xl font-bold mb-6">ULTRON</h1>
-        <p class="text-xl text-slate-400 mb-12">Orquestador de agentes de inteligencia artificial para tareas complejas y workflows automatizados.</p>
+    <main class="wrap">
+        <p class="kicker">Caso de estudio · KORES AI · Orquestación Multi-Agente</p>
+        <h1>ULTRON &amp; KORES Agents</h1>
+        <p class="lead">
+            Capa transversal de orquestación COO 24/7 (<code>ultron-api</code>) y runtime de agentes API-first sin vendor lock-in
+            (<code>kores-agents</code>) corriendo en producción sobre un VPS Ubuntu de 1 vCPU / 1 GB RAM detrás de Nginx con HTTPS.
+        </p>
 
-        <div>
-            <h2 class="text-2xl font-bold mt-10 mb-4">Problema</h2>
-            <p class="text-slate-300 leading-relaxed mb-6">
-                Un solo agente LLM tiene limitaciones de contexto, especialización y confiabilidad. Para tareas reales (investigación, análisis multi-fuente, generación de reportes, automatización) se necesita un sistema que coordine múltiples agentes con roles claros, memoria compartida y control de flujo.
-            </p>
-
-            <h2 class="text-2xl font-bold mt-10 mb-4">Solución</h2>
-            <p class="text-slate-300 leading-relaxed mb-6">
-                ULTRON actúa como orquestador central. Define agentes especializados (investigador, analista, redactor, validador), asigna subtareas, mantiene estado y consolida resultados. Soporta diferentes backends de modelos y puede integrarse con herramientas externas (APIs, bases de datos, navegadores).
-            </p>
-
-            <h2 class="text-2xl font-bold mt-10 mb-4">Impacto</h2>
-            <ul class="list-disc list-inside text-slate-300 space-y-2 mb-8">
-                <li>Permite construir sistemas multi-agente más robustos que un solo prompt.</li>
-                <li>Facilita experimentación con patrones de orquestación (crew, graph, hierarchical).</li>
-                <li>Base reutilizable para proyectos de automatización y agentes en producción.</li>
-            </ul>
-
-            <div class="bg-slate-900 border border-slate-800 rounded-xl p-6 mt-10">
-                <p class="text-slate-400 text-sm">Proyecto en desarrollo. Más detalles y código próximamente.</p>
+        <div class="metrics-grid" aria-label="Indicadores reales en producción">
+            <div class="metric">
+                <strong>1 GB RAM</strong>
+                <span>VPS Ubuntu + Nginx SSL</span>
+            </div>
+            <div class="metric">
+                <strong>56 Tests</strong>
+                <span>34 kores + 22 ultron</span>
+            </div>
+            <div class="metric">
+                <strong>5 Perfiles</strong>
+                <span>KORES · IGNIS · PIROLISIS</span>
+            </div>
+            <div class="metric">
+                <strong>0 Lock-in</strong>
+                <span>OpenAI-compatible / Local</span>
             </div>
         </div>
-    </article>
+
+        <h2>Problema</h2>
+        <p>
+            Depender de un solo prompt genérico o de frameworks gigantes que consumen 500+ MB de RAM en vacío rompe rápidamente en producción:
+            limita la especialización por dominio, eleva costos de infraestructura y ata el sistema a un único proveedor LLM.
+            Para operar proyectos reales de software, seguridad, creatividad y operación diaria se necesitaba un núcleo liviano, auditable,
+            con memoria verificable y seguridad aplicada desde el diseño.
+        </p>
+
+        <h2>Arquitectura en Producción</h2>
+        <p>
+            El ecosistema corre separado en dos microservicios livianos conectados por loopback local (<code>&lt;1ms</code>),
+            expuestos con autenticación Bearer <em>fail-closed</em> y comparación en tiempo constante (<code>hmac.compare_digest</code>):
+        </p>
+
+        <div class="arch-box">
+<pre>Telegram (@UltronOpsBot) ──► ultron-api (127.0.0.1:8000) ──► Google Sheets / CrewAI / GENDO
+                                   │ loopback &lt;1ms (/code, ask_code_agent)
+Web / n8n / Demos ──► Nginx SSL (agents.migueltejada.dev) ──► kores-agents (127.0.0.1:8002)
+                                                               ├── Agent Engine (SSE + Tool Calling + Retry)
+                                                               ├── LLM OpenAI-compatible (Groq / OpenAI / Ollama)
+                                                               ├── Code Agent (read_file + propose_change diffs)
+                                                               └── Obsidian Vault Index (SQLite FTS5 read-only)</pre>
+        </div>
+
+        <ul>
+            <li><strong>Motor <code>Agent</code> propio (<code>agents/agent.py</code>):</strong> bucle multi-paso de <em>tool calling</em>, streaming SSE ensamblando deltas fragmentados de texto y funciones, y <em>retry</em> con backoff exponencial + jitter ante errores transitorios (<code>429</code>, <code>5xx</code>).</li>
+            <li><strong>Cero vendor lock-in (<code>agents/config.py</code>):</strong> configuración tipada con <code>pydantic-settings</code> y <code>SecretStr</code>. Migrar de Groq/OpenAI/OpenRouter a un modelo local (Ollama/vLLM) requiere cambiar únicamente <code>OPENAI_BASE_URL</code> y <code>OPENAI_MODEL</code>.</li>
+            <li><strong><code>code_agent</code> seguro por defecto:</strong> lista archivos, lee rangos específicos y genera <em>unified diffs</em> (<code>propose_change</code>) sin modificar el disco; <code>run_command</code> permanece deshabilitado vía HTTP por defecto y las rutas validan <em>path traversal</em>.</li>
+            <li><strong>RAG liviano sobre SQLite FTS5:</strong> índice <em>full-text</em> de solo lectura sobre notas y documentación con navegación por backlinks/tags y citas exactas de fuente, sin necesidad de pagar bases vectoriales dedicadas.</li>
+        </ul>
+
+        <h2>Los 5 perfiles alineados del ecosistema</h2>
+        <div class="profiles-grid">
+            <div class="profile-card">
+                <span class="profile-tag t-soft">KORES · COO ORQUESTADOR</span>
+                <h3>ultron</h3>
+                <p>Coordina prioridades, proyectos, Google Sheets, webhook de Telegram y delega tareas técnicas o comerciales al especialista correcto.</p>
+            </div>
+            <div class="profile-card">
+                <span class="profile-tag t-soft">KORES · COMERCIAL</span>
+                <h3>filo</h3>
+                <p>Redacta propuestas, presupuestos y estrategias de venta honestas respaldadas en casos reales y pruebas verificables.</p>
+            </div>
+            <div class="profile-card">
+                <span class="profile-tag t-cyber">KORES · APPSEC</span>
+                <h3>aegis</h3>
+                <p>Alineado a OWASP Top 10, ASVS y OWASP LLM Top 10; se articula con <code>Vulpy v2.2</code> y <code>GENDO v0.3</code> para auditoría y hardening.</p>
+            </div>
+            <div class="profile-card">
+                <span class="profile-tag t-creative">IGNIS · DIRECCIÓN CREATIVA</span>
+                <h3>caravaggio</h3>
+                <p>Dirección visual, UI, motion, branding y fundamentos de diseño; puente directo hacia el futuro <code>IGNIS Studio Crew</code> (<code>ignis.com.ar</code>).</p>
+            </div>
+            <div class="profile-card" style="grid-column: 1 / -1;">
+                <span class="profile-tag t-emerg">PIROLISIS · EMERGENCIAS &amp; HyS</span>
+                <h3>emergencias</h3>
+                <p>Soporte técnico para capacitaciones prácticas (matafuegos, incendio, rescate vehicular, RCP), checklists IRAM/NFPA e informes de HyS (<code>pirolisis.com.ar</code>).</p>
+            </div>
+        </div>
+
+        <div class="bridge-box">
+            <p class="bridge-kicker">Trabajo conjunto · Flujo puente IGNIS × KORES</p>
+            <h3>Cómo colaboran diseño y código dentro del mismo sistema</h3>
+            <p>
+                Para proyectos puente —como <strong>webs interactivas con animaciones avanzadas</strong> y <strong>Showrooms 3D/360° con Concierge IA</strong>—
+                <code>ULTRON</code> coordina el handoff entre <strong>IGNIS</strong> (<code>caravaggio</code>: dirección de arte, sistema visual, shaders y motion)
+                y <strong>KORES</strong> (<code>code_agent</code>: implementación, integración con <code>/v1/chat/stream</code> y control de seguridad con <code>Vulpy</code>).
+            </p>
+        </div>
+
+        <h2>Estado transparente: Producción vs. Evolución</h2>
+        <div class="status-grid">
+            <div class="status-card is-live">
+                <h3>Operativo hoy en producción</h3>
+                <ul>
+                    <li>Servicio FastAPI + Uvicorn + systemd + Nginx SSL en <code>agents.migueltejada.dev</code>.</li>
+                    <li>Endpoints activos: <code>/health</code>, <code>/v1/profiles</code>, <code>/v1/chat</code>, <code>/v1/chat/stream</code> (SSE), <code>/v1/code-agent</code> y <code>/v1/vault-agent</code>.</li>
+                    <li>Integración por loopback con <code>ultron-api</code> en Telegram y <strong>56 tests offline en verde</strong>.</li>
+                    <li>Base lista para empaquetar chatbots WhatsApp/Web + RAG documental en VPS económicos.</li>
+                </ul>
+            </div>
+            <div class="status-card is-road">
+                <h3>En evolución planificada</h3>
+                <ul>
+                    <li><strong>KORES Software Factory:</strong> evolucionar <code>code_agent</code> con escritura controlada en rama aislada + <code>QA_TESTER</code> + gate automático de <code>Vulpy</code>.</li>
+                    <li><strong>IGNIS Studio Crew:</strong> expandir <code>caravaggio</code> a un crew completo de dirección visual, motion, video, audio y CM.</li>
+                    <li><strong>Conexión MCP local:</strong> vinculación progresiva con herramientas creativas (Figma, Adobe, DaVinci).</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="tags">
+            <span>Python 3.12</span>
+            <span>FastAPI</span>
+            <span>SSE Streaming</span>
+            <span>OpenAI-Compatible</span>
+            <span>SQLite FTS5 RAG</span>
+            <span>CrewAI</span>
+            <span>Nginx + SSL</span>
+            <span>56 Pytest Offline</span>
+        </div>
+
+        <div class="cta-box">
+            <a href="https://github.com/Migueltejada86/kores-agents" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Ver kores-agents en GitHub ↗</a>
+            <a href="https://wa.me/5493547604733?text=Hola%20Miguel%2C%20quiero%20consultar%20por%20agentes%20IA%20o%20automatizaci%C3%B3n%20con%20KORES." target="_blank" rel="noopener noreferrer" class="btn btn-ghost">Consultar agente IA a medida ↗</a>
+            <a href="../index.html#proyectos" class="btn btn-ghost">Ver todos los proyectos</a>
+        </div>
+    </main>
 </body>
 </html>
